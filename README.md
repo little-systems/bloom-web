@@ -13,7 +13,9 @@ npm audit
 
 ## Layout and interactions
 
-Only About opens on arrival. Its shortcuts and the dock launch the other apps.
+A compact About window and a smaller Changelog window open side by side on roomy
+desktops. Small screens start with About; the dock launches the other apps.
+Terminal and desktop shortcut icons are intentionally omitted.
 At widths below 1100px, or heights below 620px, the workspace shows the focused
 app as one fitted surface. Other open apps remain available from the dock;
 Music keeps playing when switched away. On larger desktops, windows can be
@@ -24,12 +26,26 @@ and a compact music navigation rail. Content scrolls inside each window.
 Hovering the notch previews status; clicking opens the last tool panel.
 The clock opens the calendar once a panel is already open. Wheel and panel arrows
 switch panels. Touch and keyboard users also have explicit panel navigation;
-Escape closes it. The demo uses simulated network/device data, never OS access.
+The close button, outside-click and Escape close it. The demo uses simulated network/device data, never OS access.
 The native app in `src/App.tsx` and `src/App.css` is the visual reference.
 
 Bloom Dots is promoted with a dismissible desktop notification and a permanent
 About link. It targets Arch Linux and Hyprland; installation instructions live
 in https://github.com/little-systems/bloom-dots.
+
+## Feature previews
+
+Features is a chapter-based interactive guide, not a hover-card grid. It covers
+the island, shelf, edge controls, dock, device/activity details and personalization.
+The guide and the notch share `NotchMusicPanel.tsx` so their player layout stays
+in sync.
+Its actions open the simulated notch panels or the volume/brightness controls at
+the screen edges. Volume shares the music player's state; brightness is simulated.
+Shelf items are session-only; drops retain file names or text, never upload files.
+
+The Changelog starts with `src/data/releases.ts`, a public release snapshot, and
+silently refreshes it from GitHub. Update that snapshot periodically so rate limits
+and offline visits still show useful notes. No GitHub token ships to the browser.
 
 ## Publishing
 
@@ -50,6 +66,15 @@ Bundled app logos in `public/app-icons` come from Simple Icons (CC0):
 https://github.com/simple-icons/simple-icons. Names and logos belong to their
 respective owners. Apple Music and Firefox label demo windows; Discord and Netflix
 are explicit links to their websites. Icons do not depend on a runtime icon CDN.
+
+The Settings, Changelog, Performance and Features icons are the native Windows
+Settings, Notepad, Task Manager and File Explorer icons, bundled as PNG files.
+These are static web assets: no app-repository or Windows paths are used at runtime.
+Microsoft owns the Windows app icons. There are no Papirus icons in the website.
+
+Favicons are self-contained in `public/favicon.svg` and `public/favicon.ico`.
+The SVG has an explicit XML namespace and a dark backing so the white Bloom
+mascot stays visible in light browser chrome; the ICO is the native Bloom icon.
 
 ## Announcements
 

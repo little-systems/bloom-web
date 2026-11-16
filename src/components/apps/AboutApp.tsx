@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Coffee, Download, ArrowUpRight } from "lucide-react";
 import { LINUX_URL } from "../LinuxNotice";
+import { bundledReleases } from "../../data/releases";
 import TextPressure from "../TextPressure";
 
 interface AboutAppProps {
@@ -12,12 +13,12 @@ interface AboutAppProps {
 
 export default function AboutApp({ githubUrl, downloadUrl, accentColor, onOpenApp }: AboutAppProps) {
 	const [releaseInfo, setReleaseInfo] = useState({
-		version: "Windows",
+		version: bundledReleases[0].tag_name,
 		downloadUrl: downloadUrl
 	});
 
 	useEffect(() => {
-		fetch("https://api.github.com/repos/SehajveerSingh2005/bloom/releases/latest")
+		fetch("https://api.github.com/repos/little-systems/bloom/releases/latest")
 			.then((res) => res.json())
 			.then((data) => {
 				if (data?.tag_name) {
@@ -109,15 +110,14 @@ export default function AboutApp({ githubUrl, downloadUrl, accentColor, onOpenAp
 
 					{/* Tagline */}
 					<p className="text-[12px] text-white/55 mt-3 max-w-[340px] text-center leading-relaxed">
-						A lightweight desktop shell that silences the Windows taskbar and adds a spring-animated
-						notch, a macOS-style dock, and volume/brightness overlays — all under 10MB idle RAM.
+						Your apps, music, and controls. Always within reach.
 					</p>
 				</div>
 
 				<div className="explore-shortcuts" aria-label="Explore the demo">
 					<button onClick={() => onOpenApp("features")}>Explore features <ArrowUpRight size={12} /></button>
 					<button onClick={() => onOpenApp("music")}>Try music</button>
-					<button onClick={() => onOpenApp("terminal")}>Open terminal</button>
+					<button onClick={() => onOpenApp("changelog")}>What’s new</button>
 				</div>
 				{/* Bottom actions */}
 				<div className="flex gap-2.5 mt-auto">

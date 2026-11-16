@@ -2,6 +2,9 @@ import { useState, useEffect, useCallback } from "react";
 import { MotionConfig } from "framer-motion";
 import LinuxNotice from "./components/LinuxNotice";
 import { SINGLE_WINDOW_WIDTH } from "./lib/workspace";
+import EdgeOverlays from "./components/EdgeOverlays";
+import { sampleShelfItems, type ShelfItem } from "./components/ShelfSurface";
+import type { DemoRequest, DemoTarget } from "./lib/demo";
 
 import Notch from "./components/Notch";
 import Dock from "./components/Dock";
@@ -11,12 +14,12 @@ import LoadingScreen from "./components/LoadingScreen";
 import AboutApp from "./components/apps/AboutApp";
 import MusicApp from "./components/apps/MusicApp";
 import SettingsApp from "./components/apps/SettingsApp";
-import TerminalApp from "./components/apps/TerminalApp";
 import ChangelogApp from "./components/apps/ChangelogApp";
 import PerformanceApp from "./components/apps/PerformanceApp";
 import FeaturesApp from "./components/apps/FeaturesApp";
 import BrowserApp from "./components/apps/BrowserApp";
 
+import albumArt from "./assets/keychain-laalu.jpg";
 import wallpaperImg from "./assets/wallpaper.jpg";
 import wallpaper2 from "./assets/wallpaper-2.jpg";
 import wallpaper3 from "./assets/wallpaper-3.jpg";
@@ -53,17 +56,27 @@ export default function App() {
 		return defaultSettings;
 	});
 
-	const [openApps, setOpenApps] = useState<string[]>(["about"]);
+	const [openApps, setOpenApps] = useState<string[]>(["about", "changelog"]);
 	const [minimizedApps, setMinimizedApps] = useState<string[]>([]);
 	const [focusedApp, setFocusedApp] = useState<string>("about");
 	const [loaded, setLoaded] = useState(false);
+	const [demoRequest, setDemoRequest] = useState<DemoRequest | null>(null);
+	const [brightness, setBrightness] = useState(70);
+	const [shelfItems, setShelfItems] = useState<ShelfItem[]>(sampleShelfItems);
+	const handleDemo = useCallback((target: DemoTarget) => {
+		if (target === "music" && !openApps.includes("music")) {
+			setOpenApps((previous) => previous.includes("music") ? previous : [...previous, "music"]);
+			setMinimizedApps((previous) => previous.includes("music") ? previous : [...previous, "music"]);
+		}
+		setDemoRequest((previous) => ({ target, sequence: (previous?.sequence ?? 0) + 1 }));
+	}, [openApps]);
 
 	const [viewport, setViewport] = useState({ w: window.innerWidth, h: window.innerHeight });
 	const compactWorkspace = viewport.w < SINGLE_WINDOW_WIDTH || viewport.h < 620;
 	const positions = {
-		about: { x: Math.max(0, (viewport.w - 560 - 32) / 2), y: Math.max(0, (viewport.h - 580 - 152) / 2) },
-		music: { x: 80, y: 24 }, terminal: { x: 160, y: 100 },
-		settings: { x: 120, y: 48 }, changelog: { x: 200, y: 32 },
+		about: { x: Math.min(120, viewport.w * 0.07), y: Math.min(64, viewport.h * 0.06) },
+		music: { x: 80, y: 24 },
+		settings: { x: 120, y: 48 }, changelog: { x: Math.max(0, viewport.w - 484), y: 24 },
 		performance: { x: 260, y: 80 }, features: { x: 180, y: 24 },
 		browser: { x: 100, y: 56 }
 	};
@@ -75,10 +88,9 @@ export default function App() {
 
 	const [playback, setPlayback] = useState({
 		isPlaying: false,
-		trackTitle: "Golden Hour Bloom",
-		trackArtist: "Aesthetic Lo-Fi",
-		trackCover:
-			"https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=300&auto=format&fit=crop&q=60",
+		trackTitle: "Pyari Amaanat",
+		trackArtist: "Arpit Bala, A.O.D. & Angad Virk",
+		trackCover: albumArt,
 		currentTime: 0,
 		duration: 180,
 		volume: 0.5,
@@ -124,10 +136,6 @@ export default function App() {
 
 	useEffect(() => {
 		const handleKeyDown = (e: KeyboardEvent) => {
-			if (e.altKey && e.key.toLowerCase() === "t") {
-				e.preventDefault();
-				handleOpenApp("terminal");
-			}
 			if (e.altKey && e.key.toLowerCase() === "c") {
 				e.preventDefault();
 				handleOpenApp("changelog");
@@ -170,6 +178,11 @@ export default function App() {
 
 					<Notch
 						settings={settings}
+						request={demoRequest}
+						brightness={brightness}
+						onBrightnessChange={setBrightness}
+						shelfItems={shelfItems}
+						onShelfItemsChange={setShelfItems}
 						playback={playback}
 						setPlaybackState={setPlaybackState}
 						visualizerData={visualizerData}
@@ -189,14 +202,14 @@ export default function App() {
 								onClose={() => handleCloseApp("about")}
 								onMinimize={() => handleMinimizeApp("about")}
 								onFocus={() => setFocusedApp("about")}
-								width={560}
-								height={580}
+								width={520}
+								height={500}
 								defaultPosition={positions.about}
 								viewport={viewport}
 							>
 								<AboutApp
-									githubUrl="https://github.com/SehajveerSingh2005/bloom"
-									downloadUrl="https://github.com/SehajveerSingh2005/bloom/releases/latest"
+									githubUrl="https://github.com/little-systems/bloom"
+									downloadUrl="https://github.com/little-systems/bloom/releases/latest"
 									accentColor={settings.accentColor}
 									onOpenApp={handleOpenApp}
 								/>
@@ -245,33 +258,16 @@ export default function App() {
 							</Window>
 
 							<Window
-								id="terminal"
-								title="some crappy hacker window"
-								isOpen={openApps.includes("terminal")}
-								isFocused={focusedApp === "terminal"}
-								isMinimized={minimizedApps.includes("terminal") || (compactWorkspace && focusedApp !== "terminal")}
-								onClose={() => handleCloseApp("terminal")}
-								onMinimize={() => handleMinimizeApp("terminal")}
-								onFocus={() => setFocusedApp("terminal")}
-								width={500}
-								height={320}
-								defaultPosition={positions.terminal}
-								viewport={viewport}
-							>
-								<TerminalApp accentColor={settings.accentColor} />
-							</Window>
-
-							<Window
 								id="changelog"
 								title="what did we break"
-								isOpen={openApps.includes("changelog")}
+								isOpen={openApps.includes("changelog") && (!compactWorkspace || focusedApp === "changelog")}
 								isFocused={focusedApp === "changelog"}
 								isMinimized={minimizedApps.includes("changelog") || (compactWorkspace && focusedApp !== "changelog")}
 								onClose={() => handleCloseApp("changelog")}
 								onMinimize={() => handleMinimizeApp("changelog")}
 								onFocus={() => setFocusedApp("changelog")}
-								width={480}
-								height={560}
+								width={420}
+								height={360}
 								defaultPosition={positions.changelog}
 								viewport={viewport}
 							>
@@ -304,12 +300,12 @@ export default function App() {
 								onClose={() => handleCloseApp("features")}
 								onMinimize={() => handleMinimizeApp("features")}
 								onFocus={() => setFocusedApp("features")}
-								width={580}
-								height={480}
+								width={760}
+								height={540}
 								defaultPosition={positions.features}
 								viewport={viewport}
 							>
-								<FeaturesApp />
+								<FeaturesApp playback={playback} visualizerData={visualizerData} onDemo={handleDemo} onOpenApp={handleOpenApp} shelfItems={shelfItems} onShelfItemsChange={setShelfItems} volume={playback.volume * 100} brightness={brightness} onVolumeChange={(value) => setPlaybackState({ volume: value / 100 })} onBrightnessChange={setBrightness} />
 							</Window>
 
 							<Window
@@ -331,6 +327,7 @@ export default function App() {
 						</div>
 					</div>
 
+					<EdgeOverlays request={demoRequest} volume={playback.volume * 100} brightness={brightness} onVolumeChange={(value) => setPlaybackState({ volume: value / 100 })} onBrightnessChange={setBrightness} />
 					<LinuxNotice />
 					{!focusedApp && <button className="desktop-return" onClick={() => handleOpenApp("about")}>Open Bloom · explore & download</button>}
 					<Dock

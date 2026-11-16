@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef, memo } from "react";
 import { motion, AnimatePresence, Reorder } from "framer-motion";
-import { Settings, Terminal, ScrollText, Activity, Sparkles } from "lucide-react";
 
 interface DockItem {
 	id: string;
@@ -23,37 +22,19 @@ interface DockProps {
 	onCloseApp: (appId: string) => void;
 }
 
-const getAppIcon = (id: string, color: string, size: number = 20) => {
-	switch (id) {
-		case "about":
-			return (
-				<img
-					src="/bloom.png"
-					alt="Bloom Icon"
-					className="object-contain select-none"
-					style={{ width: `${size}px`, height: `${size}px` }}
-				/>
-			);
-		case "music":
-			return <img src="/app-icons/applemusic.svg" alt="" style={{ width: size + 8, height: size + 8 }} />;
-		case "settings":
-			return <Settings size={size} strokeWidth={2} style={{ color }} />;
-		case "terminal":
-			return <Terminal size={size} strokeWidth={2} style={{ color }} />;
-		case "changelog":
-			return <ScrollText size={size} strokeWidth={2} style={{ color }} />;
-		case "performance":
-			return <Activity size={size} strokeWidth={2} style={{ color }} />;
-		case "features":
-			return <Sparkles size={size} strokeWidth={2} style={{ color }} />;
-		case "browser":
-			return <img src="/app-icons/firefoxbrowser.svg" alt="" style={{ width: size + 8, height: size + 8 }} />;
-		case "discord":
-		case "netflix":
-			return <img src={`/app-icons/${id}.svg`} alt="" style={{ width: size + 8, height: size + 8 }} />;
-		default:
-			return null;
-	}
+const appIcons: Record<string, string> = {
+	about: "/bloom.svg", music: "/app-icons/applemusic.svg",
+	settings: "/app-icons/settings.png",
+	changelog: "/app-icons/changelog.png", performance: "/app-icons/performance.png",
+	features: "/app-icons/features.png", browser: "/app-icons/firefoxbrowser.svg",
+	discord: "/app-icons/discord.svg", netflix: "/app-icons/netflix.svg"
+};
+
+const getAppIcon = (id: string, size: number = 20) => {
+	const src = appIcons[id];
+	if (!src) return null;
+	const iconSize = size + (id === "about" ? 16 : 12);
+	return <img src={src} alt="" draggable={false} style={{ width: iconSize, height: iconSize }} />;
 };
 
 const Dock = memo(function Dock({
@@ -67,7 +48,6 @@ const Dock = memo(function Dock({
 		{ id: "about", name: "the hell is bloom?!", accent: "#e8c5e5" },
 		{ id: "music", name: "Apple Music · music demo", accent: "#ff2d55" },
 		{ id: "settings", name: "bloom brain surgery", accent: "#8e8e93" },
-		{ id: "terminal", name: "some crappy hacker window", accent: "#34c759" },
 		{ id: "changelog", name: "what did we break", accent: "#5e9eff" },
 		{ id: "performance", name: "cpu go brrr", accent: "#34d399" },
 		{ id: "features", name: "bloom propaganda", accent: "#a78bfa" },
@@ -132,8 +112,6 @@ const Dock = memo(function Dock({
 				return "now playing, probably";
 			case "settings":
 				return "knobs & switches";
-			case "terminal":
-				return "hacker noises";
 			case "changelog":
 				return "bug confessions";
 			case "performance":
@@ -220,7 +198,7 @@ const Dock = memo(function Dock({
 													}}
 												>
 													<div className="text-2xl select-none flex items-center justify-center">
-														{getAppIcon(app.id, app.accent, 24)}
+														{getAppIcon(app.id, 24)}
 													</div>
 													<span className="preview-label">{getAppPreviewContent(app.id)}</span>
 												</div>
@@ -241,7 +219,7 @@ const Dock = memo(function Dock({
 									aria-label={app.name}
 									title={app.name}
 									onClick={() => launch(app)}
-									className={`dock-icon ${["about", "browser", "music", "discord", "netflix"].includes(app.id) ? "branded-icon" : ""}`}
+									className="dock-icon branded-icon"
 									style={{
 										backgroundColor: isRunning
 											? "rgba(255,255,255,0.08)"
@@ -257,7 +235,7 @@ const Dock = memo(function Dock({
 										cursor: "pointer"
 									}}
 								>
-									{getAppIcon(app.id, app.accent, 20)}
+									{getAppIcon(app.id, 20)}
 								</motion.button>
 
 								{/* Running App Indicator Dot */}

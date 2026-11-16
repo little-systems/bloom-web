@@ -1,0 +1,11 @@
+.demo-edge-overlay { position: absolute; top: calc(50% - 98px); z-index: 110; }
+.demo-edge-overlay.left { left: 0; }
+.demo-edge-overlay.right { right: 0; }
+.demo-edge-control { width: 42px; height: 196px; padding: 16px 0 14px; background: #000e; display: flex; flex-direction: column; align-items: center; justify-content: space-between; color: white; box-shadow: 0 4px 20px #0002; }
+.demo-edge-control.volume { border-radius: 0 18px 18px 0; }
+.demo-edge-control.brightness { border-radius: 18px 0 0 18px; }
+.demo-edge-track { width: 10px; flex: 1; min-height: 0; position: relative; border-radius: 20px; background: #fff3; }
+.demo-edge-fill { width: 100%; position: absolute; left: 0; bottom: 0; border-radius: 20px; background: white; pointer-events: none; }
+.demo-edge-track input { position: absolute; inset: -2px -12px; width: 34px; height: calc(100% + 4px); opacity: 0; cursor: pointer; writing-mode: vertical-lr; direction: rtl; margin: 0; }
+.demo-edge-control > button { display: flex; align-items: center; justify-content: center; width: 100%; height: 20px; margin-top: 10px; color: white; cursor: pointer; }
+.demo-edge-track:focus-within { outline: 2px solid var(--accent-color); outline-offset: 4px; }

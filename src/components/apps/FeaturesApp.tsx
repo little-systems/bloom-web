@@ -1,162 +1,61 @@
-import { useRef, useState } from 'react';
-import { Sparkles, Zap, Music, Palette, Layout, Cpu } from 'lucide-react';
+import { useState } from "react";
+import { ArrowRight, Bluetooth, CalendarDays, ChevronRight, Headphones, Layers, Music2, Palette, SlidersHorizontal, Sun, Volume2 } from "lucide-react";
+import ShelfSurface, { type ShelfItem } from "../ShelfSurface";
+import { EdgeControl } from "../EdgeOverlays";
+import type { DemoTarget } from "../../lib/demo";
+import { NotchMusicPanel } from "../NotchMusicPanel";
+import "./FeaturesApp.css";
 
-interface Feature {
-  id: string;
-  icon: React.ReactNode;
-  title: string;
-  desc: string;
-  detail: string;
-  color: string;
+const chapters = [
+ { id: "island", label: "The island", title: "A little space. A lot within reach.", description: "Music, your calendar, a focus timer, and everyday controls. The island opens when you need it and settles back when you’re done." },
+ { id: "shelf", label: "The shelf", title: "Keep it close. Pick it up later.", description: "A temporary home for files and text. Drop something into the shelf, keep working, and take it with you when you’re ready." },
+ { id: "edges", label: "Edge controls", title: "Less reaching. More control.", description: "Volume on the left. Brightness on the right. Slim controls that meet the edge of your screen and get out of your way." },
+ { id: "dock", label: "The dock", title: "Your daily lineup. Your way.", description: "Pin the apps you use, drag to arrange them, and peek at running windows. Fixed, Smart, and Peek modes adapt to how you work." },
+ { id: "details", label: "The details", title: "The small things make the desktop.", description: "Connected-device batteries, media activity, status widgets, and agent alerts. Useful information, without opening another app." },
+ { id: "yours", label: "Make it yours", title: "A familiar desktop. A personal feel.", description: "Choose your accent, tune the island, and decide what stays in view. Bloom works around your desktop, with language and motion preferences built in." }
+] as const;
+type Chapter = typeof chapters[number]["id"];
+
+interface FeaturesProps {
+ onDemo: (target: DemoTarget) => void; onOpenApp: (id: string) => void;
+ shelfItems: ShelfItem[]; onShelfItemsChange: (items: ShelfItem[]) => void;
+ volume: number; brightness: number;
+ playback: { trackTitle: string; trackArtist: string; trackCover?: string; isPlaying: boolean }; visualizerData: number[]; onVolumeChange: (value: number) => void; onBrightnessChange: (value: number) => void;
 }
 
-const features: Feature[] = [
-  {
-    id: 'spring',
-    icon: <Zap size={20} />,
-    title: 'Spring Physics',
-    desc: 'Real-time spring animations',
-    detail: 'Every window and transition uses live spring physics instead of bezier curves. Motion feels organic.',
-    color: '#fbbf24',
-  },
-  {
-    id: 'shell',
-    icon: <Layout size={20} />,
-    title: 'Shell Control',
-    desc: 'Replaces Explorer taskbar',
-    detail: 'Silences the legacy Windows taskbar at the system level. Full shell control without modifying OS files.',
-    color: '#34d399',
-  },
-  {
-    id: 'music',
-    icon: <Music size={20} />,
-    title: 'Music Player',
-    desc: 'Live visualizer & controls',
-    detail: 'Real-time audio visualization, album art glow, and system media key integration. Supports any source.',
-    color: '#f472b6',
-  },
-  {
-    id: 'themes',
-    icon: <Palette size={20} />,
-    title: 'Dynamic Theming',
-    desc: 'Accent colors everywhere',
-    detail: 'Choose any accent color and watch it ripple through windows, dock, notch, and all UI elements.',
-    color: '#a78bfa',
-  },
-  {
-    id: 'notch',
-    icon: <Sparkles size={20} />,
-    title: 'Dynamic Notch',
-    desc: 'Multi-mode top widget',
-    detail: 'Floating notch that expands into music player, calendar, or command center. Scroll to switch modes.',
-    color: '#60a5fa',
-  },
-  {
-    id: 'perf',
-    icon: <Cpu size={20} />,
-    title: 'Rust Core',
-    desc: 'Under 10MB idle RAM',
-    detail: 'Written in Rust with Tauri v2. Multiple process layers under 10MB idle RAM with near-zero CPU overhead.',
-    color: '#fb923c',
-  },
-];
-
-function FeatureCard({ feature }: { feature: Feature }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
-
-  return (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="relative rounded-2xl border border-white/[0.06] overflow-hidden cursor-default group"
-      style={{ background: 'rgba(255,255,255,0.02)' }}
-    >
-      {/* Spotlight glow following cursor */}
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-        style={{
-          background: `radial-gradient(300px circle at ${mousePos.x}px ${mousePos.y}px, ${feature.color}18, transparent 70%)`,
-        }}
-      />
-
-      {/* Border glow on hover */}
-      <div
-        className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-        style={{
-          boxShadow: `inset 0 0 0 1px ${feature.color}30`,
-        }}
-      />
-
-      <div className="relative z-10 p-5">
-        {/* Icon */}
-        <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center mb-3 transition-transform duration-300 group-hover:scale-110"
-          style={{ background: `${feature.color}15`, color: feature.color }}
-        >
-          {feature.icon}
-        </div>
-
-        {/* Title */}
-        <h3 className="text-[14px] font-bold text-white/90 mb-0.5">{feature.title}</h3>
-
-        {/* Short desc - always visible */}
-        <p className="text-[11px] text-white/35 mb-0">{feature.desc}</p>
-
-        {/* Detail - reveals on hover */}
-        <div
-          className="overflow-hidden transition-all duration-300 ease-out"
-          style={{
-            maxHeight: isHovered ? '80px' : '0px',
-            opacity: isHovered ? 1 : 0,
-            marginTop: isHovered ? '8px' : '0px',
-          }}
-        >
-          <p className="text-[11px] text-white/50 leading-relaxed border-t border-white/[0.06] pt-2.5">
-            {feature.detail}
-          </p>
-        </div>
-      </div>
+export default function FeaturesApp({ onDemo, onOpenApp, shelfItems, onShelfItemsChange, volume, brightness, onVolumeChange, onBrightnessChange, playback, visualizerData }: FeaturesProps) {
+ const [selected, setSelected] = useState<Chapter>("island");
+ const index = chapters.findIndex((chapter) => chapter.id === selected);
+ const chapter = chapters[index];
+ const next = () => setSelected(chapters[(index + 1) % chapters.length].id);
+ return <div className="feature-guide">
+  <header className="guide-top"><img src="/bloom.svg" alt="" /><span>BLOOM / A CLOSER LOOK</span><span>Windows, alive.</span></header>
+  <div className="guide-body">
+   <nav className="guide-index" aria-label="Bloom features">
+    {chapters.map((item, i) => <button key={item.id} aria-current={selected === item.id ? "page" : undefined} onClick={() => setSelected(item.id)}><span>0{i + 1}</span>{item.label}<ChevronRight size={12} /></button>)}
+    <div className="guide-platform">Made for Windows.<br />Also blooming on Linux.</div>
+   </nav>
+   <main className="guide-chapter" key={selected}>
+    <div className="guide-heading"><span className="guide-kicker">0{index + 1} / {chapter.label}</span><h1>{chapter.title}</h1><p>{chapter.description}</p></div>
+    <div className={`guide-stage stage-${selected}`}>
+     {selected === "island" && <div className="guide-island-preview"><div className="expanded-music-container"><NotchMusicPanel title={playback.trackTitle} artist={playback.trackArtist} albumArtUrl={playback.trackCover} isPlaying={playback.isPlaying} volume={volume / 100} visualizerData={visualizerData} onVolumeChange={(value) => onVolumeChange(value * 100)} onTogglePlay={() => onDemo("music")} onPrevious={() => onDemo("music")} onNext={() => onDemo("music")} onAudioOutput={() => onOpenApp("settings")} /></div></div>}
+     {selected === "shelf" && <div className="guide-shelf-preview"><div className="guide-mini-status"><Layers size={12} /><span>01:45 PM</span><Layers size={12} /></div><ShelfSurface items={shelfItems} onChange={onShelfItemsChange} /></div>}
+     {selected === "edges" && <><EdgeControl kind="volume" value={volume} onChange={onVolumeChange} /><div className="guide-edge-caption"><Volume2 size={20} /><span>At the edges.<br />Out of the way.</span><Sun size={20} /></div><EdgeControl kind="brightness" value={brightness} onChange={onBrightnessChange} /></>}
+     {selected === "dock" && <div className="guide-dock-preview">{["/bloom.svg", "/app-icons/applemusic.svg", "/app-icons/settings.png", "/app-icons/features.png", "/app-icons/discord.svg"].map((src, i) => <button key={src} aria-label={["Open About", "Open Music", "Open Settings", "Explore Bloom", "Open browser"][i]} onClick={() => onOpenApp(["about", "music", "settings", "features", "browser"][i])}><img src={src} alt="" /><i /></button>)}</div>}
+     {selected === "details" && <div className="guide-device-preview"><div className="guide-device-drawing"><Headphones size={58} strokeWidth={1.4} /></div><div><span>CONNECTED</span><strong>Studio Headphones</strong><div className="guide-device-battery"><i /><small>85%</small></div></div><Bluetooth size={14} /></div>}
+     {selected === "yours" && <div className="guide-theme-preview"><img src="/bloom.svg" alt="" /><strong>Feels like your desktop.</strong><div>{["#e8c5e5", "#A4C3B2", "#00F0FF", "#FFB800", "#FF453A"].map((color) => <span key={color} style={{ background: color }} />)}</div></div>}
     </div>
-  );
-}
-
-export default function FeaturesApp() {
-  return (
-    <div className="h-full w-full bg-transparent text-white flex flex-col select-none overflow-hidden font-sans">
-      {/* Header */}
-      <div className="px-6 pt-5 pb-3 shrink-0">
-        <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-xl bg-violet-500/15 flex items-center justify-center">
-            <Sparkles size={13} className="text-violet-400" />
-          </div>
-          <div>
-            <h1 className="text-[16px] font-bold text-white/90">Features</h1>
-            <p className="text-[10px] text-white/30">Hover to explore</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Grid */}
-      <div className="flex-1 overflow-y-auto px-6 pb-5">
-        <div className="grid grid-cols-2 gap-3">
-          {features.map((f) => (
-            <FeatureCard key={f.id} feature={f} />
-          ))}
-        </div>
-      </div>
+    <div className="guide-actions">
+     {selected === "island" && <><button onClick={() => onDemo("music")}><Music2 size={13} /> Music</button><button onClick={() => onDemo("calendar")}><CalendarDays size={13} /> Calendar</button><button onClick={() => onDemo("command-center")}><SlidersHorizontal size={13} /> Controls</button></>}
+     {selected === "shelf" && <button onClick={() => onDemo("shelf")}>Open the shelf <ArrowRight size={14} /></button>}
+     {selected === "edges" && <button onClick={() => onDemo("overlays")}>Try on the desktop <ArrowRight size={14} /></button>}
+     {selected === "dock" && <button onClick={() => onOpenApp("music")}>Open an app, then peek at its dock icon <ArrowRight size={14} /></button>}
+     {selected === "details" && <button onClick={() => onDemo("status")}>Peek at status <ArrowRight size={14} /></button>}
+     {selected === "yours" && <button onClick={() => onOpenApp("settings")}><Palette size={14} /> Open Settings <ArrowRight size={14} /></button>}
     </div>
-  );
+    <div className="guide-hint">{selected === "shelf" ? "Try dropping a file or a little text here. This preview stays in your browser." : selected === "edges" ? "The sliders above are interactive. Try them at the screen edges, too." : selected === "dock" ? "Drag the actual dock below to rearrange your apps." : selected === "details" ? "Device connections and agent alerts use native services in the app." : "Try it here. Find it in your desktop."}</div>
+   </main>
+  </div>
+  <footer className="guide-footer"><span>Rust + Tauri · Open source</span><button onClick={next}>Next: {chapters[(index + 1) % chapters.length].label} <ArrowRight size={12} /></button></footer>
+ </div>;
 }

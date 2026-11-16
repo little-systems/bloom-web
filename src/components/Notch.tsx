@@ -1,19 +1,22 @@
-import React, { useState, useEffect, useRef, useCallback, memo } from "react";
-import { ChevronRight, ChevronLeft, Wifi, Bluetooth, Lock } from "lucide-react";
-import type { CSSProperties } from "react";
-import { motion, AnimatePresence, useAnimation } from "framer-motion";
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { ChevronRight, ChevronLeft, Wifi, Bluetooth, Lock, X } from "lucide-react";
+import ShelfSurface, { type ShelfItem } from "./ShelfSurface";
+import type { DemoRequest } from "../lib/demo";
+import { Visualizer, NotchMusicPanel } from "./NotchMusicPanel";
+import { motion, AnimatePresence } from "framer-motion";
 import {
 	PlayIcon,
 	PauseIcon,
-	SkipBackIcon,
-	SkipForwardIcon,
 	VolumeLowIcon,
-	VolumeHighIcon,
-	MusicNoteIcon,
-	HeadphonesIcon
+	MusicNoteIcon
 } from "../icons";
 
 interface NotchProps {
+	request: DemoRequest | null;
+	brightness: number;
+	onBrightnessChange: (value: number) => void;
+	shelfItems: ShelfItem[];
+	onShelfItemsChange: (items: ShelfItem[]) => void;
 	settings: {
 		wallpaper: number;
 		dockMode: "fixed" | "auto-hide";
@@ -36,91 +39,6 @@ interface NotchProps {
 	visualizerData: number[];
 	onOpenApp: (appId: string) => void;
 	updateSetting?: (key: string, value: string | number | boolean) => void;
-}
-
-const MARQUEE_SPEED = 30;
-const MARQUEE_MIN_DURATION = 5;
-const IDLE_LEVELS = [0.18, 0.18, 0.18, 0.18, 0.18];
-
-const Visualizer = memo(function Visualizer({
-	isPlaying,
-	frames,
-	bars = 5,
-	height = 20
-}: {
-	isPlaying: boolean;
-	frames: number[];
-	bars?: number;
-	height?: number;
-}) {
-	const data = [...IDLE_LEVELS.slice(0, bars)];
-	for (let i = 0; i < bars; i++) {
-		if (frames[i] !== undefined) data[i] = frames[i];
-	}
-
-	return (
-		<div
-			className="visualizer-horizontal"
-			style={{ height: `${height}px`, width: `${bars * 6}px` }}
-		>
-			{data.map((value, i) => (
-				<motion.div
-					key={i}
-					className="bar-horizontal"
-					animate={{
-						scaleY: isPlaying ? Math.max(0.2, value) : 0.1,
-						opacity: isPlaying ? 0.95 : 0.5
-					}}
-					transition={{ type: "spring", stiffness: 600, damping: 30, mass: 0.5 }}
-				/>
-			))}
-		</div>
-	);
-});
-
-function TitleMarquee({ title }: { title: string }) {
-	const textRef = useRef<HTMLSpanElement>(null);
-	const containerRef = useRef<HTMLDivElement>(null);
-	const [isOverflowing, setIsOverflowing] = useState(false);
-	const [scrollDistance, setScrollDistance] = useState(0);
-	const [scrollDuration, setScrollDuration] = useState(8);
-
-	useEffect(() => {
-		const measure = () => {
-			if (textRef.current && containerRef.current) {
-				const textWidth = textRef.current.scrollWidth;
-				const containerWidth = containerRef.current.clientWidth;
-				const overflow = textWidth > containerWidth;
-				setIsOverflowing(overflow);
-				if (overflow) {
-					const distance = textWidth - containerWidth;
-					setScrollDistance(distance);
-					setScrollDuration(Math.max(distance / MARQUEE_SPEED, MARQUEE_MIN_DURATION));
-				}
-			}
-		};
-		measure();
-		const observer = new ResizeObserver(measure);
-		if (containerRef.current) observer.observe(containerRef.current);
-		return () => observer.disconnect();
-	}, [title]);
-
-	return (
-		<div ref={containerRef} className="premium-title-wrap">
-			<span
-				ref={textRef}
-				className={`premium-title ${isOverflowing ? "marquee" : ""}`}
-				style={
-					{
-						"--scroll-distance": isOverflowing ? `-${scrollDistance}px` : undefined,
-						"--scroll-duration": `${scrollDuration}s`
-					} as CSSProperties
-				}
-			>
-				{title}
-			</span>
-		</div>
-	);
 }
 
 function WifiIcon({ connected }: { connected: boolean }) {
@@ -467,16 +385,43 @@ export default function Notch({
 	setPlaybackState,
 	visualizerData,
 	onOpenApp,
-	updateSetting
+	updateSetting, request, brightness, onBrightnessChange, shelfItems, onShelfItemsChange
 }: NotchProps) {
-	const [bloomMode, setBloomMode] = useState<"music" | "calendar" | "command-center" | "wifi" | "bluetooth" | "status">(
+	const [bloomMode, setBloomMode] = useState<"music" | "calendar" | "command-center" | "wifi" | "bluetooth" | "shelf" | "status">(
 		"status"
 	);
 	const [pointerHovered, setIsHovered] = useState(false);
 	const [touchOpen, setTouchOpen] = useState(false);
 	const [isOpen, setIsOpen] = useState(false);
 	const lastPanel = useRef<"command-center" | "calendar">("command-center");
+	useEffect(() => {
+		if (!request || request.target === "overlays") return;
+		setIsOpen(request.target !== "status");
+		setTouchOpen(true);
+		setBloomMode(request.target);
+	}, [request]);
 	const isHovered = pointerHovered || touchOpen || isOpen;
+	const notchRoot = useRef<HTMLDivElement>(null);
+	const closeNotch = useCallback(() => {
+		setTouchOpen(false); setIsOpen(false); setIsHovered(false);
+		setIsNotchHovered(false); setIsEdgeHovered(false);
+		setBloomMode(playback.isPlaying ? "music" : "status");
+	}, [playback.isPlaying]);
+	useEffect(() => {
+		if (!isOpen && !touchOpen) return;
+		const outside = (event: PointerEvent) => {
+			if (!notchRoot.current?.contains(event.target as Node)) closeNotch();
+		};
+		const escape = (event: KeyboardEvent) => { if (event.key === "Escape") closeNotch(); };
+		window.addEventListener("pointerdown", outside, true);
+		window.addEventListener("keydown", escape);
+		window.addEventListener("blur", closeNotch);
+		return () => {
+			window.removeEventListener("pointerdown", outside, true);
+			window.removeEventListener("keydown", escape);
+			window.removeEventListener("blur", closeNotch);
+		};
+	}, [isOpen, touchOpen, closeNotch]);
 	const [viewportWidth, setViewportWidth] = useState(window.innerWidth);
 	useEffect(() => {
 		const resize = () => setViewportWidth(window.innerWidth);
@@ -496,7 +441,8 @@ export default function Notch({
 	const [bluetoothEnabled, setBluetoothEnabled] = useState(true);
 	const [batterySaverEnabled, setBatterySaverEnabled] = useState(false);
 	const [dndActive, setDndActive] = useState(false);
-	const [currentBrightness, setCurrentBrightness] = useState(70);
+	const currentBrightness = brightness;
+	const setCurrentBrightness = onBrightnessChange;
 
 	const [time, setTime] = useState("");
 	const [timerSeconds, setTimerSeconds] = useState(0);
@@ -511,10 +457,6 @@ export default function Notch({
 	const manualMusicRef = useRef(false);
 	const eventPeekTimeoutRef = useRef<number | null>(null);
 
-	const prevFront = useAnimation();
-	const prevBack = useAnimation();
-	const nextFront = useAnimation();
-	const nextBack = useAnimation();
 
 	const isPlaying = playback.isPlaying;
 	const title = playback.trackTitle;
@@ -581,21 +523,6 @@ export default function Notch({
 		setPlaybackState({ trackIndex: prevIdx, isPlaying: true, currentTime: 0, duration: 0 });
 	}, [playback.trackIndex, trackCount, setPlaybackState]);
 
-	const animatePrev = useCallback(async () => {
-		prevFront.set({ x: 0 });
-		prevBack.set({ x: 30 });
-		prevFront.start({ x: -30, transition: { duration: 0.18, ease: [0.4, 0, 0.2, 1] } });
-		await prevBack.start({ x: 0, transition: { duration: 0.18, ease: [0.4, 0, 0.2, 1] } });
-		skipPrevious();
-	}, [skipPrevious, prevFront, prevBack]);
-
-	const animateNext = useCallback(async () => {
-		nextFront.set({ x: 0 });
-		nextBack.set({ x: -30 });
-		nextFront.start({ x: 30, transition: { duration: 0.18, ease: [0.4, 0, 0.2, 1] } });
-		await nextBack.start({ x: 0, transition: { duration: 0.18, ease: [0.4, 0, 0.2, 1] } });
-		skipNext();
-	}, [skipNext, nextFront, nextBack]);
 
 	const togglePlayPause = useCallback(() => {
 		setPlaybackState({ isPlaying: !playback.isPlaying });
@@ -711,7 +638,7 @@ export default function Notch({
 		setIsOpen(true);
 
 		const musicBeforeStatus = isPlaying && hasMedia;
-		const modes: ("command-center" | "wifi" | "bluetooth" | "status" | "music" | "calendar")[] = musicBeforeStatus
+		const modes: ("command-center" | "wifi" | "bluetooth" | "shelf" | "status" | "music" | "calendar")[] = musicBeforeStatus
 			? ["command-center", "music", "status", "calendar"]
 			: ["command-center", "status", "music", "calendar"];
 		const availableModes = modes.filter((m) => (m === "music" ? hasMedia : true));
@@ -750,6 +677,7 @@ export default function Notch({
 
 	const getDynamicWidth = () => {
 		if (isCalendarMode) return 480;
+		if (bloomMode === "shelf") return 380;
 		if (["command-center", "wifi", "bluetooth"].includes(bloomMode) && isOpen) return 375;
 		if (bloomMode === "status" && isHovered) return Math.min(200 + 2 * 50, 380);
 		if (isMusicMode && isOpen) return 340;
@@ -768,6 +696,7 @@ export default function Notch({
 			return isImpacted ? 28.9 : 44.2;
 		}
 		if (isCalendarMode) return 310;
+		if (bloomMode === "shelf") return 190;
 		if (bloomMode === "wifi" || bloomMode === "bluetooth") return isOpen ? 300 : 36;
 		if (bloomMode === "command-center") return isOpen ? 230 : 36;
 		if (bloomMode === "status") return 36;
@@ -809,7 +738,7 @@ export default function Notch({
 	);
 
 	return (
-		<div className="absolute top-0 left-0 right-0 h-12 flex justify-center items-start z-[100] pointer-events-none">
+		<div ref={notchRoot} className="absolute top-0 left-0 right-0 h-12 flex justify-center items-start z-[100] pointer-events-none">
 			{isAutoHide && (
 				<div
 					className="absolute inset-x-0 top-0 h-3 z-[95] pointer-events-auto"
@@ -837,7 +766,7 @@ export default function Notch({
 						setBloomMode(targetMode);
 					} else if (
 						bloomMode === "command-center" || bloomMode === "wifi" || bloomMode === "bluetooth" ||
-						bloomMode === "calendar" ||
+						bloomMode === "calendar" || bloomMode === "shelf" ||
 						bloomMode === "status"
 					) {
 						setBloomMode(targetMode);
@@ -848,7 +777,7 @@ export default function Notch({
 				aria-label="Bloom notch demo. Tap to open controls; use arrow keys to switch panels."
 				onKeyDown={(e) => {
 					if (e.target !== e.currentTarget) return;
-					if (e.key === "Escape") { setTouchOpen(false); setIsOpen(false); setIsHovered(false); }
+					if (e.key === "Escape") closeNotch();
 					if (["Enter", " ", "ArrowRight", "ArrowLeft"].includes(e.key)) {
 						e.preventDefault(); setTouchOpen(true); setIsOpen(true);
 						const panels = ["status", "command-center", "calendar", ...(hasMedia ? ["music"] : [])] as const;
@@ -929,215 +858,7 @@ export default function Notch({
 										exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.1 } }}
 										transition={{ type: "spring", stiffness: 500, damping: 30 }}
 									>
-										<div className="compact-premium-layout">
-											<div className="album-art-section">
-												<motion.div
-													className="premium-album-art"
-													whileHover={{ scale: 1.05 }}
-													whileTap={{ scale: 0.95 }}
-												>
-													<AnimatePresence mode="wait" initial={false}>
-														{albumArtUrl ? (
-															<motion.img
-																key={`art-${albumArtUrl}`}
-																src={albumArtUrl}
-																alt="Art"
-																initial={{ rotateY: 90, opacity: 0 }}
-																animate={{ rotateY: 0, opacity: 1 }}
-																exit={{ rotateY: -90, opacity: 0 }}
-																transition={{ duration: 0.3, ease: "easeInOut" }}
-																style={{ width: "100%", height: "100%", objectFit: "cover" }}
-															/>
-														) : (
-															<motion.div
-																key="placeholder"
-																className="art-placeholder-mini"
-																initial={{ rotateY: 90, opacity: 0 }}
-																animate={{ rotateY: 0, opacity: 1 }}
-																exit={{ rotateY: -90, opacity: 0 }}
-																transition={{ duration: 0.3, ease: "easeInOut" }}
-															>
-																<MusicNoteIcon size={32} className="music-placeholder-svg" />
-															</motion.div>
-														)}
-													</AnimatePresence>
-												</motion.div>
-											</div>
-
-											<div className="metadata-controls-section-middle">
-												<div className="track-header-row">
-													<div className="track-info-middle">
-														<TitleMarquee title={title} />
-														<span className="premium-artist">{artist}</span>
-													</div>
-													<div className="header-visualizer-wrap">
-														<div className="header-visualizer">
-															<Visualizer
-																isPlaying={isPlaying}
-																frames={visualizerData}
-																height={18}
-															/>
-														</div>
-														<motion.button
-															className="classic-audio-output-btn"
-															onClick={(e) => {
-																e.stopPropagation();
-																onOpenApp("settings");
-															}}
-															whileTap={{ scale: 0.9 }}
-															title="Audio Output"
-														>
-															<HeadphonesIcon size={20} style={{ opacity: 0.5 }} />
-														</motion.button>
-													</div>
-												</div>
-
-												<div className="controls-row-sleek">
-													<motion.button
-														className="sleek-btn previous-btn"
-														onClick={(e) => {
-															e.stopPropagation();
-															animatePrev();
-														}}
-														whileHover={{ scale: 1.2 }}
-														whileTap={{ scale: 0.9 }}
-														transition={{ type: "spring", stiffness: 400, damping: 25 }}
-													>
-														<div
-															style={{
-																position: "relative",
-																width: 32,
-																height: 16,
-																overflow: "hidden"
-															}}
-														>
-															<motion.div
-																animate={prevBack}
-																style={{
-																	position: "absolute",
-																	inset: 0,
-																	display: "flex",
-																	alignItems: "center",
-																	justifyContent: "center"
-																}}
-															>
-																<SkipBackIcon size={32} />
-															</motion.div>
-															<motion.div
-																animate={prevFront}
-																style={{
-																	position: "absolute",
-																	inset: 0,
-																	display: "flex",
-																	alignItems: "center",
-																	justifyContent: "center"
-																}}
-															>
-																<SkipBackIcon size={32} />
-															</motion.div>
-														</div>
-													</motion.button>
-
-													<motion.button
-														className="sleek-btn play-pause-btn-floating"
-														onClick={(e) => {
-															e.stopPropagation();
-															togglePlayPause();
-														}}
-														whileHover={{ scale: 1.2 }}
-														whileTap={{ scale: 0.95 }}
-														transition={{ type: "spring", stiffness: 400, damping: 25 }}
-													>
-														<AnimatePresence mode="wait" initial={false}>
-															<motion.div
-																key={isPlaying ? "pause" : "play"}
-																initial={{ opacity: 0, scale: 0.8 }}
-																animate={{ opacity: 1, scale: 1 }}
-																exit={{ opacity: 0, scale: 0.8 }}
-																transition={{ duration: 0.15 }}
-																style={{
-																	display: "flex",
-																	alignItems: "center",
-																	justifyContent: "center"
-																}}
-															>
-																{isPlaying ? <PauseIcon size={26} /> : <PlayIcon size={26} />}
-															</motion.div>
-														</AnimatePresence>
-													</motion.button>
-
-													<motion.button
-														className="sleek-btn next-btn"
-														onClick={(e) => {
-															e.stopPropagation();
-															animateNext();
-														}}
-														whileHover={{ scale: 1.2 }}
-														whileTap={{ scale: 0.9 }}
-														transition={{ type: "spring", stiffness: 400, damping: 25 }}
-													>
-														<div
-															style={{
-																position: "relative",
-																width: 32,
-																height: 16,
-																overflow: "hidden"
-															}}
-														>
-															<motion.div
-																animate={nextBack}
-																style={{
-																	position: "absolute",
-																	inset: 0,
-																	display: "flex",
-																	alignItems: "center",
-																	justifyContent: "center"
-																}}
-															>
-																<SkipForwardIcon size={32} />
-															</motion.div>
-															<motion.div
-																animate={nextFront}
-																style={{
-																	position: "absolute",
-																	inset: 0,
-																	display: "flex",
-																	alignItems: "center",
-																	justifyContent: "center"
-																}}
-															>
-																<SkipForwardIcon size={32} />
-															</motion.div>
-														</div>
-													</motion.button>
-												</div>
-
-												<div className="volume-slider-container">
-													<VolumeLowIcon size={12} style={{ opacity: 0.5 }} />
-													<div className="slider-track-premium">
-														<input
-															type="range"
-															min="0"
-															max="1"
-															step="0.01"
-															aria-label="Volume"
-														value={playback.volume}
-															onChange={(e) =>
-																setPlaybackState({ volume: parseFloat(e.target.value) })
-															}
-															onPointerDown={(e) => e.stopPropagation()}
-															onClick={(e) => e.stopPropagation()}
-															className="premium-slider"
-														/>
-														<div
-															className="slider-progress-fill"
-															style={{ width: `${playback.volume * 100}%` }}
-														/>
-													</div>
-													<VolumeHighIcon size={14} style={{ opacity: 0.5 }} />
-												</div>
-											</div>
-										</div>
+										<NotchMusicPanel title={title} artist={artist} albumArtUrl={albumArtUrl} isPlaying={isPlaying} volume={playback.volume} visualizerData={visualizerData} onVolumeChange={(volume) => setPlaybackState({ volume })} onTogglePlay={togglePlayPause} onPrevious={skipPrevious} onNext={skipNext} onAudioOutput={() => onOpenApp("settings")} />
 									</motion.div>
 								) : (
 									<motion.div
@@ -1282,6 +1003,7 @@ export default function Notch({
 								)}
 							</AnimatePresence>
 
+							{isOpen && bloomMode === "shelf" && <div className="notch-shelf-panel" onClick={(e) => e.stopPropagation()}><ShelfSurface items={shelfItems} onChange={onShelfItemsChange} /></div>}
 							{(bloomMode === "wifi" || bloomMode === "bluetooth") && isOpen && (
 								<div className="demo-quick-panel" onClick={(e) => e.stopPropagation()}>
 									<header><button aria-label="Back to command center" onClick={() => { setIsOpen(true); setBloomMode("command-center"); }}><ChevronLeft size={14} /></button><strong>{bloomMode === "wifi" ? "Wi-Fi" : "Bluetooth"}</strong><span>Demo</span></header>
@@ -1462,7 +1184,7 @@ export default function Notch({
 
 											<div className="cc-classic-slider-row">
 												<div className="cc-classic-slider-label">
-													<button className="cc-level-toggle" aria-label="Toggle brightness" onClick={() => setCurrentBrightness((value) => value ? 0 : 70)}><BrightnessLowIcon /></button>
+													<button className="cc-level-toggle" aria-label="Toggle brightness" onClick={() => setCurrentBrightness(currentBrightness ? 0 : 70)}><BrightnessLowIcon /></button>
 													<span>Brightness</span>
 												</div>
 												<div className="cc-classic-slider-track">
@@ -1539,12 +1261,14 @@ export default function Notch({
 					)}
 				</AnimatePresence>
 			</motion.div>
+			{(isOpen || touchOpen) && <button className="notch-dismiss" aria-label="Close notch" title="Close notch · Escape" style={{ left: Math.min(viewportWidth - 36, viewportWidth / 2 + Math.min(viewportWidth - 24, getDynamicWidth()) / 2 + 8) }} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); closeNotch(); }}><X size={14} /></button>}
 			{touchOpen && <nav className="notch-touch-tabs" style={{ top: getDynamicHeight() + 8 }} aria-label="Notch panels">
 				<button onClick={() => { setIsOpen(false); setBloomMode("status"); }}>Status</button>
 				<button onClick={() => { setIsOpen(true); setBloomMode("command-center"); }}>Controls</button>
 				<button onClick={() => { setIsOpen(true); setBloomMode("calendar"); }}>Calendar</button>
+				<button onClick={() => { setIsOpen(true); setBloomMode("shelf"); }}>Shelf</button>
 				{hasMedia && <button onClick={() => { setIsOpen(true); setBloomMode("music"); }}>Music</button>}
-				<button onClick={() => { setTouchOpen(false); setIsOpen(false); setIsHovered(false); setBloomMode("status"); }}>Close</button>
+				<button onClick={closeNotch}>Close</button>
 			</nav>}
 
 		</div>

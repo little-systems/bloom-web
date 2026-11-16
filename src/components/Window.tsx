@@ -69,7 +69,7 @@ export default function Window({
 					dragMomentum={false}
 					dragElastic={0.05}
 					dragConstraints={{ left: 0, right: geometry.maxX, top: 0, bottom: geometry.maxY }}
-					initial={{ scale: reducedMotion ? 1 : 0.96, opacity: 0 }}
+					initial={{ scale: reducedMotion ? 1 : 0.96, opacity: 0, width: geometry.w, height: geometry.h }}
 					animate={{ scale: isMinimized && !reducedMotion ? 0.96 : 1, opacity: isMinimized ? 0 : 1, width: geometry.w, height: geometry.h }}
 					exit={{ scale: reducedMotion ? 1 : 0.96, opacity: 0, transition: { duration: 0.15 } }}
 					transition={{ type: "spring", stiffness: 450, damping: 28 }}
