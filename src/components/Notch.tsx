@@ -1219,7 +1219,7 @@ export default function Notch({
 																<img src={albumArtUrl} alt="" className="album-art-glow-bg" />
 															)}
 															<button
-																className={`album-art${isHovered ? " album-art-large" : ""}${!isPlaying ? " paused" : ""}`}
+																className={`album-art${!isPlaying ? " paused" : ""}`}
 																onClick={(e) => {
 																	e.stopPropagation();
 																	togglePlayPause();
