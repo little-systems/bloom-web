@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ — Bloom for Linux</title>
+    <meta
+      name="description"
+      content="Common questions about Bloom for Linux: requirements, coexistence with another shell, custom configuration, uninstall, updates, agent privacy, languages and support."
+    />
+    <meta name="theme-color" content="#e6e7eb" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet" />
+    <link rel="canonical" href="%SITE_URL%/faq/" />
+    <link rel="icon" type="image/png" href="/brand/bloom-128.png" />
+    <link rel="stylesheet" href="/src/pages.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="/">
+          <img src="/brand/bloom-128.png" alt="Bloom logo" />
+          <span>Bloom for Linux</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="/install/">Install</a>
+          <a href="/shortcuts/">Shortcuts</a>
+          <a href="/changelog/">Changelog</a>
+          <a href="/faq/" aria-current="page">FAQ</a>
+          <a href="/press/">Press</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <p class="eyebrow">Answers</p>
+      <h1>Frequently asked questions.</h1>
+      <p class="lead">
+        Bloom for Linux is the official Arch Linux and Hyprland member of the Bloom family. Here is
+        what people ask before installing it.
+      </p>
+
+      <h2>Requirements and compatibility</h2>
+
+      <details open>
+        <summary>What do I need to install Bloom?</summary>
+        <p>
+          Arch Linux and <code>git</code>. Bloom installs Hyprland %MINIMUM_HYPRLAND%+, Quickshell
+          %MINIMUM_QUICKSHELL%+, its dependency package, the SDDM login theme and the services its
+          controls use. It supports x86_64 and Arch Linux ARM (aarch64).
+        </p>
+      </details>
+
+      <details>
+        <summary>Does Bloom work on other distributions or compositors?</summary>
+        <p>
+          No. Bloom targets Arch Linux with Hyprland and Quickshell, and uses PipeWire,
+          NetworkManager, BlueZ and UPower for native state and actions. Other distributions and
+          compositors are not supported.
+        </p>
+      </details>
+
+      <details>
+        <summary>Does Bloom replace my whole desktop?</summary>
+        <p>
+          It can. Without another shell, a new installation turns every surface on and Bloom is the
+          whole desktop. Beside illogical-impulse it starts with the notch and dock and leaves ii's
+          desktop alone. You choose which service owns each surface in Settings.
+        </p>
+      </details>
+
+      <details>
+        <summary>Will it wipe my existing configuration?</summary>
+        <p>
+          No. The installer records what it changes, backs up every file it touches, and preserves
+          your settings, personal keybindings and edited templates. Updated defaults arrive as
+          <code>.new</code> files beside your own, and your own lines in
+          <code>~/.config/hypr/hyprland.lua</code> always win.
+        </p>
+      </details>
+
+      <h2>Installing and maintaining</h2>
+
+      <details>
+        <summary>Can I preview the install first?</summary>
+        <p>
+          Yes. <code>bloom install --dry-run</code> prints the full plan and changes nothing.
+          <code>bloom doctor</code> is a read-only health check you can run at any time.
+        </p>
+      </details>
+
+      <details>
+        <summary>How do updates and rollback work?</summary>
+        <p>
+          <code>bloom update</code> requires a clean checkout, fast-forwards to the configured
+          upstream, installs, verifies health, then restarts the shell.
+          <code>bloom update --rollback</code> checks out the previous recorded revision. Keep
+          personal changes in <code>~/.config/hypr/custom</code>, not in the clone.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I uninstall it cleanly?</summary>
+        <p>
+          Yes. <code>bloom uninstall</code> stops and disables Bloom, removes unchanged managed files
+          and its loader line, restores original files and service state, and prunes empty
+          installer-created directories. Packages stay installed unless you pass
+          <code>--remove-deps</code>.
+        </p>
+      </details>
+
+      <details>
+        <summary>What happens if an install or update is interrupted?</summary>
+        <p>
+          The operation keeps a journal and its original backups. Run <code>bloom recover</code> to
+          inspect, then <code>bloom recover --resume</code> to finish.
+          <code>bloom recover --restore-originals</code> removes Bloom and restores pre-install
+          files. Recovery is not a filesystem snapshot or an OS package rollback.
+        </p>
+      </details>
+
+      <h2>The desktop</h2>
+
+      <details>
+        <summary>Why doesn't the Island toggle pair my Bluetooth devices?</summary>
+        <p>
+          Pairing happens in Settings or with <code>bluetui</code>. The Island control reports and
+          toggles Bluetooth state; it is not a pairing dialog. This is deliberate, so a stray click
+          can't drop a device mid-session.
+        </p>
+      </details>
+
+      <details>
+        <summary>Do coding-agent live activities send data anywhere?</summary>
+        <p>
+          No. Claude Code, Codex and OpenCode integrations use local hooks and local Quickshell IPC.
+          Only limited activity metadata is used for the Island and it stays on your machine.
+        </p>
+      </details>
+
+      <details>
+        <summary>What does AI chat in Search use?</summary>
+        <p>
+          Your own API key, stored locally in your keyring. Bloom does not ship a key or proxy your
+          requests through a Little Systems account.
+        </p>
+      </details>
+
+      <details>
+        <summary>What languages are available?</summary>
+        <p>
+          English, Spanish, French, Brazilian Portuguese, European Portuguese and Russian. Missing
+          translations fall back to English. Choose the language in Settings.
+        </p>
+      </details>
+
+      <details>
+        <summary>Where do settings live?</summary>
+        <p>
+          The shell and the Settings app share
+          <code>$XDG_CONFIG_HOME/bloom/settings.json</code> (usually
+          <code>~/.config/bloom/settings.json</code>). Writes preserve unrelated keys and patch
+          committed storage.
+        </p>
+      </details>
+
+      <h2>Project</h2>
+
+      <details>
+        <summary>Is Bloom open source?</summary>
+        <p>
+          Yes. Bloom for Linux is GPL-3.0. Bundled third-party notices for Lucide icons and the OFL
+          fonts (Inter, Selawik, Syne) live in the repository. The demo video music
+          &ldquo;Free (rock instrumental)&rdquo; by Starfish Stories is CC BY 3.0.
+        </p>
+      </details>
+
+      <details>
+        <summary>Where do I report a bug or request a feature?</summary>
+        <p>
+          Open an issue on <a href="%RELEASE_REPO_URL%/issues">GitHub</a> with your Bloom revision,
+          Hyprland and Quickshell versions, and steps to reproduce. Remove personal information from
+          logs first.
+        </p>
+      </details>
+
+      <div class="page-links">
+        <a class="pill-link" href="/install/">Install guide</a>
+        <a class="pill-link secondary" href="/shortcuts/">Shortcuts</a>
+        <a class="pill-link secondary" href="%RELEASE_REPO_URL%">GitHub</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="inner">
+        <span class="sig">
+          <img src="/brand/little-systems.png" alt="Little Systems" />
+          little systems &middot; Bloom for Linux v%RELEASE_VERSION%
+        </span>
+        <span>GPL-3.0 &middot; Arch Linux &amp; Hyprland</span>
+      </div>
+    </footer>
+  </body>
+</html>

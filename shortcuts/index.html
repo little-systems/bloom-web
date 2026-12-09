@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keyboard Shortcuts — Bloom for Linux</title>
+    <meta
+      name="description"
+      content="Every default Bloom for Linux shortcut: the Island, launcher, Hyprland window management, workspaces, screenshots, OCR, recording and the cheatsheet."
+    />
+    <meta name="theme-color" content="#e6e7eb" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet" />
+    <link rel="canonical" href="%SITE_URL%/shortcuts/" />
+    <link rel="icon" type="image/png" href="/brand/bloom-128.png" />
+    <link rel="stylesheet" href="/src/pages.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="/">
+          <img src="/brand/bloom-128.png" alt="Bloom logo" />
+          <span>Bloom for Linux</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="/install/">Install</a>
+          <a href="/shortcuts/" aria-current="page">Shortcuts</a>
+          <a href="/changelog/">Changelog</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/press/">Press</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <p class="eyebrow">Defaults</p>
+      <h1>Keyboard shortcuts.</h1>
+      <p class="lead">
+        These are the shipped defaults from <code>hypr/desktop.lua</code>. Press
+        <kbd>Super</kbd> + <kbd>/</kbd> on the desktop for the live cheatsheet.
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>Personal keybindings win.</strong> Your own lines live in
+          <code>~/.config/hypr/custom/bloom-keybinds.lua</code> and are loaded after Bloom's, so
+          changing a shortcut never means editing the repository.
+        </p>
+      </div>
+
+      <h2>Bloom surfaces</h2>
+      <dl class="table">
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>Space</kbd></dt><dd>Unified Launcher (or just tap <kbd>Super</kbd>)</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>/</kbd></dt><dd>Keybinding cheatsheet</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>Tab</kbd></dt><dd>Workspace overview</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>N</kbd></dt><dd>Open Command Center</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>M</kbd></dt><dd>Open Music in the notch</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>V</kbd></dt><dd>Clipboard history (Launcher <code>;</code>)</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>.</kbd></dt><dd>Twemoji picker (Launcher <code>:</code>)</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>W</kbd></dt><dd>Wallpaper picker</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>I</kbd></dt><dd>Bloom Settings</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>L</kbd></dt><dd>Lock screen</dd></div>
+        <div class="row"><dt><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Del</kbd></dt><dd>Session and power menu</dd></div>
+        <div class="row"><dt><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd></dt><dd>Mission Center (task manager)</dd></div>
+      </dl>
+
+      <h2>Hyprland windows <span class="tag">v%RELEASE_VERSION%</span></h2>
+      <dl class="table">
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd></dt><dd>Float or tile every window at once</dd></div>
+        <div class="row"><dt><kbd>Alt</kbd> + <kbd>Tab</kbd></dt><dd>Switch windows &mdash; floating windows get live preview cards</dd></div>
+        <div class="row"><dt>3-finger swipe</dt><dd>Flick to the last window; hold for the live card and step right or left</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>Q</kbd></dt><dd>Close the active window</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>F</kbd></dt><dd>Toggle fullscreen</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>&larr;&uarr;&darr;&rarr;</kbd></dt><dd>Move focus across windows</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>&larr;&uarr;&darr;&rarr;</kbd></dt><dd>Move the window in a direction</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + drag</dt><dd>Move a floating window (right-drag resizes)</dd></div>
+        <div class="row"><dt>Top-edge grab handle</dt><dd>Move frameless floating windows such as Spotify</dd></div>
+      </dl>
+
+      <h2>Workspaces, apps and screen tools</h2>
+      <dl class="table">
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>1&ndash;9</kbd></dt><dd>Switch to workspace 1&ndash;9</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>1&ndash;9</kbd></dt><dd>Send the window to workspace 1&ndash;9</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>1&ndash;9</kbd></dt><dd>Launch or focus dock app 1&ndash;9</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>S</kbd></dt><dd>Toggle the scratchpad workspace</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>Return</kbd> / <kbd>T</kbd></dt><dd>Kitty terminal with Bloom fastfetch</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></dt><dd>Screenshot a region (or <kbd>Print</kbd>)</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd></dt><dd>Screenshot and annotate</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></dt><dd>OCR &mdash; copy text from the screen</dd></div>
+        <div class="row"><dt><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></dt><dd>Record a screen region</dd></div>
+      </dl>
+
+      <h2>Launcher prefixes</h2>
+      <p>Type a prefix inside Search to switch modes without leaving the launcher:</p>
+      <dl class="table">
+        <div class="row"><dt><code>; </code></dt><dd>Clipboard history</dd></div>
+        <div class="row"><dt><code>: </code></dt><dd>Twemoji picker</dd></div>
+        <div class="row"><dt><code>= </code></dt><dd>Instant calculator</dd></div>
+        <div class="row"><dt><code>@ </code></dt><dd>AI chat with your own key in the keyring</dd></div>
+        <div class="row"><dt><code>&gt; </code></dt><dd>Jump to open Hyprland windows</dd></div>
+      </dl>
+
+      <div class="page-links">
+        <a class="pill-link" href="/install/">Install Bloom</a>
+        <a class="pill-link secondary" href="/faq/">FAQ</a>
+        <a class="pill-link secondary" href="%RELEASE_REPO_URL%">GitHub</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="inner">
+        <span class="sig">
+          <img src="/brand/little-systems.png" alt="Little Systems" />
+          little systems &middot; Bloom for Linux v%RELEASE_VERSION%
+        </span>
+        <span>GPL-3.0 &middot; Arch Linux &amp; Hyprland</span>
+      </div>
+    </footer>
+  </body>
+</html>

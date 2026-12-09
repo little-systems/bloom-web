@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Install Bloom for Linux — Arch Linux &amp; Hyprland</title>
+    <meta
+      name="description"
+      content="Install Bloom for Linux (bloom-dots v%RELEASE_VERSION%) on Arch Linux from archesinstall or an existing desktop. One command, --dry-run, bloom doctor, safe updates and clean uninstall."
+    />
+    <meta name="theme-color" content="#e6e7eb" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet" />
+    <link rel="canonical" href="%SITE_URL%/install/" />
+    <link rel="icon" type="image/png" href="/brand/bloom-128.png" />
+    <link rel="stylesheet" href="/src/pages.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="/">
+          <img src="/brand/bloom-128.png" alt="Bloom logo" />
+          <span>Bloom for Linux</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="/install/" aria-current="page">Install</a>
+          <a href="/shortcuts/">Shortcuts</a>
+          <a href="/changelog/">Changelog</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/press/">Press</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <p class="eyebrow">v%RELEASE_VERSION% · Arch Linux</p>
+      <h1>Install Bloom for Linux.</h1>
+      <p class="lead">
+        Bloom is the whole desktop, or it runs beside the shell you already use. The installer
+        brings everything it needs &mdash; you only need <code>git</code>.
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>Supported platform:</strong> Arch Linux on x86_64 and Arch Linux ARM (aarch64).
+          Bloom installs Hyprland %MINIMUM_HYPRLAND%+, Quickshell %MINIMUM_QUICKSHELL%+, its own
+          packages, the SDDM login theme, and the system services its controls use.
+        </p>
+      </div>
+
+      <h2>On an Arch system you already use</h2>
+      <p>Run this as your desktop user, not as root:</p>
+      <pre><code>git clone https://github.com/little-systems/bloom-dots ~/.local/share/bloom
+~/.local/share/bloom/bin/bloom install --dry-run
+~/.local/share/bloom/bin/bloom install</code></pre>
+      <p>
+        The installer shows what it will change and asks before starting. The system part runs
+        through <code>sudo</code> once, and only when something still needs to change; Bloom never
+        handles or saves your password. <code>--dry-run</code> prints the plan and changes nothing.
+      </p>
+
+      <h2>On a fresh archinstall, before the first boot</h2>
+      <p>
+        After archinstall finishes, choose to chroot into the new system (or run
+        <code>arch-chroot /mnt</code>), then:
+      </p>
+      <pre><code>pacman -S --needed git
+git clone https://github.com/little-systems/bloom-dots /tmp/bloom
+/tmp/bloom/bin/bloom install
+exit
+reboot</code></pre>
+      <p>
+        The installer finds the account you created and puts Bloom in its home. Nothing that needs
+        a running session happens in the chroot. The machine boots to the Bloom login screen, and
+        your first login finishes setup. If that step fails, it says so and runs again at the next
+        login.
+      </p>
+
+      <h2>What the installer changes</h2>
+      <dl class="table">
+        <div class="row">
+          <dt>Packages</dt>
+          <dd>
+            Builds and installs <code>packaging/bloom-shell-deps</code> as you, then installs it with
+            pacman.
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Login screen</dt>
+          <dd>
+            With no display manager, installs and enables SDDM with the Bloom theme. An existing
+            SDDM is themed through <code>/etc/sddm.conf.d/zz-bloom.conf</code>; your own
+            <code>sddm.conf</code> is never edited.
+          </dd>
+        </div>
+        <div class="row">
+          <dt>System services</dt>
+          <dd>
+            NetworkManager (only when no other network service is enabled), Bluetooth and power
+            profiles. With systemd-networkd or iwd, networking is left alone.
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Cursor &amp; emoji</dt>
+          <dd>
+            Bibata Modern Classic and Twemoji, built from the AUR. If the AUR can't be reached,
+            everything keeps Adwaita and falls back to Noto Color Emoji.
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Default apps</dt>
+          <dd>
+            Without illogical-impulse, and only once: kitty, Dolphin, Firefox, GNOME Text Editor,
+            Loupe and mpv. These stay yours &mdash; uninstall keeps them.
+          </dd>
+        </div>
+        <div class="row">
+          <dt>Your files</dt>
+          <dd>
+            The shell, CLI and user units are linked, a marked loader line is added to
+            <code>~/.config/hypr/hyprland.lua</code>, and three user-owned Lua templates are offered
+            under <code>custom/</code>. Existing settings, keybindings and edited templates are kept.
+          </dd>
+        </div>
+      </dl>
+      <p class="note">
+        A manifest at <code>~/.local/state/bloom/install-manifest.json</code> records managed files
+        and original backups under <code>~/.local/state/bloom/backups/</code>. Everything is staged
+        beside its destination and renamed, so an interrupted install keeps what it needs to recover.
+      </p>
+
+      <h2>Health, updates and rollback</h2>
+      <pre><code>bloom settings            # open Bloom Settings
+bloom doctor              # read-only health check
+bloom update              # stage the update and verify health first
+bloom update --rollback   # restore the previous working revision
+bloom uninstall           # put back everything that was there before</code></pre>
+      <p>
+        Updates require a clean checkout and fast-forward to the configured upstream. Keep personal
+        changes in <code>~/.config/hypr/custom</code>, not in the clone. Updated defaults arrive as
+        <code>.new</code> files beside your own.
+      </p>
+
+      <h2>If something goes wrong</h2>
+      <pre><code>bloom recover                     # inspect; changes nothing
+bloom recover --resume            # finish install/removal or recover an update
+bloom recover --restore-originals # remove Bloom and restore pre-install files</code></pre>
+      <p>
+        Recovery is not a filesystem snapshot or an OS rollback. It validates the journal, refuses
+        ambiguous owner edits, and restores Bloom's original files. Keep the checkout and backups
+        with the journal until restoration finishes.
+      </p>
+
+      <h2>Development</h2>
+      <p>
+        <code>bloom dev install</code> and <code>bloom dev uninstall</code> are link-only commands
+        for working on Bloom itself; they do not create a production manifest. The focused installer
+        checks run with:
+      </p>
+      <pre><code>bash tests/cli/test_lifecycle.sh
+CI=true tests/run-all.sh</code></pre>
+      <p>
+        Tests use disposable homes, fake package/service tools and isolated compositors. GitHub CI
+        runs the full gate in an Arch container. Visual soaks are available through
+        <code>bloom dev soak dock</code>, <code>notch</code> and <code>launcher</code>.
+      </p>
+
+      <h2>Good to know</h2>
+      <ul>
+        <li>
+          Bluetooth pairing uses Settings or <code>bluetui</code> &mdash; the Island toggle is a
+          status control, not a pairing dialog.
+        </li>
+        <li>
+          AI chat in Search uses your own API key, stored locally in your keyring. Coding-agent live
+          activities stay entirely local.
+        </li>
+        <li>
+          When another shell or notification daemon is running, choose which service owns each
+          surface in Settings before enabling replacements.
+        </li>
+      </ul>
+
+      <div class="page-links">
+        <a class="pill-link" href="%RELEASE_REPO_URL%">View on GitHub</a>
+        <a class="pill-link secondary" href="/changelog/">What's new in %RELEASE_VERSION%</a>
+        <a class="pill-link secondary" href="/shortcuts/">Keyboard shortcuts</a>
+        <a class="pill-link secondary" href="/faq/">FAQ</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="inner">
+        <span class="sig">
+          <img src="/brand/little-systems.png" alt="Little Systems" />
+          little systems &middot; Bloom for Linux v%RELEASE_VERSION%
+        </span>
+        <span>GPL-3.0 &middot; Arch Linux &amp; Hyprland</span>
+      </div>
+    </footer>
+  </body>
+</html>

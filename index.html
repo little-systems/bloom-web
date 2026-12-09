@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bloom for Linux — Arch Linux &amp; Hyprland Desktop Shell by Little Systems</title>
+    <meta
+      name="description"
+      content="Bloom for Linux (bloom-dots v%RELEASE_VERSION%): the official Bloom desktop shell and dotfiles for Arch Linux and Hyprland, built with Quickshell. Free and open source under GPL-3.0."
+    />
+    <meta name="theme-color" content="#0b0c10" />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <link rel="icon" type="image/png" href="/brand/bloom-128.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bloom for Linux — Arch Linux &amp; Hyprland Desktop Shell" />
+    <meta
+      property="og:description"
+      content="A living notch, workspace-aware dock, float-all window management, coding agent live activities, and Matugen theming for Arch Linux and Hyprland."
+    />
+    <meta property="og:image" content="/press/desktop.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bloom for Linux — Little Systems" />
+    <meta
+      name="twitter:description"
+      content="The official Bloom desktop shell and dotfiles for Arch Linux and Hyprland, built with Quickshell."
+    />
+    <meta name="twitter:image" content="/press/desktop.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Bloom for Linux",
+        "alternateName": "bloom-dots",
+        "applicationCategory": "DesktopEnhancementApplication",
+        "operatingSystem": "Arch Linux (x86_64, ARM64), Hyprland",
+        "softwareVersion": "%RELEASE_VERSION%",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Little Systems"
+        },
+        "codeRepository": "%RELEASE_REPO_URL%"
+      }
+    </script>
+  </head>
+  <body class="bg-black text-white antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
