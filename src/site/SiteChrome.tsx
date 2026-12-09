@@ -152,7 +152,6 @@ export function Reveal({
 const LINKS = [
   { href: "#session", label: "session" },
   { href: "#source", label: "source" },
-  { href: "#install", label: "install" },
   { href: "#releases", label: "releases" },
 ];
 
@@ -174,11 +173,11 @@ export function SiteBar() {
 
       const y = window.scrollY;
       const delta = y - lastY;
-      if (paper || open) {
+      if (paper || open || y < 80) {
         setHidden(false);
-      } else if (delta > 4 && y > 160) {
+      } else if (delta > 6 && y > 180) {
         setHidden(true);
-      } else if (delta < -4) {
+      } else if (delta < -6) {
         setHidden(false);
       }
       lastY = y;
@@ -214,7 +213,7 @@ export function SiteBar() {
       <header className="bl-bar" data-solid={solid ? "true" : "false"} data-hidden={hidden ? "true" : "false"}>
         <div className="bl-bar-inner">
           <a className="bl-mark" href="#top" aria-label="Bloom for Linux, back to top">
-            <img src="/brand/bloom-logo.png" alt="" />
+            <img src="/brand/bloom-128.png" alt="" />
             <span className="bl-mark-name">bloom</span>
             <span className="bl-mark-tag">dots</span>
           </a>
@@ -239,7 +238,7 @@ export function SiteBar() {
               <span>source</span>
             </a>
             <a className="bl-btn bl-btn--primary bl-btn--sm" href="#install">
-              install <ArrowUpRight size={13} strokeWidth={2} />
+              Install on Arch <ArrowUpRight size={13} strokeWidth={2} />
             </a>
             <button
               type="button"
@@ -262,6 +261,9 @@ export function SiteBar() {
               {link.label}
             </a>
           ))}
+          <a href="#install" onClick={() => setOpen(false)}>
+            install
+          </a>
           <a href="/install/" onClick={() => setOpen(false)}>
             install guide
           </a>

@@ -421,6 +421,7 @@ html:has(.bl-site) {
   letter-spacing: -0.045em;
   color: #fff;
   text-wrap: balance;
+  text-shadow: 0 8px 30px rgba(0,0,0,0.45);
 }
 .bl-hero h1 em {
   font-family: var(--mono);
@@ -595,6 +596,7 @@ html:has(.bl-site) {
 .bl-screen-act[data-show="false"] {
   opacity: 0;
   pointer-events: none;
+  visibility: hidden;
 }
 .bl-screen-act[data-act="island"] {
   bottom: clamp(40px, 9svh, 96px);
@@ -1821,23 +1823,40 @@ html:has(.bl-site) {
 
 /* ================================================================= sandbox */
 
+.bl-sandbox { position: fixed; inset: 0; z-index: 90; }
 .bl-sandbox-note {
-  position: fixed;
-  z-index: 90;
+  position: absolute;
+  z-index: 100;
   bottom: 16px;
   left: 18px;
-  padding: 6px 12px;
-  border-radius: 20px;
-  background: rgba(0, 0, 0, 0.7);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 7px 12px;
+  border-radius: 10px;
+  background: rgba(9, 10, 14, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.14);
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
-  pointer-events: none;
-  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
 }
+.bl-sandbox-exit {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.bl-sandbox-exit:hover { background: rgba(255,255,255,0.18); }
+.bl-sandbox-hint { color: rgba(255,255,255,0.42); }
 
 /* ================================================================= reveal */
 

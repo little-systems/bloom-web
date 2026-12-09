@@ -244,6 +244,7 @@ function ActNote({
               type="button"
               className="bl-ctrl"
               data-on={on ? "true" : "false"}
+              aria-pressed={control.stateKey ? on : undefined}
               onClick={() => onCommand(control.command)}
             >
               <span>{control.label}</span>
@@ -321,23 +322,33 @@ export function LinuxHome() {
     if (file) lab(file.command);
   }, [labFile, lab]);
 
+  const sandboxReturnRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!sandbox) return;
+    sandboxReturnRef.current = document.activeElement as HTMLElement | null;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSandbox(false);
     };
     window.addEventListener("keydown", onKey);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    window.requestAnimationFrame(() => {
+      const btn = document.querySelector<HTMLButtonElement>(".bl-sandbox-exit");
+      btn?.focus();
+    });
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = previous;
+      sandboxReturnRef.current?.focus?.();
     };
   }, [sandbox]);
 
+  const scrollBehavior = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
   const openFile = (id: string) => {
     setLabFile(id);
-    document.getElementById("source")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("source")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   };
 
   const copyDoctor = () => {
@@ -349,7 +360,7 @@ export function LinuxHome() {
     if (!el) return;
     const range = el.offsetHeight - window.innerHeight;
     const top = el.offsetTop + (index / SCREENS) * range + 4;
-    window.scrollTo({ top, behavior: "smooth" });
+    window.scrollTo({ top, behavior: scrollBehavior() });
   };
 
   const camera = act === 0 ? HERO_CAMERA : ACTS[act - 1].camera;
@@ -390,17 +401,20 @@ export function LinuxHome() {
 
                   <div className="bl-screen-scrim" data-act={activeAct?.id ?? "hero"} aria-hidden="true" />
 
-                  <div className="bl-screen-hero" data-hidden={act !== 0 ? "true" : "false"}>
+                  <div className="bl-screen-hero" data-hidden={act !== 0 ? "true" : "false"} aria-hidden={act !== 0 ? "true" : "false"} inert={act !== 0 ? true : undefined}>
                     <Hero onSandbox={() => setSandbox(true)} onCopy={copyDoctor} />
                   </div>
 
-                  {ACTS.map((entry, index) => (
+                  {ACTS.map((entry, index) => {
+                    const on = act === index + 1;
+                    return (
                     <div
                       key={entry.id}
                       className="bl-screen-act"
                       data-act={entry.id}
-                      data-show={act === index + 1 ? "true" : "false"}
-                      aria-hidden={act === index + 1 ? "false" : "true"}
+                      data-show={on ? "true" : "false"}
+                      aria-hidden={on ? "false" : "true"}
+                      inert={!on ? true : undefined}
                     >
                       <ActNote
                         act={entry}
@@ -409,7 +423,8 @@ export function LinuxHome() {
                         onOpenFile={openFile}
                       />
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 <div className="bl-deck">
@@ -617,8 +632,8 @@ export function LinuxHome() {
                   <div>
                     <b>Clone the checkout</b>
                     <p>
-                      Use your own user on an existing Arch system, or <code>/tmp/bloom</code> inside{" "}
-                      <code>arch-chroot</code> before the first boot.
+                      Clone it once into <code>~/.local/share/bloom</code>. On a fresh install, do the
+                      same from <code>arch-chroot</code> so Bloom lands in your new user&apos;s home.
                     </p>
                   </div>
                 </li>
@@ -658,11 +673,10 @@ export function LinuxHome() {
                 <TerminalBlock
                   path="bash — as your user"
                   lines={[
-                    { kind: "cmd", text: "git clone https://github.com/little-systems/bloom-dots" },
-                    { kind: "cmd", text: "cd bloom-dots" },
-                    { kind: "cmd", text: "./bin/bloom install --dry-run" },
+                    { kind: "cmd", text: "git clone https://github.com/little-systems/bloom-dots ~/.local/share/bloom" },
+                    { kind: "cmd", text: "~/.local/share/bloom/bin/bloom install --dry-run" },
                     { kind: "dim", text: "# every package, service and file, then nothing changed" },
-                    { kind: "cmd", text: "./bin/bloom install" },
+                    { kind: "cmd", text: "~/.local/share/bloom/bin/bloom install" },
                     { kind: "dim", text: "# reboot to the Bloom login screen" },
                     { kind: "cmd", text: "bloom doctor" },
                     { kind: "ok", text: "[ok] 15 probes · no issues" },
@@ -825,7 +839,7 @@ export function LinuxHome() {
       <SiteFooter />
 
       {sandbox && (
-        <>
+        <div className="bl-sandbox" role="dialog" aria-modal="true" aria-label="Bloom live session">
           <HyprlandDesktop
             mode="sandbox"
             actId="desktop"
@@ -835,13 +849,17 @@ export function LinuxHome() {
             onExitSandbox={() => setSandbox(false)}
             onOpenInstall={() => {
               setSandbox(false);
-              document.getElementById("install")?.scrollIntoView({ behavior: "smooth" });
+              document.getElementById("install")?.scrollIntoView({ behavior: scrollBehavior() });
             }}
           />
-          <div className="bl-sandbox-note" aria-hidden="true">
-            esc to exit · this is the real shell
+          <div className="bl-sandbox-note">
+            <span>Live session</span>
+            <button type="button" className="bl-sandbox-exit" onClick={() => setSandbox(false)}>
+              Exit
+            </button>
+            <span className="bl-sandbox-hint">Esc</span>
           </div>
-        </>
+        </div>
       )}
     </div>
   );
