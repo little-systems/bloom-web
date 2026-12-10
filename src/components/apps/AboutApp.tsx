@@ -11,6 +11,12 @@ interface AboutAppProps {
 	onOpenApp: (appId: string) => void;
 }
 
+type ReleaseAsset = { name: string; browser_download_url: string };
+type LatestRelease = { tag_name: string; assets: ReleaseAsset[] };
+type ArchitectureHints = {
+	getHighEntropyValues?: (hints: string[]) => Promise<{ architecture?: string }>;
+};
+
 export default function AboutApp({ githubUrl, downloadUrl, accentColor, onOpenApp }: AboutAppProps) {
 	const [releaseInfo, setReleaseInfo] = useState({
 		version: bundledReleases[0].tag_name,
@@ -18,22 +24,37 @@ export default function AboutApp({ githubUrl, downloadUrl, accentColor, onOpenAp
 	});
 
 	useEffect(() => {
-		fetch("https://api.github.com/repos/little-systems/bloom/releases/latest")
-			.then((res) => res.json())
-			.then((data) => {
-				if (data?.tag_name) {
-					const asset = data.assets?.find(
-						(a: any) =>
-							a.name.endsWith(".exe") || a.name.endsWith(".msi") || a.name.endsWith(".zip")
-					);
-					setReleaseInfo({
-						version: data.tag_name,
-						downloadUrl: asset?.browser_download_url || downloadUrl
-					});
-				}
+		const controller = new AbortController();
+		const uaData = (navigator as Navigator & { userAgentData?: ArchitectureHints }).userAgentData;
+		const architecture = uaData?.getHighEntropyValues?.(["architecture"]).catch(() => undefined);
+
+		Promise.all([
+			fetch("https://api.github.com/repos/little-systems/bloom/releases/latest", {
+				signal: controller.signal
+			}).then(async (response): Promise<LatestRelease> => {
+				if (!response.ok) throw new Error("Could not load the latest Bloom release");
+				return response.json();
+			}),
+			architecture
+		])
+			.then(([release, hints]) => {
+				if (controller.signal.aborted || !release.tag_name) return;
+				const assets = release.assets ?? [];
+				const preferred = hints?.architecture === "arm" ? "_arm64-setup.exe" : "_x64-setup.exe";
+				const asset =
+					assets.find(({ name }) => name.endsWith(preferred)) ??
+					assets.find(({ name }) => name.endsWith("_x64-setup.exe"));
+				setReleaseInfo({
+					version: release.tag_name,
+					downloadUrl: asset?.browser_download_url ?? downloadUrl
+				});
 			})
-			.catch(() => {});
-	}, []);
+			.catch(() => {
+				// The release page remains available when the GitHub API cannot be reached.
+			});
+
+		return () => controller.abort();
+	}, [downloadUrl]);
 
 	return (
 		<div className="relative h-full w-full bg-transparent text-white flex flex-col select-none font-sans">
