@@ -1823,7 +1823,18 @@ html:has(.bl-site) {
 
 /* ================================================================= sandbox */
 
-.bl-sandbox { position: fixed; inset: 0; z-index: 90; }
+.bl-sandbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+}
 .bl-sandbox-note {
   position: absolute;
   z-index: 100;

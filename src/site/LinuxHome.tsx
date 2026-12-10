@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Github, Play, Terminal } from "lucide-react";
 import {
   HyprlandDesktop,
@@ -322,29 +322,37 @@ export function LinuxHome() {
     if (file) lab(file.command);
   }, [labFile, lab]);
 
-  const sandboxReturnRef = useRef<HTMLElement | null>(null);
-  useEffect(() => {
-    if (!sandbox) return;
-    sandboxReturnRef.current = document.activeElement as HTMLElement | null;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSandbox(false);
-    };
-    window.addEventListener("keydown", onKey);
-    const previous = document.body.style.overflow;
+  const sandboxRef = useRef<HTMLDialogElement>(null);
+  const sandboxExitRef = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    const dialog = sandboxRef.current;
+    if (!sandbox || !dialog) return;
+
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    window.requestAnimationFrame(() => {
-      const btn = document.querySelector<HTMLButtonElement>(".bl-sandbox-exit");
-      btn?.focus();
-    });
+    dialog.showModal();
+    sandboxExitRef.current?.focus();
+
     return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previous;
-      sandboxReturnRef.current?.focus?.();
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
     };
   }, [sandbox]);
 
   const scrollBehavior = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+  const closeSandbox = () => {
+    sandboxRef.current?.close();
+    setSandbox(false);
+  };
+
+  const openInstall = () => {
+    closeSandbox();
+    const install = document.getElementById("install");
+    install?.focus({ preventScroll: true });
+    install?.scrollIntoView({ behavior: scrollBehavior() });
+  };
 
   const openFile = (id: string) => {
     setLabFile(id);
@@ -613,7 +621,7 @@ export function LinuxHome() {
         </section>
 
         {/* ===================================================== install */}
-        <section id="install" className="bl-paper bl-install">
+        <section id="install" className="bl-paper bl-install" tabIndex={-1}>
           <div className="bl-wrap">
             <header className="bl-paper-head">
               <p className="bl-label">// install</p>
@@ -839,27 +847,32 @@ export function LinuxHome() {
       <SiteFooter />
 
       {sandbox && (
-        <div className="bl-sandbox" role="dialog" aria-modal="true" aria-label="Bloom live session">
+        <dialog
+          ref={sandboxRef}
+          className="bl-sandbox"
+          aria-label="Bloom live session"
+          onCancel={(event) => {
+            event.preventDefault();
+            closeSandbox();
+          }}
+        >
           <HyprlandDesktop
             mode="sandbox"
             actId="desktop"
             localT={0}
             cameraScale={1}
             cameraYPercent={0}
-            onExitSandbox={() => setSandbox(false)}
-            onOpenInstall={() => {
-              setSandbox(false);
-              document.getElementById("install")?.scrollIntoView({ behavior: scrollBehavior() });
-            }}
+            onExitSandbox={closeSandbox}
+            onOpenInstall={openInstall}
           />
           <div className="bl-sandbox-note">
             <span>Live session</span>
-            <button type="button" className="bl-sandbox-exit" onClick={() => setSandbox(false)}>
+            <button type="button" ref={sandboxExitRef} className="bl-sandbox-exit" onClick={closeSandbox}>
               Exit
             </button>
             <span className="bl-sandbox-hint">Esc</span>
           </div>
-        </div>
+        </dialog>
       )}
     </div>
   );
