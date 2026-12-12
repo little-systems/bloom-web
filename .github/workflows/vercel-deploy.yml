@@ -18,6 +18,15 @@ on:
         description: Deploy to production instead of a preview
         required: true
         type: boolean
+      site:
+        description: Vercel project name, used for the GitHub environment (e.g. bloom-mac)
+        required: true
+        type: string
+      production-url:
+        description: The site's public URL, shown for production deploys
+        required: false
+        type: string
+        default: ""
       ref:
         description: Git ref to deploy (empty for the commit that triggered the caller)
         required: false
@@ -35,6 +44,10 @@ jobs:
   deploy:
     name: ${{ inputs.production && 'Production' || 'Preview' }}
     runs-on: ubuntu-latest
+    # Records the deploy in the repository's Deployments tab, named like Vercel's own environments.
+    environment:
+      name: ${{ inputs.production && 'Production' || 'Preview' }} – ${{ inputs.site }}
+      url: ${{ inputs.production && inputs.production-url != '' && inputs.production-url || steps.deploy.outputs.url }}
     concurrency:
       group: vercel-${{ inputs.project-id }}-${{ inputs.production && 'production' || github.ref }}
       cancel-in-progress: ${{ !inputs.production }}
