@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { MotionConfig } from "framer-motion";
 import { SINGLE_WINDOW_WIDTH } from "./lib/workspace";
 import EdgeOverlays from "./components/EdgeOverlays";
+import FamilyNotice from "./components/FamilyNotice";
 import { sampleShelfItems, type ShelfItem } from "./components/ShelfSurface";
 import type { DemoRequest, DemoTarget } from "./lib/demo";
 
@@ -327,6 +328,7 @@ export default function App() {
 					</div>
 
 					<EdgeOverlays request={demoRequest} volume={playback.volume * 100} brightness={brightness} onVolumeChange={(value) => setPlaybackState({ volume: value / 100 })} onBrightnessChange={setBrightness} />
+					<FamilyNotice />
 					{!focusedApp && <button className="desktop-return" onClick={() => handleOpenApp("about")}>Open Bloom · explore & download</button>}
 					<Dock
 						settings={settings}
