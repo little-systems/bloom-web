@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Coffee, Download, ArrowUpRight } from "lucide-react";
-import { LINUX_URL } from "../LinuxNotice";
 import { bundledReleases } from "../../data/releases";
+import BloomFamily from "../BloomFamily";
 import TextPressure from "../TextPressure";
 
 interface AboutAppProps {
@@ -165,7 +165,7 @@ export default function AboutApp({ githubUrl, downloadUrl, accentColor, onOpenAp
 						<ArrowUpRight size={10} />
 					</a>
 				</div>
-				<a className="linux-download" href={LINUX_URL} target="_blank" rel="noopener noreferrer">On Linux? Meet Bloom Dots <ArrowUpRight size={12} /></a>
+				<BloomFamily accentColor={accentColor} />
 				<a className="support-link" href="https://buymeacoffee.com/sehaz" target="_blank" rel="noopener noreferrer"><Coffee size={13} /> Help Bloom get signed · Buy me a coffee <ArrowUpRight size={12} /></a>
 			</div>
 		</div>
