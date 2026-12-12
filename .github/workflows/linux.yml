@@ -3,9 +3,9 @@ name: Linux site
 on:
   push:
     branches: [main]
-    paths: ["linux/**", ".github/workflows/linux.yml"]
+    paths: ["linux/**", ".github/workflows/linux.yml", ".github/workflows/vercel-deploy.yml"]
   pull_request:
-    paths: ["linux/**", ".github/workflows/linux.yml"]
+    paths: ["linux/**", ".github/workflows/linux.yml", ".github/workflows/vercel-deploy.yml"]
   workflow_dispatch:
 
 permissions:
@@ -49,3 +49,26 @@ jobs:
       - run: npm run sync:check
         env:
           BLOOM_DOTS_DIR: ${{ github.workspace }}/bloom-dots
+
+  # Deploys go to the Little Systems Vercel account. They are skipped until VERCEL_ORG_ID and
+  # VERCEL_PROJECT_ID_LINUX are set as repository variables.
+  deploy:
+    name: Deploy to production
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.VERCEL_ORG_ID != '' && vars.VERCEL_PROJECT_ID_LINUX != ''
+    uses: ./.github/workflows/vercel-deploy.yml
+    with:
+      project-id: ${{ vars.VERCEL_PROJECT_ID_LINUX }}
+      production: true
+    secrets: inherit
+
+  preview:
+    name: Deploy a preview
+    needs: build
+    # Secrets aren't available to pull requests from forks, so only branches in this repository get previews.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.VERCEL_ORG_ID != '' && vars.VERCEL_PROJECT_ID_LINUX != ''
+    uses: ./.github/workflows/vercel-deploy.yml
+    with:
+      project-id: ${{ vars.VERCEL_PROJECT_ID_LINUX }}
+      production: false
+    secrets: inherit

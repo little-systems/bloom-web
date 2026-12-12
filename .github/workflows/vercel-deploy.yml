@@ -1,0 +1,67 @@
+name: Vercel deploy
+
+# Builds one site with the Vercel CLI and deploys the prebuilt output to its Vercel project in the
+# Little Systems Vercel account. The sites' own workflows call this; Vercel's Git integration is not used.
+#
+# Needs, in this repository's settings:
+#   secret   VERCEL_TOKEN              a token from the Little Systems Vercel account
+#   variable VERCEL_ORG_ID             that account's team ID
+#   variable VERCEL_PROJECT_ID_<SITE>  the project ID, passed in as project-id
+on:
+  workflow_call:
+    inputs:
+      project-id:
+        description: Vercel project ID
+        required: true
+        type: string
+      production:
+        description: Deploy to production instead of a preview
+        required: true
+        type: boolean
+      ref:
+        description: Git ref to deploy (empty for the commit that triggered the caller)
+        required: false
+        type: string
+        default: ""
+    outputs:
+      url:
+        description: The deployment URL
+        value: ${{ jobs.deploy.outputs.url }}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: ${{ inputs.production && 'Production' || 'Preview' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: vercel-${{ inputs.project-id }}-${{ inputs.production && 'production' || github.ref }}
+      cancel-in-progress: ${{ !inputs.production }}
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ inputs.project-id }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_TELEMETRY_DISABLED: "1"
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Install the Vercel CLI
+        run: npm install --global vercel@68
+      # The project's root directory setting (mac, linux) is relative to the repository, so the CLI runs from the root.
+      - name: Pull project settings and environment
+        run: vercel pull --yes --environment=${{ inputs.production && 'production' || 'preview' }} --token="$VERCEL_TOKEN"
+      - name: Build
+        run: vercel build ${{ inputs.production && '--prod' || '' }} --token="$VERCEL_TOKEN"
+      - name: Deploy
+        id: deploy
+        run: |
+          url=$(vercel deploy --prebuilt ${{ inputs.production && '--prod' || '' }} --token="$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed: $url" >> "$GITHUB_STEP_SUMMARY"
