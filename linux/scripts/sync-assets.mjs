@@ -5,8 +5,9 @@ import { fileURLToPath } from "node:url";
 
 const checkOnly = process.argv.includes("--check");
 const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const dotsRoot = resolve(siteRoot, process.env.BLOOM_DOTS_DIR ?? "../bloom-dots");
-const workspaceRoot = resolve(siteRoot, "..");
+const dotsRoot = resolve(siteRoot, process.env.BLOOM_DOTS_DIR ?? "../../bloom-dots");
+// This site lives in linux/ of bloom-web; the Mac and Windows sites are its siblings.
+const repoRoot = resolve(siteRoot, "..");
 
 const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
 
@@ -53,8 +54,8 @@ syncFile(
 
 // Studio mark (little systems wind-up logo)
 const studioLogoCandidates = [
-  join(workspaceRoot, "bloom-mac-releases/site/public/brand/little-systems.png"),
-  join(workspaceRoot, "bloom/website/public/bloom.png"),
+  join(repoRoot, "mac/public/brand/little-systems.png"),
+  join(repoRoot, "windows/public/bloom.png"),
 ];
 const studioLogo = studioLogoCandidates.find((p) => existsSync(p));
 if (studioLogo) {

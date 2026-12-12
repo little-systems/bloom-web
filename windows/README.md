@@ -1,7 +1,7 @@
 # Bloom web
 
 The interactive Bloom desktop demo, published at https://bloom.sehaz.space.
-React + TypeScript + Vite; use npm inside `website/` (the desktop app uses Bun).
+React + TypeScript + Vite. Run npm in this folder (`windows/`); the desktop app uses Bun.
 
 ```sh
 npm ci

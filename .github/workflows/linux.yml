@@ -1,0 +1,51 @@
+name: Linux site
+
+on:
+  push:
+    branches: [main]
+    paths: ["linux/**", ".github/workflows/linux.yml"]
+  pull_request:
+    paths: ["linux/**", ".github/workflows/linux.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: linux
+
+jobs:
+  build:
+    name: Lint and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: linux/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  assets:
+    name: Assets match bloom-dots
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: little-systems/bloom-dots
+          path: bloom-dots
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm run sync:check
+        env:
+          BLOOM_DOTS_DIR: ${{ github.workspace }}/bloom-dots

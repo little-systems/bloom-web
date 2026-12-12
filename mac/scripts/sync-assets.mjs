@@ -3,7 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 
 const siteRoot = path.resolve(import.meta.dirname, "..");
-// The private bloom-mac checkout: BLOOM_MAC_DIR, or a sibling of this repository (site/ lives in bloom-mac-releases).
+// The private bloom-mac checkout: BLOOM_MAC_DIR, or a sibling of this repository (this site lives in mac/ of bloom-web).
 const macRoot = path.resolve(process.env.BLOOM_MAC_DIR || path.join(siteRoot, "../../bloom-mac"));
 if (!fs.existsSync(path.join(macRoot, "Sources"))) {
   console.error(`No bloom-mac checkout at ${macRoot}. Set BLOOM_MAC_DIR to sync brand and device assets.`);
