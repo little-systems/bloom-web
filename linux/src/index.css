@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --canvas-black: #000000;
+  --canvas-elevated: #0a0a0c;
+  --surface-inset: #111215;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-hover: rgba(255, 255, 255, 0.16);
+  --text-primary: #f5f5f7;
+  --text-secondary: #86868b;
+  --text-tertiary: #5a5a60;
+  --bloom-accent: #ffffff;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--canvas-black);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--canvas-black);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Bloom rounded desktop screen corners (shell/modules/corners) */
+.bloom-screen-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: #000000;
+  pointer-events: none;
+  z-index: 45;
+}
+.bloom-screen-corner.tl {
+  top: 0;
+  left: 0;
+  clip-path: path("M 0 0 L 24 0 C 11 0, 0 11, 0 24 Z");
+}
+.bloom-screen-corner.tr {
+  top: 0;
+  right: 0;
+  clip-path: path("M 24 0 L 0 0 C 13 0, 24 11, 24 24 Z");
+}
+.bloom-screen-corner.bl {
+  bottom: 0;
+  left: 0;
+  clip-path: path("M 0 24 L 0 0 C 0 13, 11 24, 24 24 Z");
+}
+.bloom-screen-corner.br {
+  bottom: 0;
+  right: 0;
+  clip-path: path("M 24 24 L 24 0 C 24 13, 13 24, 0 24 Z");
+}
+
+/* Reflective edge shine (Settings -> Appearance -> Edge shine) */
+.bloom-edge-shine {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset -1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Monochrome studio breath behind Hero */
+@keyframes bloomStudioBreath {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes bloomPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bloomVizBar {
+  0%,
+  100% {
+    transform: scaleY(0.24);
+  }
+  50% {
+    transform: scaleY(0.95);
+  }
+}
+
+/* Clean custom slider matching Bloom Linux CcSlider */
+.bloom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+  cursor: pointer;
+}
+
+.bloom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bloom-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.bloom-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 0;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
