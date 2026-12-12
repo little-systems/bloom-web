@@ -1,0 +1,30 @@
+name: Vercel account check (temporary)
+
+# Prints the Little Systems Vercel team ID and confirms the Mac and Linux projects are in it.
+# Only IDs and names are printed; the token is never echoed. Remove this file once the variables are set.
+on:
+  push:
+    branches: [ci/deploy-from-actions]
+    paths: [".github/workflows/vercel-whoami.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - name: Teams this token can reach
+        run: |
+          curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" https://api.vercel.com/v2/teams \
+            | jq -r '.teams[] | "team \(.id)  slug=\(.slug)  name=\(.name)"'
+      - name: The two projects
+        run: |
+          for team in $(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" https://api.vercel.com/v2/teams | jq -r '.teams[].id'); do
+            for p in bloom-mac bloom-for-linux; do
+              curl -sS -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$p?teamId=$team" \
+                | jq -r --arg t "$team" 'if .id then "project \(.name)  id=\(.id)  root=\(.rootDirectory)  team=\($t)" else empty end'
+            done
+          done
