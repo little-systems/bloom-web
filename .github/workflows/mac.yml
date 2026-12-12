@@ -63,8 +63,9 @@ jobs:
   preview:
     name: Deploy a preview
     needs: build
-    # Secrets aren't available to pull requests from forks, so only branches in this repository get previews.
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.VERCEL_ORG_ID != '' && vars.VERCEL_PROJECT_ID_MAC != ''
+    # Secrets aren't available to pull requests from forks or to Dependabot, so only other branches in this
+    # repository get previews. Dependabot PRs still build and run their checks.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]' && vars.VERCEL_ORG_ID != '' && vars.VERCEL_PROJECT_ID_MAC != ''
     uses: ./.github/workflows/vercel-deploy.yml
     with:
       project-id: ${{ vars.VERCEL_PROJECT_ID_MAC }}
