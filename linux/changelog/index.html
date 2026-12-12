@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Changelog — Bloom for Linux %RELEASE_VERSION%</title>
+    <meta
+      name="description"
+      content="Every Bloom for Linux release, from v%RELEASE_VERSION% back to the first. Window management, the Island, the dock, agent live activities, theming and more."
+    />
+    <meta name="theme-color" content="#e6e7eb" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet" />
+    <link rel="canonical" href="%SITE_URL%/changelog/" />
+    <link rel="icon" type="image/png" href="/brand/bloom-128.png" />
+    <link rel="stylesheet" href="/src/pages.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="/">
+          <img src="/brand/bloom-128.png" alt="Bloom logo" />
+          <span>Bloom for Linux</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="/install/">Install</a>
+          <a href="/shortcuts/">Shortcuts</a>
+          <a href="/changelog/" aria-current="page">Changelog</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/press/">Press</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <p class="eyebrow">Release notes</p>
+      <h1>Changelog.</h1>
+      <p class="lead">
+        Bloom for Linux is at v%RELEASE_VERSION% (%RELEASE_DATE%). Every release below ships from the
+        same repository and the same installer.
+      </p>
+
+      <div class="page-links">
+        <a class="pill-link" href="%RELEASE_TAG_URL%">Release on GitHub</a>
+        <a class="pill-link secondary" href="/install/">Install guide</a>
+      </div>
+
+%CHANGELOG_HTML%
+
+      <h2>Stay current</h2>
+      <p>
+        <code>bloom update</code> stages the next revision and verifies health before switching.
+        <code>bloom update --rollback</code> returns to the previous working revision. Every release
+        is tagged in the repository, so you can read the exact diff.
+      </p>
+      <div class="page-links">
+        <a class="pill-link" href="%RELEASE_REPO_URL%/releases">All GitHub releases</a>
+        <a class="pill-link secondary" href="%RELEASE_REPO_URL%/commits/main">Commit history</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="inner">
+        <span class="sig">
+          <img src="/brand/little-systems.png" alt="Little Systems" />
+          little systems &middot; Bloom for Linux v%RELEASE_VERSION%
+        </span>
+        <span>GPL-3.0 &middot; Arch Linux &amp; Hyprland</span>
+      </div>
+    </footer>
+  </body>
+</html>

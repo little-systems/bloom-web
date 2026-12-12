@@ -1,0 +1,13 @@
+{
+  "name": "Bloom for Linux",
+  "short_name": "Bloom Linux",
+  "description": "The official Bloom desktop shell and dotfiles for Arch Linux and Hyprland.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0c10",
+  "theme_color": "#0b0c10",
+  "icons": [
+    { "src": "/brand/bloom-128.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "/brand/bloom-logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
