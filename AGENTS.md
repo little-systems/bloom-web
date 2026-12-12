@@ -9,8 +9,8 @@ Never share code or dependencies between sites through the repository root.
 - **`windows/`** is published at https://bloom.sehaz.space by the `bloom-web` Vercel project. That project belongs
   to the Windows maintainer. The Windows app fetches `https://bloom.sehaz.space/announcements.json`, served from
   `windows/public/announcements.json`, so keep that file's path and format. It is the only copy of the Windows
-  site: `bloom/website/` has been retired.
-- **`linux/`** has no production host yet. `DESIGN.md` records its design. `npm run sync:assets` copies brand,
+  site. The old copies (`bloom/website/`, `bloom-mac-releases/site/` and the local `bloom-dots-site` repo) are retired: this repository is the only source for the Bloom websites.
+- **`linux/`** is published at https://bloom-for-linux.vercel.app by the `bloom-for-linux` Vercel project. `DESIGN.md` records its design. `npm run sync:assets` copies brand,
   wallpaper, agent and device art from a `bloom-dots` checkout (`../../bloom-dots`, or `BLOOM_DOTS_DIR`).
 - **`mac/`** is published at https://bloom-for-mac.vercel.app by the `bloom-mac` Vercel project. Releases,
   `appcast.xml` and downloads stay in `little-systems/bloom-mac-releases`.

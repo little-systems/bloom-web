@@ -6,7 +6,7 @@ its own lockfile, CI workflow and Vercel project, so the sites build and deploy 
 | Folder | Site | Product source |
 | --- | --- | --- |
 | [`windows/`](windows) | [bloom.sehaz.space](https://bloom.sehaz.space): the interactive Bloom desktop demo | [little-systems/bloom](https://github.com/little-systems/bloom) |
-| [`linux/`](linux) | Bloom for Linux: a live Hyprland session with its source attached (not yet published) | [little-systems/bloom-dots](https://github.com/little-systems/bloom-dots) |
+| [`linux/`](linux) | [bloom-for-linux.vercel.app](https://bloom-for-linux.vercel.app): Bloom for Linux, a live Hyprland session with its source attached | [little-systems/bloom-dots](https://github.com/little-systems/bloom-dots) |
 | [`mac/`](mac) | [bloom-for-mac.vercel.app](https://bloom-for-mac.vercel.app): Bloom for Mac | [little-systems/bloom-mac-releases](https://github.com/little-systems/bloom-mac-releases) |
 
 ## Working on a site
