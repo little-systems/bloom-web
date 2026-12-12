@@ -33,7 +33,7 @@ export default function FeaturesApp({ onDemo, onOpenApp, shelfItems, onShelfItem
   <div className="guide-body">
    <nav className="guide-index" aria-label="Bloom features">
     {chapters.map((item, i) => <button key={item.id} aria-current={selected === item.id ? "page" : undefined} onClick={() => setSelected(item.id)}><span>0{i + 1}</span>{item.label}<ChevronRight size={12} /></button>)}
-    <div className="guide-platform">Made for Windows.<br />Also blooming on Linux.</div>
+    <div className="guide-platform">Made for Windows.<br />Also blooming on macOS &amp; Linux.</div>
    </nav>
    <main className="guide-chapter" key={selected}>
     <div className="guide-heading"><span className="guide-kicker">0{index + 1} / {chapter.label}</span><h1>{chapter.title}</h1><p>{chapter.description}</p></div>

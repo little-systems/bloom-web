@@ -4,20 +4,17 @@
 .app-window { container-type: inline-size; }
 .window-content { overscroll-behavior: contain; }
 .about-content { height: auto; }
-.about-hero { min-height: 240px; padding-block: 8px; }
+.about-hero { min-height: 224px; padding-block: 8px; }
 .explore-shortcuts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 0 0 18px; }
 .explore-shortcuts button { display: inline-flex; align-items: center; gap: 4px; color: #d6c4d8; font-size: 11px; cursor: pointer; }
 .explore-shortcuts button:hover { color: white; }
-.linux-download { display: flex; justify-content: center; align-items: center; gap: 5px; margin-top: 14px; color: #c7bdcf; font-size: 11px; }
-.linux-download:hover { color: white; }
-.linux-notice { position: absolute; z-index: 60; top: 68px; right: 22px; width: 300px; display: flex; gap: 12px; padding: 18px; border-radius: 18px; border: 1px solid #ffffff18; background: #16131cdd; backdrop-filter: blur(24px); box-shadow: 0 16px 45px #0003; }
-.linux-notice img { object-fit: contain; align-self: flex-start; margin-top: 3px; }
-.notice-eyebrow { font-size: 8px; letter-spacing: 0.14em; color: #e8c5e5; }
-.linux-notice h2 { margin: 3px 0 5px; font-size: 18px; font-weight: 600; letter-spacing: -0.4px; }
-.linux-notice p { font-size: 11px; color: #c6bdcc; line-height: 1.6; margin-bottom: 10px; }
-.linux-notice a { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; }
-.linux-notice > button { position: absolute; top: 8px; right: 8px; padding: 6px; border-radius: 50%; color: #b7b1bc; cursor: pointer; }
-.linux-notice > button:hover { background: #ffffff15; color: white; }
+.bloom-family { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #ffffff0d; }
+.bloom-family-title { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #ffffff4a; white-space: nowrap; }
+.bloom-family-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.bloom-family-link { display: inline-flex; align-items: center; gap: 3px; padding: 4px 7px; border-radius: 999px; border: 1px solid #ffffff0f; background: #ffffff08; color: #cfc4d2; font-size: 10px; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; transition: background .15s, color .15s, border-color .15s; }
+.bloom-family-link:hover { background: #ffffff12; color: white; }
+.bloom-family-link.is-current { color: white; }
+.bloom-family-here { font-size: 8px; font-weight: 500; opacity: .45; }
 .desktop-return { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); padding: 14px 22px; border-radius: 16px; background: #100f18bd; border: 1px solid #ffffff25; cursor: pointer; white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
 .cc-pill-tile { border-radius: 999px; }
@@ -35,10 +32,6 @@
 .dock-icon { flex-shrink: 0; }
 .dock-icon.branded-icon { background: none !important; border: none; box-shadow: none; }
 .dock-icon.branded-icon img { width: 32px; height: 32px; }
-@media (max-width: 1399px) { .linux-notice { top: auto; bottom: 96px; } }
-@media (max-width: 1099px), (max-height: 619px) {
-  .linux-notice { display: none; } /* Permanent Linux link remains in About. */
-}
 @media (max-width: 1099px), (max-height: 619px) {
   .app-window { background: rgba(10,10,15,.88) !important; }
 }
@@ -65,7 +58,10 @@
   .about-content { padding: 18px; }
   .about-hero { min-height: 300px; }
   .about-content p { font-size: 12px; }
-  .explore-shortcuts button, .linux-download { min-height: 36px; }
+  .explore-shortcuts button { min-height: 36px; }
+  .bloom-family { flex-direction: column; align-items: flex-start; gap: 7px; }
+  .bloom-family-links { justify-content: flex-start; }
+  .bloom-family-link { min-height: 30px; padding-inline: 9px; }
   .app-window > div:first-child > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .app-window > div:first-child button { min-height: 40px; }
   .app-window > div:first-child button[disabled] { display: none; }
@@ -77,7 +73,7 @@
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .app-window, .linux-notice { background: #111017 !important; backdrop-filter: none !important; }
+  .app-window { background: #111017 !important; backdrop-filter: none !important; }
 }
 
 .demo-quick-panel { position: absolute; top: 36px; width: 100%; padding: 14px; font-size: 11px; }
@@ -115,8 +111,6 @@
  .music-track-row { grid-template-columns: 18px minmax(0,1fr) 24px; }
  .music-track-art, .music-track-row > span { display: none; }
 }
-
-@media (max-height: 719px) { .linux-notice { display: none; } }
 
 .notch-shelf-panel { position: absolute; top: 36px; left: 0; width: 100%; height: calc(100% - 36px); }
 .notch-touch-tabs { max-width: calc(100vw - 16px); overflow-x: auto; }

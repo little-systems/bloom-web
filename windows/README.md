@@ -49,9 +49,9 @@ and offline visits still show useful notes. No GitHub token ships to the browser
 
 ## Publishing
 
-This directory is also kept in the app repository for development. The website
-is published from the **root** of `little-systems/bloom-web`, not from the desktop
-app repository. Reconcile current web-repo changes before copying source, assets,
+The site is published from `windows/` in `little-systems/bloom-web`; that folder
+is the Vercel project's Root Directory. It is not deployed from the desktop app
+repository. Reconcile current web-repo changes before copying source, assets,
 configuration and the npm lockfile; preserve production announcements and support
 links. Do not copy `node_modules`, `dist` or any Git metadata.
 

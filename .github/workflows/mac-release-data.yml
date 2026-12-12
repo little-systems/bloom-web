@@ -2,7 +2,8 @@ name: Mac release data
 
 # Bloom for Mac releases are published in little-systems/bloom-mac-releases, so this repository can't
 # see the release event. It checks the latest release every hour instead, and on demand. When the
-# release changed, it rewrites mac/src/data/release.json and commits it to main, which deploys the Mac site.
+# release changed, it rewrites mac/src/data/release.json, commits it to main and deploys the Mac site. A push made
+# with GITHUB_TOKEN doesn't start other workflows, so this workflow deploys the site itself.
 # bloom-mac-releases can also trigger it straight away with a repository_dispatch of type "mac-release".
 on:
   schedule:
@@ -26,8 +27,8 @@ jobs:
   update:
     name: Update the Mac site's release data
     runs-on: ubuntu-latest
-    env:
-      VERCEL_DEPLOY_HOOK: ${{ secrets.MAC_VERCEL_DEPLOY_HOOK }}
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     defaults:
       run:
         working-directory: mac
@@ -57,7 +58,16 @@ jobs:
           git commit -m "chore(mac): release data for Bloom for Mac $version"
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
-      - name: Deploy the Mac site
-        # A Deploy Hook rebuilds production even when Vercel skips commits made by a bot.
-        if: steps.commit.outputs.changed == 'true' && env.VERCEL_DEPLOY_HOOK != ''
-        run: curl -fsS -X POST "$VERCEL_DEPLOY_HOOK" > /dev/null
+
+  deploy:
+    name: Deploy the Mac site
+    needs: update
+    if: needs.update.outputs.changed == 'true' && vars.VERCEL_ORG_ID != '' && vars.VERCEL_PROJECT_ID_MAC != ''
+    uses: ./.github/workflows/vercel-deploy.yml
+    with:
+      project-id: ${{ vars.VERCEL_PROJECT_ID_MAC }}
+      production: true
+      site: bloom-mac
+      production-url: https://bloom-for-mac.vercel.app
+      ref: main
+    secrets: inherit
