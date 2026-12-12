@@ -60,6 +60,8 @@ jobs:
     with:
       project-id: ${{ vars.VERCEL_PROJECT_ID_LINUX }}
       production: true
+      site: bloom-for-linux
+      production-url: https://bloom-for-linux.vercel.app
     secrets: inherit
 
   preview:
@@ -71,4 +73,5 @@ jobs:
     with:
       project-id: ${{ vars.VERCEL_PROJECT_ID_LINUX }}
       production: false
+      site: bloom-for-linux
     secrets: inherit
