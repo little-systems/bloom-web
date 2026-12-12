@@ -10,7 +10,7 @@
   border-radius: 24px 0 0 24px;
   background:
     radial-gradient(120% 90% at 100% 0%, #e8c5e51f, transparent 56%),
-    linear-gradient(160deg, #1a1622f2, #100d16f7);
+    linear-gradient(160deg, #1a1622, #100d16);
   backdrop-filter: blur(28px) saturate(130%);
   -webkit-backdrop-filter: blur(28px) saturate(130%);
   box-shadow: -18px 24px 60px #0005, inset 0 1px 0 #ffffff12;
