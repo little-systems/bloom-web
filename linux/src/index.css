@@ -1,18 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --canvas-black: #000000;
-  --canvas-elevated: #0a0a0c;
-  --surface-inset: #111215;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-hover: rgba(255, 255, 255, 0.16);
-  --text-primary: #f5f5f7;
-  --text-secondary: #86868b;
-  --text-tertiary: #5a5a60;
-  --bloom-accent: #ffffff;
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+  color-scheme: light;
+  --font-marker: "Permanent Marker", cursive, sans-serif;
+  --font-script: "Nothing You Could Do", cursive, sans-serif;
+  --font-display: var(--font-marker);
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Monaco, monospace;
 }
 
 * {
@@ -20,26 +14,42 @@
 }
 
 html {
-  background-color: var(--canvas-black);
-  color: var(--text-primary);
+  background-color: #05070d;
+  color: #0c1729;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   margin: 0;
-  background-color: var(--canvas-black);
-  color: var(--text-primary);
-  overflow-x: hidden;
+  background-color: #05070d;
+  color: #0c1729;
+  overflow-x: clip;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
 .font-mono-tech {
   font-family: var(--font-mono);
+}
+
+.font-marker {
+  font-family: var(--font-marker);
+}
+
+.font-script {
+  font-family: var(--font-script);
 }
 
 /* Bloom rounded desktop screen corners (shell/modules/corners) */
@@ -81,19 +91,6 @@ body {
     inset -1px 0 0 rgba(255, 255, 255, 0.1);
 }
 
-/* Monochrome studio breath behind Hero */
-@keyframes bloomStudioBreath {
-  0%,
-  100% {
-    opacity: 0.65;
-    transform: scale(0.98);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.03);
-  }
-}
-
 @keyframes bloomPanelEnter {
   0% {
     opacity: 0;
@@ -121,7 +118,7 @@ body {
   appearance: none;
   height: 5px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.18);
   outline: none;
   cursor: pointer;
 }
