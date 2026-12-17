@@ -1,6 +1,10 @@
 import { TextPressure } from "./TextPressure";
 
-export function HeroTitleCard() {
+interface HeroTitleCardProps {
+  introReady?: boolean;
+}
+
+export function HeroTitleCard({ introReady = true }: HeroTitleCardProps) {
   return (
     <div className="bl-hero-title w-[min(100%,510px)]">
       <p className="bl-hero-kicker flex items-baseline gap-2.5">
@@ -14,7 +18,7 @@ export function HeroTitleCard() {
         <span>Little Systems · Arch Linux</span>
       </p>
       <h1>
-        <TextPressure />
+        <TextPressure introReady={introReady} />
         <svg
           viewBox="0 0 540 42"
           fill="none"

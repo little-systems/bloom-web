@@ -6,7 +6,11 @@ const REST_WEIGHT = 680;
 const REST_WIDTH = 98;
 const REST_AXES = `"wght" ${REST_WEIGHT}, "wdth" ${REST_WIDTH}, "ital" 0`;
 
-export function TextPressure() {
+interface TextPressureProps {
+  introReady?: boolean;
+}
+
+export function TextPressure({ introReady = true }: TextPressureProps) {
   const lineRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -20,6 +24,17 @@ export function TextPressure() {
     let frame = 0;
     let hasPointer = false;
     let lastFrame = 0;
+    let introFinished = reducedMotion.matches;
+    let introTimer = 0;
+
+    if (!introFinished && introReady) {
+      const durationMs =
+        Number.parseFloat(getComputedStyle(line).getPropertyValue("--hero-intro-duration")) || 900;
+      introTimer = window.setTimeout(() => {
+        introFinished = true;
+        wake();
+      }, durationMs);
+    }
 
     function animate(now: number) {
       frame = 0;
@@ -65,7 +80,9 @@ export function TextPressure() {
     }
 
     function wake() {
-      if (hasPointer && !frame && !reducedMotion.matches) frame = requestAnimationFrame(animate);
+      if (hasPointer && introFinished && !frame && !reducedMotion.matches) {
+        frame = requestAnimationFrame(animate);
+      }
     }
 
     function move(x: number, y: number) {
@@ -106,13 +123,14 @@ export function TextPressure() {
     wake();
 
     return () => {
+      window.clearTimeout(introTimer);
       cancelAnimationFrame(frame);
       window.removeEventListener("mousemove", mouseMove);
       window.removeEventListener("touchmove", touchMove);
       window.removeEventListener("resize", wake);
       reducedMotion.removeEventListener("change", motionChange);
     };
-  }, []);
+  }, [introReady]);
 
   return (
     <span className="bl-hero-name">

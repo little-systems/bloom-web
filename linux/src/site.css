@@ -272,11 +272,15 @@ html[data-tide-jump]::-webkit-scrollbar {
   .bl-cinema-copy { --hero-delay: 240ms; }
   .bl-scribble-one { --hero-delay: 190ms; }
 
-  .bl-hero-intro :is(.bl-hero-kicker, .bl-hero-name, .bl-hero-platform, .bl-cinema-copy, .bl-scribble-one) {
+  .bl-hero-intro[data-hero-ready="false"] :is(.bl-hero-kicker, .bl-hero-name, .bl-hero-platform, .bl-cinema-copy, .bl-scribble-one) {
+    opacity: 0;
+  }
+
+  .bl-hero-intro[data-hero-ready="true"] :is(.bl-hero-kicker, .bl-hero-name, .bl-hero-platform, .bl-cinema-copy, .bl-scribble-one) {
     animation: var(--hero-animation, blHeroFade) calc(var(--hero-intro-duration) - var(--hero-delay)) ease-out var(--hero-delay) both;
   }
 
-  .bl-hero-intro .bl-pressure-glyph {
+  .bl-hero-intro[data-hero-ready="true"] .bl-pressure-glyph {
     --letter-delay: calc(35ms + var(--letter-order, 0) * 75ms);
     animation: blHeroLetterPressure calc(var(--hero-intro-duration) - var(--letter-delay)) ease-out var(--letter-delay) backwards;
   }

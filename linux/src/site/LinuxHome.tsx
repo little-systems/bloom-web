@@ -1,7 +1,8 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Check, Copy, Terminal } from "lucide-react";
 import release from "../data/release.json";
 import { HeroLogoLoop } from "./HeroLogoLoop";
+import { loadFlatLogoCanvases } from "./heroLogoAssets";
 import { HeroTitleCard } from "./HeroTitleCard";
 import { SectionHeading } from "./SectionHeading";
 import { TideStage, type JumpToScene, type TideScene } from "./TideStage";
@@ -58,6 +59,46 @@ export function LinuxHome() {
   const jumpRef = useRef<JumpToScene | null>(null);
   const [installMode, setInstallMode] = useState<InstallMode>("existing");
   const [copiedInstall, setCopiedInstall] = useState(false);
+  const [heroReady, setHeroReady] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+
+  // Gate the 900ms hero intro until Roboto Flex, Bricolage Grotesque, and the mascot
+  // silhouette are ready (with a 1.4s safety timeout) so cold loads never FOUT-snap or pop in.
+  useEffect(() => {
+    if (heroReady) return;
+    let cancelled = false;
+    let rafId = 0;
+
+    const finish = () => {
+      if (cancelled) return;
+      cancelled = true;
+      window.clearTimeout(timer);
+      rafId = window.requestAnimationFrame(() => setHeroReady(true));
+    };
+
+    const timer = window.setTimeout(finish, 1400);
+
+    const fontsReady =
+      typeof document !== "undefined" && document.fonts
+        ? Promise.allSettled([
+            document.fonts.load('680 120px "Roboto Flex"', "BLOOM"),
+            document.fonts.load('600 46px "Bricolage Grotesque"', "Little Systems · Arch Linux For Linux"),
+            document.fonts.load('500 16px "Geist"', "Install on Arch Explore UI Shortcuts"),
+          ])
+        : Promise.resolve();
+
+    const mascotReady = loadFlatLogoCanvases().catch(() => null);
+
+    Promise.all([fontsReady, mascotReady]).then(finish);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [heroReady]);
 
   const jumpWorkspace = useCallback<JumpToScene>((id, behavior) => {
     jumpRef.current?.(id, behavior);
@@ -82,11 +123,14 @@ export function LinuxHome() {
         bg: "#05070d",
         foamColor: "#05070d",
         content: (
-          <div className="bl-hero-intro mx-auto flex min-h-[100svh] w-full max-w-[1280px] flex-col justify-center px-6 py-16 text-[#f4f8ff] sm:px-10 sm:py-20">
+          <div
+            data-hero-ready={heroReady ? "true" : "false"}
+            className="bl-hero-intro mx-auto flex min-h-[100svh] w-full max-w-[1280px] flex-col justify-center px-6 py-16 text-[#f4f8ff] sm:px-10 sm:py-20"
+          >
             {/* Keep the title and mascot side by side when the hero pins. */}
             <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-6 lg:gap-10">
               <div className="md:col-span-7">
-                <HeroTitleCard />
+                <HeroTitleCard introReady={heroReady} />
 
                 <p className="bl-cinema-copy mt-8 max-w-[430px] text-[16px] leading-[1.65] text-[#e6effb]/66">
                   The official Bloom desktop shell and dotfiles for Arch Linux and Hyprland.
@@ -118,7 +162,7 @@ export function LinuxHome() {
 
               {/* Right Column: Continuously Looping Animated Bloom Logo */}
               <div className="flex items-center justify-center md:col-span-5">
-                <HeroLogoLoop />
+                <HeroLogoLoop introReady={heroReady} />
               </div>
             </div>
           </div>
@@ -316,7 +360,7 @@ export function LinuxHome() {
         ),
       },
     ],
-    [copiedInstall, currentInstall, handleCopyInstall, installMode, jumpWorkspace],
+    [copiedInstall, currentInstall, handleCopyInstall, heroReady, installMode, jumpWorkspace],
   );
 
   return (

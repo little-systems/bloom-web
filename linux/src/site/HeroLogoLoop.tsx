@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { loadFlatLogoCanvases, type FlatLogoCanvases } from "./heroLogoAssets";
 
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 const clamp01 = (v: number) => clamp(v, 0, 1);
@@ -7,98 +8,6 @@ const smoothstep = (t: number) => {
   const c = clamp01(t);
   return c * c * (3 - 2 * c);
 };
-
-/**
- * Flood-fills exterior transparent pixels from the canvas border so we get
- * an exact 1:1 solid silhouette of /brand/bloom-logo.png with interior eye
- * cutouts filled cleanly — letting us animate the real eyes live in 2D.
- */
-function buildFlatLogoCanvases(img: HTMLImageElement) {
-  const size = 512;
-  const srcCanvas = document.createElement("canvas");
-  srcCanvas.width = size;
-  srcCanvas.height = size;
-  const sctx = srcCanvas.getContext("2d")!;
-  sctx.drawImage(img, 0, 0, size, size);
-  const src = sctx.getImageData(0, 0, size, size).data;
-
-  // Exterior flood-fill
-  const outside = new Uint8Array(size * size);
-  const queue = new Int32Array(size * size);
-  let head = 0;
-  let tail = 0;
-  const push = (x: number, y: number) => {
-    const idx = y * size + x;
-    if (outside[idx] || src[idx * 4 + 3] >= 128) return;
-    outside[idx] = 1;
-    queue[tail++] = idx;
-  };
-  for (let x = 0; x < size; x++) {
-    push(x, 0);
-    push(x, size - 1);
-  }
-  for (let y = 0; y < size; y++) {
-    push(0, y);
-    push(size - 1, y);
-  }
-  while (head < tail) {
-    const idx = queue[head++];
-    const x = idx % size;
-    const y = (idx / size) | 0;
-    if (x > 0) push(x - 1, y);
-    if (x + 1 < size) push(x + 1, y);
-    if (y > 0) push(x, y - 1);
-    if (y + 1 < size) push(x, y + 1);
-  }
-
-  // 1) Crisp flat chalk-white solid body (#f4f8ff) with soft anti-aliased edge
-  const bodyCanvas = document.createElement("canvas");
-  bodyCanvas.width = size;
-  bodyCanvas.height = size;
-  const bctx = bodyCanvas.getContext("2d")!;
-  const bodyImg = bctx.createImageData(size, size);
-  const bd = bodyImg.data;
-
-  // 2) Crisp flat Bloom System Blue (#007aff) offset ink-print backing
-  const blueCanvas = document.createElement("canvas");
-  blueCanvas.width = size;
-  blueCanvas.height = size;
-  const blctx = blueCanvas.getContext("2d")!;
-  const blueImg = blctx.createImageData(size, size);
-  const bld = blueImg.data;
-
-  for (let i = 0; i < size * size; i++) {
-    const idx = i * 4;
-    const alpha = outside[i] ? src[idx + 3] : 255;
-    bd[idx] = 244;
-    bd[idx + 1] = 248;
-    bd[idx + 2] = 255;
-    bd[idx + 3] = alpha;
-
-    bld[idx] = 0;
-    bld[idx + 1] = 122;
-    bld[idx + 2] = 255;
-    bld[idx + 3] = alpha;
-  }
-  bctx.putImageData(bodyImg, 0, 0);
-  blctx.putImageData(blueImg, 0, 0);
-
-  return { bodyCanvas, blueCanvas };
-}
-
-let cachedCanvasesPromise: Promise<ReturnType<typeof buildFlatLogoCanvases>> | null = null;
-function loadFlatLogoCanvases() {
-  if (!cachedCanvasesPromise) {
-    cachedCanvasesPromise = new Promise((resolve, reject) => {
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => resolve(buildFlatLogoCanvases(img));
-      img.onerror = reject;
-      img.src = "/brand/bloom-logo.png";
-    });
-  }
-  return cachedCanvasesPromise;
-}
 
 type PetHabit = "none" | "curious" | "stretch" | "wiggle" | "peek";
 
@@ -117,10 +26,14 @@ const EYE_R = { cx: 0.6113, cy: 0.4307, r: 0.0708, restPupilDx: -0.025, restPupi
  * - Spontaneous curious tilts, tall stretches, joyful wiggles, hover petting purr, click hop
  * - Zero glossy 3D shading, zero background rings, zero gradients.
  */
-export function HeroLogoLoop() {
+interface HeroLogoLoopProps {
+  introReady?: boolean;
+}
+
+export function HeroLogoLoop({ introReady = true }: HeroLogoLoopProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const assetsRef = useRef<ReturnType<typeof buildFlatLogoCanvases> | null>(null);
+  const assetsRef = useRef<FlatLogoCanvases | null>(null);
 
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -192,7 +105,7 @@ export function HeroLogoLoop() {
 
   // Continuous 60fps 2D cel-animated living pet renderer
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !introReady) return;
     const canvas = canvasRef.current;
     const assets = assetsRef.current;
     if (!canvas || !assets) return;
@@ -254,7 +167,7 @@ export function HeroLogoLoop() {
 
       // 3) Original 1:1 Eyes with live cursor tracking, blinking, and happy ^ ^ ink arcs
       const eyes = [EYE_L, EYE_R];
-      const closedAmt = clamp01(Math.max(blink, happy * 0.96));
+      const closedAmt = clamp01(blink);
 
       for (const eye of eyes) {
         const ex = -half + eye.cx * drawSize;
@@ -367,8 +280,16 @@ export function HeroLogoLoop() {
     const JUMP_START = 0.24;
     const titleAnimation = intro?.querySelector(".bl-hero-kicker")?.getAnimations()[0];
     const titleStart = titleAnimation?.startTime;
-    const startTs = typeof titleStart === "number" ? titleStart : performance.now();
-    let lastTs = performance.now();
+    const now0 = performance.now();
+    // Sync to the CSS intro clock when both start together; if the PNG somehow arrived late,
+    // still play the full jump-up emergence cleanly instead of popping straight into idle.
+    const startTs =
+      typeof titleStart === "number" && now0 - titleStart >= -30 && now0 - titleStart < JUMP_START * 1000
+        ? titleStart
+        : typeof titleStart === "number" && now0 - titleStart >= JUMP_START * 1000
+          ? now0 - JUMP_START * 1000
+          : now0;
+    let lastTs = now0;
     const FLOOR_CLIP_Y = 312;
 
     let curX = 0;
@@ -673,7 +594,7 @@ export function HeroLogoLoop() {
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [ready]);
+  }, [ready, introReady]);
 
   const handleClick = () => {
     const p = pointerRef.current;
@@ -703,7 +624,7 @@ export function HeroLogoLoop() {
       aria-label="Interactive hand-drawn Bloom mascot — hover to pet or click to hop"
       className="relative flex h-[280px] w-[280px] cursor-pointer items-center justify-center select-none focus:outline-none sm:h-[340px] sm:w-[340px] md:h-[280px] md:w-[280px] lg:h-[380px] lg:w-[380px]"
     >
-      {ready ? (
+      {ready && introReady ? (
         <canvas
           ref={canvasRef}
           className="h-full w-full"
