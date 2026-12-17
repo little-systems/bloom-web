@@ -218,7 +218,7 @@ export function StandaloneWindowsModel() {
         {/* Every tab has a hint, so the desktop keeps one size across the three. */}
         <Hint>
           {view === "alt-tab"
-            ? "Click the switcher, then press Tab or the arrow keys."
+            ? "Select a window with a click or the arrow keys."
             : "Super + Alt + Space floats every window at once, and tiles them again."}
         </Hint>
       </div>

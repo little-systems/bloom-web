@@ -1,7 +1,7 @@
 // Bloom's launcher, live: LauncherView.qml ported to React, running the
 // shell's own launcher.js (prefixes, parse, rank, spotlight, calc, emoji and
 // clipboard rows) over the render's demo data.
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { motion } from "framer-motion";
 import * as Logic from "../vendor/bloom-shell/modules/launcher/launcher.js";
 import * as Tokens from "../vendor/bloom-shell/common/tokens.js";
@@ -138,11 +138,18 @@ export function LiveLauncher({ query, onQuery }: { query: string; onQuery: (q: s
   const [selected, setSelected] = useState(0);
   const [copied, setCopied] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
 
   useEffect(() => setSelected(0), [results]);
   useEffect(() => {
-    listRef.current?.children[selected]?.scrollIntoView({ block: "nearest" });
-  }, [selected]);
+    const list = listRef.current;
+    const row = list?.children[selected] as HTMLElement | undefined;
+    if (!list || !row) return;
+    if (row.offsetTop < list.scrollTop) list.scrollTop = row.offsetTop;
+    else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight;
+    }
+  }, [results, selected]);
 
   const barHeight = L.field.height + 2 * L.padding;
   const listHeight = Math.min(L.maxRows * ROW.height, results.length * ROW.height);
@@ -157,9 +164,9 @@ export function LiveLauncher({ query, onQuery }: { query: string; onQuery: (q: s
 
   function onKey(e: KeyboardEvent<HTMLInputElement>) {
     const n = results.length;
-    if (e.key === "ArrowDown" || (e.key === "Tab" && !e.shiftKey)) {
+    if (e.key === "ArrowDown") {
       if (n) setSelected((s) => (s + 1) % n);
-    } else if (e.key === "ArrowUp" || (e.key === "Tab" && e.shiftKey)) {
+    } else if (e.key === "ArrowUp") {
       if (n) setSelected((s) => (s - 1 + n) % n);
     } else if (e.key === "Enter") choose(results[selected]);
     else if (e.key === "Escape") onQuery("");
@@ -198,7 +205,12 @@ export function LiveLauncher({ query, onQuery }: { query: string; onQuery: (q: s
             value={query}
             onChange={(e) => onQuery(e.target.value)}
             onKeyDown={onKey}
+            role="combobox"
             aria-label="Bloom launcher"
+            aria-autocomplete="list"
+            aria-expanded={results.length > 0}
+            aria-controls={listId}
+            aria-activedescendant={results[selected] ? `${listId}-${selected}` : undefined}
             placeholder={t("linux.launcher.searchAnythingOrForMore")}
             spellCheck={false}
             autoComplete="off"
@@ -209,9 +221,10 @@ export function LiveLauncher({ query, onQuery }: { query: string; onQuery: (q: s
 
         <div
           ref={listRef}
+          id={listId}
           role="listbox"
           aria-label="Results"
-          className="overflow-y-auto"
+          className="relative overflow-y-auto"
           style={{ marginInline: L.padding, marginTop: L.gap - L.padding, height: listHeight, scrollbarWidth: "none" }}
         >
           {results.map((row, index) => {
@@ -219,6 +232,7 @@ export function LiveLauncher({ query, onQuery }: { query: string; onQuery: (q: s
             return (
               <div
                 key={row.id + index}
+                id={`${listId}-${index}`}
                 role="option"
                 aria-selected={on}
                 onMouseEnter={() => setSelected(index)}

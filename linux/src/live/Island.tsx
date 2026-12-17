@@ -256,7 +256,7 @@ function MusicPlayer({ playing, onToggle }: { playing: boolean; onToggle: () => 
     if (r) setVolume(Math.max(0, Math.min(1, (x - r.left) / r.width)));
   };
   const skip = (forward: boolean) => (
-    <button type="button" aria-label={forward ? "Next track" : "Previous track"} className="flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-inherit transition-transform active:scale-90">
+    <button type="button" aria-label={forward ? "Next track" : "Previous track"} disabled className="flex items-center justify-center border-0 bg-transparent p-0 text-inherit opacity-50">
       {/* The shell draws these with SF Symbols, which can't ship on a public site; Lucide stands in. */}
       {forward ? <SkipForward size={C.skipWidth * 0.75} fill="currentColor" /> : <SkipBack size={C.skipWidth * 0.75} fill="currentColor" />}
     </button>
@@ -306,6 +306,14 @@ function MusicPlayer({ playing, onToggle }: { playing: boolean; onToggle: () => 
             tabIndex={0}
             onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); choose(e.clientX); }}
             onPointerMove={(e) => e.buttons && choose(e.clientX)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowLeft" || e.key === "ArrowDown") setVolume((v) => Math.max(0, v - 0.05));
+              else if (e.key === "ArrowRight" || e.key === "ArrowUp") setVolume((v) => Math.min(1, v + 0.05));
+              else if (e.key === "Home") setVolume(0);
+              else if (e.key === "End") setVolume(1);
+              else return;
+              e.preventDefault();
+            }}
             className="relative flex-1 cursor-pointer overflow-hidden"
             style={{ height: C.track, borderRadius: C.track, background: "rgba(255,255,255,0.15)" }}
           >
@@ -325,8 +333,14 @@ function ControlTile({ title, status, icon, active, more, onClick, onMore }: { t
   return (
     <motion.div
       role="button"
+      aria-pressed={active}
       tabIndex={0}
       onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+        e.preventDefault();
+        onClick();
+      }}
       whileHover={{ y: CC.tile.hoverLift }}
       whileTap={{ scale: CC.tile.pressScale }}
       transition={{ duration: CC.tile.ms / 1000, ease: CC.easeOut as [number, number, number, number] }}
@@ -370,11 +384,12 @@ function RoundButton({ icon, label, active, onClick, glyph = CC.round.glyph }: {
       type="button"
       aria-label={label}
       aria-pressed={active}
+      disabled={!onClick}
       onClick={onClick}
-      whileHover={{ y: CC.round.hoverLift }}
-      whileTap={{ scale: CC.round.pressScale }}
+      whileHover={onClick ? { y: CC.round.hoverLift } : undefined}
+      whileTap={onClick ? { scale: CC.round.pressScale } : undefined}
       transition={{ duration: CC.round.ms / 1000, ease: CC.easeOut as [number, number, number, number] }}
-      className="flex cursor-pointer items-center justify-center p-0"
+      className="flex cursor-pointer items-center justify-center p-0 disabled:cursor-default disabled:opacity-50"
       style={{
         width: CC.round.size,
         height: CC.round.size,

@@ -1,7 +1,7 @@
 // Bloom's Alt + Tab switcher, live: SwitcherView.qml ported to React, with
 // the shell's own switcher.js. The previews are the real windows, cut from
 // the floating desktop render at the rectangles the render placed them.
-import { useEffect, useRef, useState } from "react";
+import { useId, useState } from "react";
 import * as Tokens from "../vendor/bloom-shell/common/tokens.js";
 import * as Logic from "../vendor/bloom-shell/modules/switcher/switcher.js";
 import { COMPOSITOR_BLUR, accentAlpha } from "./motion";
@@ -44,29 +44,22 @@ function Preview({ rect }: { rect: readonly [number, number, number, number] }) 
 
 export function LiveSwitcher() {
   const [index, setIndex] = useState(1);
-  const ref = useRef<HTMLDivElement>(null);
+  const listId = useId();
   const n = WINDOWS.length;
   const columns = Logic.columns(n, W.columns);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Tab" || e.key === "ArrowRight") setIndex((i) => (e.shiftKey && e.key === "Tab" ? (i - 1 + n) % n : (i + 1) % n));
-      else if (e.key === "ArrowLeft") setIndex((i) => (i - 1 + n) % n);
-      else return;
-      e.preventDefault();
-    };
-    el.addEventListener("keydown", onKey);
-    return () => el.removeEventListener("keydown", onKey);
-  }, [n]);
-
   return (
     <div
-      ref={ref}
       tabIndex={0}
       role="listbox"
-      aria-label="Alt + Tab: press Tab or the arrow keys to step through windows"
+      aria-label="Alt + Tab window switcher"
+      aria-activedescendant={`${listId}-${index}`}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") setIndex((i) => (i + 1) % n);
+        else if (e.key === "ArrowLeft") setIndex((i) => (i - 1 + n) % n);
+        else return;
+        e.preventDefault();
+      }}
       className="bloom-live outline-none focus-visible:ring-2 focus-visible:ring-[var(--bloom-accent)]"
       style={{
         ...COMPOSITOR_BLUR,
@@ -87,9 +80,11 @@ export function LiveSwitcher() {
         return (
           <div
             key={win.id}
+            id={`${listId}-${i}`}
             role="option"
             aria-selected={on}
             onMouseEnter={() => setIndex(i)}
+            onClick={() => setIndex(i)}
             className="flex cursor-pointer flex-col"
             style={{
               padding: W.tile.padding,

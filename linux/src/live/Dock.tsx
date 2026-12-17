@@ -85,18 +85,18 @@ function AppIcon({ slot }: { slot: Slot }) {
       onBlur={() => setHover(false)}
     >
       <Tooltip text={slot.name} shown={hover} />
-      <motion.button
-        type="button"
+      <motion.span
+        role="img"
+        tabIndex={0}
         aria-label={slot.name}
-        className="cursor-pointer border-0 bg-transparent p-0"
+        className="inline-block rounded-lg focus-visible:outline focus-visible:outline-2"
         animate={{ y: hover ? D.hover.y : 0, scale: hover ? D.hover.scale : 1 }}
-        whileTap={{ scale: D.tapScale }}
         transition={{ y: spring(SP.hoverY), scale: spring(SP.hoverScale) }}
       >
         <Tile>
           <img src={slot.icon} alt="" width={D.iconImage} height={D.iconImage} />
         </Tile>
-      </motion.button>
+      </motion.span>
       <span className="absolute left-1/2 flex -translate-x-1/2" style={{ top: D.iconBox + D.dot.offset - D.dot.size + 2, gap: D.dot.gap }}>
         {Array.from({ length: dots }, (_, i) => (
           <span
