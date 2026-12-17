@@ -3,8 +3,8 @@ import { ArrowDownRight, ArrowUpRight, Check, Copy, Terminal } from "lucide-reac
 import release from "../data/release.json";
 import { HeroLogoLoop } from "./HeroLogoLoop";
 import { HeroTitleCard } from "./HeroTitleCard";
-import { SectionHandHeading } from "./SectionHandHeading";
-import { TideStage, type TideScene } from "./TideStage";
+import { SectionHeading } from "./SectionHeading";
+import { TideStage, type JumpToScene, type TideScene } from "./TideStage";
 import {
   StandaloneCheatsheetModel,
   StandaloneDockModel,
@@ -12,6 +12,7 @@ import {
   StandaloneLauncherModel,
   StandaloneWindowsModel,
 } from "./UiModelsShowcase";
+import { LiveTerminal } from "../live/Terminal";
 
 type InstallMode = "existing" | "chroot" | "cli";
 
@@ -54,12 +55,12 @@ const QUICK_SPECS = [
 ];
 
 export function LinuxHome() {
-  const jumpRef = useRef<((id: string) => void) | null>(null);
+  const jumpRef = useRef<JumpToScene | null>(null);
   const [installMode, setInstallMode] = useState<InstallMode>("existing");
   const [copiedInstall, setCopiedInstall] = useState(false);
 
-  const jumpWorkspace = useCallback((id: string) => {
-    jumpRef.current?.(id);
+  const jumpWorkspace = useCallback<JumpToScene>((id, behavior) => {
+    jumpRef.current?.(id, behavior);
   }, []);
 
   const currentInstall = INSTALL_COMMANDS[installMode];
@@ -81,10 +82,10 @@ export function LinuxHome() {
         bg: "#05070d",
         foamColor: "#05070d",
         content: (
-          <div className="mx-auto flex min-h-[100svh] w-full max-w-[1280px] flex-col justify-center px-6 py-16 text-[#f4f8ff] sm:px-10 sm:py-20">
-            {/* Balanced 7 / 5 Hero Split: Hand-Written Title Card Left + 2D Hand-Drawn Living Bloom Pet Right */}
-            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-7">
+          <div className="bl-hero-intro mx-auto flex min-h-[100svh] w-full max-w-[1280px] flex-col justify-center px-6 py-16 text-[#f4f8ff] sm:px-10 sm:py-20">
+            {/* Keep the title and mascot side by side when the hero pins. */}
+            <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-6 lg:gap-10">
+              <div className="md:col-span-7">
                 <HeroTitleCard />
 
                 <p className="bl-cinema-copy mt-8 max-w-[430px] text-[16px] leading-[1.65] text-[#e6effb]/66">
@@ -94,7 +95,7 @@ export function LinuxHome() {
                 <div className="bl-cinema-copy mt-9 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => jumpWorkspace("ws-5")}
+                    onClick={() => jumpWorkspace("ws-5", "direct")}
                     className="bl-btn-primary"
                   >
                     <Terminal className="h-4 w-4" />
@@ -116,7 +117,7 @@ export function LinuxHome() {
               </div>
 
               {/* Right Column: Continuously Looping Animated Bloom Logo */}
-              <div className="flex items-center justify-center lg:col-span-5">
+              <div className="flex items-center justify-center md:col-span-5">
                 <HeroLogoLoop />
               </div>
             </div>
@@ -175,7 +176,7 @@ export function LinuxHome() {
 
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
               <div className="lg:col-span-5">
-                <SectionHandHeading
+                <SectionHeading
                   kicker="WS 05 / Install on Arch Linux"
                   lines={["One command", "on Arch."]}
                   align="left"
@@ -206,9 +207,16 @@ export function LinuxHome() {
                 </div>
               </div>
 
-              {/* Clean Switchable Bloom Kitty Terminal */}
+              {/* Bloom's real kitty, then the commands to copy */}
               <div className="lg:col-span-7">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div
+                  className="flex items-center justify-center overflow-hidden rounded-[24px] bg-[#05070d] bg-cover bg-center p-4 shadow-[0_24px_64px_-16px_rgba(12,23,41,0.28)] sm:p-6"
+                  style={{ backgroundImage: "url(/wallpapers/wallpaper-dark.jpg)" }}
+                >
+                  <LiveTerminal command={currentInstall.code} />
+                </div>
+
+                <div className="mt-5 mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {(["existing", "chroot", "cli"] as const).map((id) => {
                       const active = installMode === id;
@@ -247,18 +255,7 @@ export function LinuxHome() {
                   </button>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-white/[0.12] bg-[#111216] text-[#e6e7eb] shadow-[0_24px_64px_-16px_rgba(12,23,41,0.28)]">
-                  <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3 font-mono-tech text-[11px] text-[#8e8e93]">
-                    <span>bloom@arch ~ · {currentInstall.label}</span>
-                    <span>v{release.version}</span>
-                  </div>
-                  <pre className="overflow-x-auto p-4 font-mono-tech text-[11.5px] leading-[1.85] text-[#5fd38d] sm:p-6 sm:text-[13px]">
-                    <code className="whitespace-pre">{currentInstall.code}</code>
-                  </pre>
-                  <div className="border-t border-white/[0.08] px-5 py-3 text-[12.5px] text-[#8e8e93] sm:px-6">
-                    {currentInstall.caption}
-                  </div>
-                </div>
+                <p className="mt-1 text-[12.5px] text-[var(--muted)]">{currentInstall.caption}</p>
               </div>
             </div>
 
@@ -324,7 +321,7 @@ export function LinuxHome() {
 
   return (
     <div className="bl-shell">
-      {/* Shared organic dry-brush & chalk SVG texture filters (zero gradients) */}
+      {/* Chalk texture for the hero underline */}
       <svg
         width="0"
         height="0"
@@ -332,22 +329,6 @@ export function LinuxHome() {
         style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}
       >
         <defs>
-          <filter id="bl-marker-texture" x="-4%" y="-8%" width="108%" height="116%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.035 0.14"
-              numOctaves="3"
-              seed="7"
-              result="noise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="noise"
-              scale="2.1"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
           <filter
             id="bl-chalk-stroke"
             filterUnits="userSpaceOnUse"

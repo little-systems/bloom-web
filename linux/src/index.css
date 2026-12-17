@@ -2,9 +2,8 @@
 
 :root {
   color-scheme: light;
-  --font-marker: "Permanent Marker", cursive, sans-serif;
-  --font-script: "Nothing You Could Do", cursive, sans-serif;
-  --font-display: var(--font-marker);
+  --font-label: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  --font-display: "Syne", var(--font-label);
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Monaco, monospace;
 }
@@ -42,14 +41,6 @@ h3,
 
 .font-mono-tech {
   font-family: var(--font-mono);
-}
-
-.font-marker {
-  font-family: var(--font-marker);
-}
-
-.font-script {
-  font-family: var(--font-script);
 }
 
 /* Bloom rounded desktop screen corners (shell/modules/corners) */

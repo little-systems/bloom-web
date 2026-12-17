@@ -8,10 +8,25 @@ export interface TideScene {
   content: ReactNode;
 }
 
+const DIRECT_JUMP_MS = 1400;
+
+function showJumpScrollbar(show: boolean) {
+  const root = document.documentElement;
+  if (show) {
+    delete root.dataset.tideJump;
+    root.style.removeProperty("--tide-scrollbar-width");
+  } else {
+    root.style.setProperty("--tide-scrollbar-width", `${window.innerWidth - root.clientWidth}px`);
+    root.dataset.tideJump = "";
+  }
+}
+
+export type JumpToScene = (id: string, behavior?: "smooth" | "direct") => void;
+
 interface TideStageProps {
   scenes: TideScene[];
   /** Imperative ref so Hero buttons can glide smoothly to any scene id */
-  jumpRef: React.MutableRefObject<((id: string) => void) | null>;
+  jumpRef: React.MutableRefObject<JumpToScene | null>;
 }
 
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
@@ -105,6 +120,14 @@ function buildWaveEdge(p: number, timeSec: number, seed: number): {
  */
 export function TideStage({ scenes, jumpRef }: TideStageProps) {
   const runwayRef = useRef<HTMLDivElement>(null);
+  const directJump = useRef<{
+    from: number;
+    to: number;
+    target: HTMLElement;
+    startY: number;
+    startedAt: number;
+  } | null>(null);
+  const wakeStage = useRef<(() => void) | null>(null);
   const mobileWrapRef = useRef<HTMLDivElement>(null);
   const layerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const innerRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -131,19 +154,30 @@ export function TideStage({ scenes, jumpRef }: TideStageProps) {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  // Expose smooth jump-to-scene helper for Hero buttons (Install on Arch, Explore UI)
+  // Expose jump-to-scene navigation for the hero buttons.
   useEffect(() => {
-    jumpRef.current = (id: string) => {
+    jumpRef.current = (id, behavior = "smooth") => {
       const idx = scenes.findIndex((s) => s.id === id);
       if (idx < 0) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      const scrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
       if (!pinnedMode) {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ behavior: scrollBehavior, block: "start" });
+        if (behavior === "direct") target.focus({ preventScroll: true });
         return;
       }
-      const vh = window.innerHeight || 900;
-      const stepPx = Math.round(vh * 1.15);
-      window.scrollTo({ top: idx * stepPx, behavior: "smooth" });
+      const stepPx = Math.round((window.innerHeight || 900) * 1.15);
+      const from = Math.round(window.scrollY / stepPx);
+      if (behavior === "direct" && from < idx) {
+        directJump.current = { from, to: idx, target, startY: window.scrollY, startedAt: performance.now() };
+        showJumpScrollbar(false);
+        wakeStage.current?.();
+        return;
+      }
+      directJump.current = null;
+      showJumpScrollbar(true);
+      window.scrollTo({ top: idx * stepPx, behavior: scrollBehavior });
     };
     return () => {
       jumpRef.current = null;
@@ -197,9 +231,19 @@ export function TideStage({ scenes, jumpRef }: TideStageProps) {
       const timeSec = (now - originTs) / 1000;
 
       const stepPx = getStepPx();
+      const jump = directJump.current;
+      // Follow one continuous tide at the normal scene scale, regardless of
+      // how many scenes the hero skips. The shoreline already eases in/out.
+      const jumpProgress = jump ? clamp01((now - jump.startedAt) / DIRECT_JUMP_MS) : 0;
+      if (jump) {
+        window.scrollTo({
+          top: jump.startY + (jump.to * stepPx - jump.startY) * jumpProgress,
+          behavior: "instant",
+        });
+      }
       const rawPos = clamp(window.scrollY / Math.max(1, stepPx), 0, maxIdx);
 
-      if (!initialized) {
+      if (!initialized || jump) {
         smoothPos = rawPos;
         initialized = true;
       } else {
@@ -210,7 +254,7 @@ export function TideStage({ scenes, jumpRef }: TideStageProps) {
       const delta = Math.abs(rawPos - smoothPos);
       const baseIdx = Math.min(maxIdx, Math.floor(smoothPos));
       const frac = smoothPos - baseIdx;
-      const activeIdx = Math.round(smoothPos);
+      const activeIdx = jump ? (jumpProgress < 0.5 ? jump.from : jump.to) : Math.round(smoothPos);
 
       let anyMidWave = false;
 
@@ -225,10 +269,21 @@ export function TideStage({ scenes, jumpRef }: TideStageProps) {
         const isInteractive = i === activeIdx;
         layer.style.pointerEvents = isInteractive ? "auto" : "none";
 
+        // During a direct jump, the destination wave replaces the current
+        // scene while the document scrolls underneath. Skip the other layers.
+        if (jump && i !== jump.from && i !== jump.to) {
+          layer.style.visibility = "hidden";
+          if (foamWrapEl) foamWrapEl.style.opacity = "0";
+          continue;
+        }
+        const scenePos = jump
+          ? (i === jump.from ? i + jumpProgress : i - 1 + jumpProgress)
+          : smoothPos;
+
         if (i === 0) {
           // Base Hero scene stays calmly pinned beneath Scene 1's incoming wave
-          const outP = smootherstep(clamp01((smoothPos - 0.04) / 0.92));
-          if (smoothPos >= 0.995) {
+          const outP = smootherstep(clamp01((scenePos - 0.04) / 0.92));
+          if (scenePos >= 0.995) {
             layer.style.visibility = "hidden";
           } else {
             layer.style.visibility = "visible";
@@ -242,11 +297,11 @@ export function TideStage({ scenes, jumpRef }: TideStageProps) {
         }
 
         // Incoming progress for scene i (washing over scene i - 1)
-        const rawIn = clamp01(smoothPos - (i - 1));
+        const rawIn = clamp01(scenePos - (i - 1));
         const pIn = smootherstep((rawIn - 0.04) / 0.92);
 
         // Outgoing progress for scene i (when scene i + 1 begins washing over it)
-        const rawOut = i < maxIdx ? clamp01(smoothPos - i) : 0;
+        const rawOut = i < maxIdx ? clamp01(scenePos - i) : 0;
         const pOut = smootherstep((rawOut - 0.04) / 0.92);
 
         if (pIn <= 0.001 || pOut >= 0.999) {
@@ -295,6 +350,11 @@ export function TideStage({ scenes, jumpRef }: TideStageProps) {
         }
       }
 
+      if (jump && jumpProgress >= 1) {
+        cancelJump();
+        jump.target.focus({ preventScroll: true });
+      }
+
       // Keep smooth browser chrome / overscroll tint synced to current settled base scene
       const activeScene = scenesRef.current[activeIdx];
       if (activeScene) {
@@ -304,7 +364,7 @@ export function TideStage({ scenes, jumpRef }: TideStageProps) {
 
       // Keep animating while damping or while a wave crest is actively visible on screen
       const midTransition = frac > 0.02 && frac < 0.98;
-      if (delta > 0.0006 || anyMidWave || midTransition) {
+      if (directJump.current || delta > 0.0006 || anyMidWave || midTransition) {
         rafId = window.requestAnimationFrame(tick);
       } else {
         rafId = 0;
@@ -318,11 +378,22 @@ export function TideStage({ scenes, jumpRef }: TideStageProps) {
       }
     };
 
+    wakeStage.current = wake;
+    const cancelJump = () => {
+      directJump.current = null;
+      showJumpScrollbar(true);
+    };
+    window.addEventListener("wheel", cancelJump, { passive: true });
+    window.addEventListener("touchstart", cancelJump, { passive: true });
     tick(performance.now());
     window.addEventListener("scroll", wake, { passive: true });
     window.addEventListener("resize", wake, { passive: true });
 
     return () => {
+      window.removeEventListener("wheel", cancelJump);
+      window.removeEventListener("touchstart", cancelJump);
+      cancelJump();
+      wakeStage.current = null;
       window.removeEventListener("scroll", wake);
       window.removeEventListener("resize", wake);
       if (rafId) window.cancelAnimationFrame(rafId);
@@ -337,6 +408,7 @@ export function TideStage({ scenes, jumpRef }: TideStageProps) {
           <section
             key={scene.id}
             id={scene.id}
+            tabIndex={-1}
             data-tide-scene={i}
             data-tide-entered={i === 0 ? "true" : "false"}
             style={{ backgroundColor: scene.bg }}
@@ -415,6 +487,7 @@ export function TideStage({ scenes, jumpRef }: TideStageProps) {
             {/* Actual Full-Viewport Scene Layer */}
             <section
               id={scene.id}
+              tabIndex={-1}
               ref={(el) => {
                 layerRefs.current[i] = el as HTMLDivElement | null;
               }}

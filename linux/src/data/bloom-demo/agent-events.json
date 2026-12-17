@@ -1,0 +1,5 @@
+[
+  { "agent": "opencode", "session": "s3", "project": "bloom", "kind": "ready" },
+  { "agent": "claude", "session": "s1", "project": "bloom-dots", "kind": "working", "activity": "editing" },
+  { "agent": "codex", "session": "s2", "project": "bloom-web", "kind": "attention" }
+]

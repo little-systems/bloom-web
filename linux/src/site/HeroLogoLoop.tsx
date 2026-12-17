@@ -361,13 +361,14 @@ export function HeroLogoLoop() {
     }
 
     let rafId = 0;
-    const startTs = performance.now();
-    let lastTs = startTs;
-
-    // Choreographed jump-up from invisible floor line (y = 312px),
-    // finishing at t = 2.02s in exact sync with the final Hero chalk underline slash!
-    const JUMP_START = 1.16;
-    const JUMP_END = 2.02;
+    const intro = canvas.closest<HTMLElement>(".bl-hero-intro");
+    const duration = Number.parseFloat(getComputedStyle(canvas).getPropertyValue("--hero-intro-duration"));
+    const JUMP_END = (duration || 900) / 1000;
+    const JUMP_START = 0.24;
+    const titleAnimation = intro?.querySelector(".bl-hero-kicker")?.getAnimations()[0];
+    const titleStart = titleAnimation?.startTime;
+    const startTs = typeof titleStart === "number" ? titleStart : performance.now();
+    let lastTs = performance.now();
     const FLOOR_CLIP_Y = 312;
 
     let curX = 0;
@@ -396,10 +397,10 @@ export function HeroLogoLoop() {
       const t = (now - startTs) / 1000;
       const p = pointerRef.current;
 
-      // Phase 1: Jump up cleanly from invisible line below resting spot (1.16s -> 2.02s)
+      // Phase 1: Jump up from the invisible line once the title starts to appear
       if (t < JUMP_END) {
         if (t < JUMP_START) {
-          // Hidden cleanly below the invisible floor line while title begins writing
+          // Keep the mascot hidden while the title starts fading in
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.clearRect(0, 0, cssSize, cssSize);
           rafId = window.requestAnimationFrame(tick);
@@ -437,7 +438,7 @@ export function HeroLogoLoop() {
           jhappy = 1 - 0.25 * b;
           jspark = (1 - b) * 0.75;
         } else {
-          // Crisp damped settle right to resting position at t = 2.02s
+          // Settle at the resting position as the introduction ends
           const c = (u - 0.74) / 0.26;
           const easeSettle = smoothstep(c);
           const bounce = Math.sin(c * Math.PI) * (1 - c);
@@ -456,7 +457,7 @@ export function HeroLogoLoop() {
         return;
       }
 
-      // Phase 2: Seamless handoff into continuous living 2D pet brain (t >= 2.02s)
+      // Phase 2: Hand off to the mascot's idle loop
       const liveT = t - JUMP_END;
       const floatFade = clamp01(liveT / 0.6);
 
@@ -700,7 +701,7 @@ export function HeroLogoLoop() {
         }
       }}
       aria-label="Interactive hand-drawn Bloom mascot — hover to pet or click to hop"
-      className="relative flex h-[280px] w-[280px] cursor-pointer items-center justify-center select-none focus:outline-none sm:h-[340px] sm:w-[340px] lg:h-[380px] lg:w-[380px]"
+      className="relative flex h-[280px] w-[280px] cursor-pointer items-center justify-center select-none focus:outline-none sm:h-[340px] sm:w-[340px] md:h-[280px] md:w-[280px] lg:h-[380px] lg:w-[380px]"
     >
       {ready ? (
         <canvas

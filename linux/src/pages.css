@@ -16,8 +16,8 @@
   --line-strong: rgba(12, 23, 41, 0.24);
   --link: #007aff;
 
-  --display: "Permanent Marker", cursive, sans-serif;
-  --script: "Nothing You Could Do", cursive, sans-serif;
+  --label: "Bricolage Grotesque", var(--sans);
+  --display: "Syne", var(--label);
   --sans: "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
@@ -98,7 +98,7 @@ main.wide,
   gap: 10px;
   flex-shrink: 0;
   text-decoration: none;
-  font-family: var(--display);
+  font-family: var(--label);
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -155,10 +155,10 @@ main,
 
 .eyebrow {
   margin: 0;
-  font-family: var(--script);
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: 0.03em;
+  font-family: var(--label);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
   color: var(--faint);
 }
 
@@ -166,10 +166,9 @@ h1 {
   margin: 12px 0 0;
   font-family: var(--display);
   font-size: clamp(36px, 5.4vw, 56px);
-  font-weight: 400;
-  letter-spacing: 0.015em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1.04;
-  text-transform: uppercase;
   color: var(--fg);
 }
 
@@ -200,9 +199,8 @@ h2 {
   border-top: 1px solid var(--line);
   font-family: var(--display);
   font-size: 24px;
-  font-weight: 400;
-  letter-spacing: 0.015em;
-  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--fg);
 }
 

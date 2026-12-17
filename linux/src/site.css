@@ -1,3 +1,13 @@
+/* Keep the layout width when a classic scrollbar is hidden during the wave. */
+html[data-tide-jump] {
+  scrollbar-width: none;
+  padding-inline-end: var(--tide-scrollbar-width, 0px);
+}
+
+html[data-tide-jump]::-webkit-scrollbar {
+  display: none;
+}
+
 /* ==========================================================================
    Bloom for Linux — Authentic Bloom Theme System
    Derived directly from bloom-dots/shell/services/theme.js,
@@ -185,189 +195,130 @@
   color: #f4f8ff;
 }
 
-/* Natural hand-lettered felt-tip marker & ballpoint ink styling (COD MW4 ref craft) */
-.bl-marker-natural {
-  font-family: var(--font-marker);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  transform: rotate(-1.2deg) skewX(-5deg) scaleY(0.92);
-  transform-origin: left center;
-  filter: url(#bl-marker-texture);
+.bl-hero-title {
+  container-type: inline-size;
 }
 
-.bl-marker-heading {
-  font-family: var(--font-marker);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  transform: rotate(-0.6deg) skewX(-3deg) scaleY(0.94);
-  filter: url(#bl-marker-texture);
+.bl-hero-kicker,
+.bl-hero-platform,
+.bl-section-kicker {
+  font-family: var(--font-label);
+  font-weight: 600;
 }
 
-.bl-script-natural {
-  font-family: var(--font-script);
-  font-weight: 400;
-  letter-spacing: 0.015em;
-  -webkit-text-stroke: 0.35px currentColor;
-  transform: rotate(-1deg);
-  transform-origin: left center;
+.bl-hero-kicker {
+  margin: 0 0 12px;
+  font-size: clamp(15px, 2vw, 23px);
+  color: #e6effb;
 }
 
-.bl-script-caps {
-  font-family: var(--font-script);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.055em;
-  -webkit-text-stroke: 0.55px currentColor;
-  transform: rotate(-1.1deg);
-  transform-origin: left center;
+.bl-hero-name {
+  display: block;
+  font-family: "Roboto Flex", var(--font-display);
+  font-size: clamp(42px, 23cqi, 120px);
+  font-weight: 100;
+  letter-spacing: normal;
+  line-height: 1;
+  color: #007aff;
 }
 
-/* True handwriting reveal — independent natural-speed timelines finishing ~180–200ms apart
-   in exact choreographed order (~2.02s total):
-   1st to finish: "Little Systems · Arch Linux" (100ms -> 1450ms)
-   2nd to finish: "FOR LINUX" single-stroke pen  (280ms -> 1630ms, +180ms)
-   3rd to finish: "BLOOM" heavy chisel marker    (200ms -> 1820ms, +190ms)
-   4th to finish: 3 chalk underline slashes      (1420ms -> 2020ms, +200ms) */
-@keyframes blWritePath {
-  0% {
-    stroke-dashoffset: 102;
+.bl-hero-platform {
+  display: block;
+  margin: 0 6% 0 auto;
+  font-size: clamp(21px, 3.8vw, 46px);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-align: right;
+  color: #e6effb;
+}
+
+.bl-section-kicker {
+  margin: 0;
+  font-size: clamp(14px, 1.7vw, 19px);
+  color: var(--faint);
+}
+
+.bl-section-title {
+  margin: 8px 0 0;
+  font-size: clamp(32px, 5vw, 62px);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.bl-pressure-line {
+  display: flex;
+  justify-content: center;
+  gap: 0.075em;
+  transform: scaleY(0.84);
+  transform-origin: center;
+  translate: -2cqi 0;
+}
+
+.bl-pressure-glyph {
+  flex: none;
+  translate: 0 var(--pressure-lift, 0px);
+  font-variation-settings: var(--pressure-axes, var(--pressure-rest-axes));
+}
+
+.bl-hero-intro { --hero-intro-duration: 900ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bl-hero-kicker { --hero-delay: 0ms; }
+  .bl-hero-name { --hero-delay: 0ms; }
+  .bl-hero-platform { --hero-delay: 180ms; }
+  .bl-cinema-copy { --hero-delay: 240ms; }
+  .bl-scribble-one { --hero-delay: 190ms; }
+
+  .bl-hero-intro :is(.bl-hero-kicker, .bl-hero-name, .bl-hero-platform, .bl-cinema-copy, .bl-scribble-one) {
+    animation: var(--hero-animation, blHeroFade) calc(var(--hero-intro-duration) - var(--hero-delay)) ease-out var(--hero-delay) both;
   }
-  100% {
-    stroke-dashoffset: 0;
+
+  .bl-hero-intro .bl-pressure-glyph {
+    --letter-delay: calc(35ms + var(--letter-order, 0) * 75ms);
+    animation: blHeroLetterPressure calc(var(--hero-intro-duration) - var(--letter-delay)) ease-out var(--letter-delay) backwards;
   }
+
+  .bl-pressure-glyph:nth-child(2) { --letter-order: 1; }
+  .bl-pressure-glyph:nth-child(3) { --letter-order: 2; }
+  .bl-pressure-glyph:nth-child(4) { --letter-order: 3; }
+  .bl-pressure-glyph:nth-child(5) { --letter-order: 4; }
+
+  .bl-scribble-one { --hero-animation: blHeroUnderline; }
 }
 
-@keyframes blWritePathRtl {
-  0% {
-    stroke-dashoffset: -102;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
+@keyframes blHeroFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-@keyframes blCinemaFadeSettle {
+@keyframes blHeroLetterPressure {
   0% {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
+    clip-path: inset(-12% 32% -12% -8%);
+    font-variation-settings: "wght" 590, "wdth" 88, "ital" 0;
+  }
+  25% {
+    opacity: 1;
+    clip-path: inset(-12% -8% -12% -8%);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    clip-path: inset(-12% -8% -12% -8%);
+    font-variation-settings: var(--pressure-axes, var(--pressure-rest-axes));
   }
 }
 
-/* 1st to finish: Fine ballpoint note ("Little Systems · Arch Linux") — 100ms -> 1450ms */
-.bl-kicker-w1 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 320ms cubic-bezier(0.22, 0.61, 0.36, 1) 100ms forwards;
-}
-.bl-kicker-w2 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 380ms cubic-bezier(0.22, 0.61, 0.36, 1) 410ms forwards;
-}
-.bl-kicker-w3 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 330ms cubic-bezier(0.22, 0.61, 0.36, 1) 780ms forwards;
-}
-.bl-kicker-w4 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 350ms cubic-bezier(0.22, 0.61, 0.36, 1) 1100ms forwards;
+@keyframes blHeroUnderline {
+  from { stroke-dasharray: 102; stroke-dashoffset: 102; }
+  to { stroke-dasharray: 102; stroke-dashoffset: 0; }
 }
 
-/* 2nd to finish: Matching handwritten ballpoint signature ("FOR LINUX") — 320ms -> 1630ms (+180ms) */
-.bl-sign-w1 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 540ms cubic-bezier(0.24, 0.55, 0.34, 1) 320ms forwards;
-}
-.bl-sign-w2 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 780ms cubic-bezier(0.24, 0.55, 0.34, 1) 850ms forwards;
-}
-
-/* 3rd to finish: Heavy felt-tip chisel marker ("BLOOM") — 200ms -> 1820ms (+190ms) */
-.bl-b-1 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 180ms cubic-bezier(0.38, 0.06, 0.25, 1) 200ms forwards;
-}
-.bl-b-2 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 360ms cubic-bezier(0.4, 0.05, 0.22, 1) 350ms forwards;
-}
-.bl-l-1 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 290ms cubic-bezier(0.4, 0.05, 0.22, 1) 670ms forwards;
-}
-.bl-o1-1 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 330ms cubic-bezier(0.4, 0.05, 0.22, 1) 915ms forwards;
-}
-.bl-o2-1 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 330ms cubic-bezier(0.4, 0.05, 0.22, 1) 1195ms forwards;
-}
-.bl-m-1 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 150ms cubic-bezier(0.38, 0.06, 0.25, 1) 1470ms forwards;
-}
-.bl-m-2 {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 260ms cubic-bezier(0.4, 0.05, 0.22, 1) 1560ms forwards;
-}
-
-/* 4th (last) to finish: Single continuous chalk underline scribble — 1320ms -> 2020ms (+200ms) */
-.bl-scribble-one {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-  animation: blWritePath 700ms cubic-bezier(0.28, 0.12, 0.22, 1) 1320ms forwards;
-}
-
-/* Quiet UI subtitle & buttons settle cleanly alongside the finale */
-.bl-cinema-copy {
-  animation: blCinemaFadeSettle 540ms cubic-bezier(0.22, 1, 0.36, 1) 1180ms both;
-}
-
-/* Section handwriting reveal — triggered smoothly when [data-tide-entered="true"]
-   fires as the incoming sea wave washes each section into view */
-.bl-sec-kicker-draw,
-.bl-sec-line1-draw,
-.bl-sec-line2-draw {
-  stroke-dasharray: 102;
-  stroke-dashoffset: 102;
-}
-
-[data-tide-entered="true"] .bl-sec-kicker-draw {
-  animation: blWritePath 1080ms cubic-bezier(0.25, 0.1, 0.25, 1) 100ms forwards;
-}
-
-[data-tide-entered="true"] .bl-sec-line1-draw {
-  animation: blWritePath 1280ms cubic-bezier(0.3, 0.08, 0.28, 1) 240ms forwards;
-}
-
-[data-tide-entered="true"] .bl-sec-line2-draw {
-  animation: blWritePath 1320ms cubic-bezier(0.3, 0.08, 0.28, 1) 760ms forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bl-sec-kicker-draw,
-  .bl-sec-line1-draw,
-  .bl-sec-line2-draw {
-    stroke-dashoffset: 0 !important;
+@media (max-height: 760px) and (min-width: 768px) {
+  .bl-section-title {
+    font-size: clamp(28px, 4.4vw, 46px);
   }
 }
 

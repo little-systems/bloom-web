@@ -1,0 +1,10 @@
+{
+  "player": "spotify",
+  "status": "Playing",
+  "title": "Low Tide",
+  "artist": "Little Systems",
+  "album": "Bloom for Linux",
+  "art": "assets/demo-album-art.png",
+  "lengthMs": 214000,
+  "positionMs": 71000
+}
