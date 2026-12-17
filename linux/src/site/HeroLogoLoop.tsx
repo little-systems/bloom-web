@@ -9,6 +9,15 @@ const smoothstep = (t: number) => {
   return c * c * (3 - 2 * c);
 };
 
+function parseCssTimeMs(raw: string, fallbackMs: number): number {
+  const trimmed = raw.trim();
+  const value = Number.parseFloat(trimmed);
+  if (!Number.isFinite(value) || value <= 0) return fallbackMs;
+  if (trimmed.endsWith("ms")) return value;
+  if (trimmed.endsWith("s")) return value * 1000;
+  return value;
+}
+
 type PetHabit = "none" | "curious" | "stretch" | "wiggle" | "peek";
 
 // Exact measured eye socket geometry on /brand/bloom-logo.png (512x512)
@@ -45,8 +54,8 @@ export function HeroLogoLoop({ introReady = true }: HeroLogoLoopProps) {
     clientY: 0,
     lastMoveAt: performance.now(),
     petEnergy: 0,
-    hopStart: -10,
-    wakeHopStart: -10,
+    hopStart: -Infinity,
+    wakeHopStart: -Infinity,
     wasDozing: false,
   });
 
@@ -275,9 +284,12 @@ export function HeroLogoLoop({ introReady = true }: HeroLogoLoopProps) {
 
     let rafId = 0;
     const intro = canvas.closest<HTMLElement>(".bl-hero-intro");
-    const duration = Number.parseFloat(getComputedStyle(canvas).getPropertyValue("--hero-intro-duration"));
-    const JUMP_END = (duration || 900) / 1000;
-    const JUMP_START = 0.24;
+    const durationMs = parseCssTimeMs(
+      getComputedStyle(canvas).getPropertyValue("--hero-intro-duration"),
+      900,
+    );
+    const JUMP_END = durationMs / 1000;
+    const JUMP_START = Math.min(0.14, JUMP_END * 0.2);
     const titleAnimation = intro?.querySelector(".bl-hero-kicker")?.getAnimations()[0];
     const titleStart = titleAnimation?.startTime;
     const now0 = performance.now();

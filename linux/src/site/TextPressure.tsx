@@ -6,6 +6,15 @@ const REST_WEIGHT = 680;
 const REST_WIDTH = 98;
 const REST_AXES = `"wght" ${REST_WEIGHT}, "wdth" ${REST_WIDTH}, "ital" 0`;
 
+function parseCssTimeMs(raw: string, fallbackMs: number): number {
+  const trimmed = raw.trim();
+  const value = Number.parseFloat(trimmed);
+  if (!Number.isFinite(value) || value <= 0) return fallbackMs;
+  if (trimmed.endsWith("ms")) return value;
+  if (trimmed.endsWith("s")) return value * 1000;
+  return value;
+}
+
 interface TextPressureProps {
   introReady?: boolean;
 }
@@ -28,8 +37,10 @@ export function TextPressure({ introReady = true }: TextPressureProps) {
     let introTimer = 0;
 
     if (!introFinished && introReady) {
-      const durationMs =
-        Number.parseFloat(getComputedStyle(line).getPropertyValue("--hero-intro-duration")) || 900;
+      const durationMs = parseCssTimeMs(
+        getComputedStyle(line).getPropertyValue("--hero-intro-duration"),
+        900,
+      );
       introTimer = window.setTimeout(() => {
         introFinished = true;
         wake();

@@ -7,13 +7,13 @@ interface HeroTitleCardProps {
 export function HeroTitleCard({ introReady = true }: HeroTitleCardProps) {
   return (
     <div className="bl-hero-title w-[min(100%,510px)]">
-      <p className="bl-hero-kicker flex items-baseline gap-2.5">
+      <p className="bl-hero-kicker flex items-center gap-2.5 leading-none">
         <img
           src="/brand/little-systems.png"
           alt=""
-          width={36}
-          height={36}
-          className="size-7 shrink-0 translate-y-[0.1em] object-contain sm:size-9"
+          width={30}
+          height={30}
+          className="h-[1.3em] w-[1.3em] shrink-0 -translate-y-[0.08em] object-contain"
         />
         <span>Little Systems · Arch Linux</span>
       </p>
