@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { SectionHandHeading } from "./SectionHandHeading";
+import { SectionHeading } from "./SectionHeading";
 import { LiveCheatsheet } from "../live/Cheatsheet";
 import { LiveDesktop } from "../live/Desktop";
 import { LiveDock } from "../live/Dock";
@@ -92,8 +92,8 @@ function RenderTabs<T extends string>({
   );
 }
 
-function Section({ children }: { children: React.ReactNode }) {
-  return <div className="showcase-section mx-auto w-full max-w-[1160px] px-6 py-16 sm:px-10 md:py-10">{children}</div>;
+function Section({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <div className={`showcase-section mx-auto w-full max-w-[1160px] px-6 py-16 sm:px-10 md:py-10 ${className}`}>{children}</div>;
 }
 
 /* ==========================================================================
@@ -117,7 +117,7 @@ export function StandaloneIslandModel() {
   return (
     <Section>
       <div className="mx-auto w-full max-w-[680px] text-center">
-        <SectionHandHeading kicker="01 / The Living Island" lines={["One notch for", "everything live."]} />
+        <SectionHeading kicker="01 / The Living Island" lines={["One notch for", "everything live."]} />
         <p className="showcase-intro mt-4 text-[15.5px] leading-[1.65] text-[var(--muted)]">
           Music, coding agents, controls, your calendar and focus timer, and device batteries,
           anchored to the top edge of your screen.
@@ -146,7 +146,7 @@ export function StandaloneDockModel() {
   return (
     <Section>
       <div className="mx-auto w-full max-w-[680px] text-center">
-        <SectionHandHeading kicker="02 / The Workspace Dock" lines={["Workspaces and apps,", "one honest row."]} />
+        <SectionHeading kicker="02 / The Workspace Dock" lines={["Workspaces and apps,", "one honest row."]} />
         <p className="showcase-intro mt-4 text-[15.5px] leading-[1.65] text-[var(--muted)]">
           Your workspaces sit beside your apps, and a dot under each icon marks the apps that are
           running.
@@ -190,9 +190,9 @@ export function StandaloneWindowsModel() {
   }, [touched]);
 
   return (
-    <Section>
-      <div className="mx-auto w-full max-w-[700px] text-center">
-        <SectionHandHeading
+    <Section className="showcase-windows">
+      <div className="mx-auto w-full max-w-[1080px] text-center">
+        <SectionHeading
           kicker="03 / Hyprland Window Management · v1.2.0"
           lines={["Tile by default.", "Float everything at once."]}
         />
@@ -203,24 +203,25 @@ export function StandaloneWindowsModel() {
       </div>
 
       <div className="showcase-stage mt-8 flex flex-col items-center gap-5">
-        <RenderTabs
-          tabs={WINDOW_TABS}
-          active={view}
-          onChange={(v) => {
-            setTouched(true);
-            setView(v);
-          }}
-          label="Window views"
-        />
+        <div className="showcase-windows-controls">
+          <RenderTabs
+            tabs={WINDOW_TABS}
+            active={view}
+            onChange={(v) => {
+              setTouched(true);
+              setView(v);
+            }}
+            label="Window views"
+          />
+          <Hint>
+            {view === "alt-tab"
+              ? "Select a window with a click or the arrow keys."
+              : "Float or tile windows with Super + Alt + Space."}
+          </Hint>
+        </div>
         <Fit fill>
           <LiveDesktop floating={view !== "tiled"} overlay={view === "alt-tab" ? <LiveSwitcher /> : undefined} />
         </Fit>
-        {/* Every tab has a hint, so the desktop keeps one size across the three. */}
-        <Hint>
-          {view === "alt-tab"
-            ? "Select a window with a click or the arrow keys."
-            : "Super + Alt + Space floats every window at once, and tiles them again."}
-        </Hint>
       </div>
     </Section>
   );
@@ -247,7 +248,7 @@ export function StandaloneLauncherModel() {
   return (
     <Section>
       <div className="mx-auto w-full max-w-[680px] text-center">
-        <SectionHandHeading
+        <SectionHeading
           kicker="04 / Unified Launcher · Super + Space"
           lines={["Search, calculate, and", "recall in one bar."]}
         />
@@ -301,7 +302,7 @@ export function StandaloneCheatsheetModel() {
   return (
     <Section>
       <div className="mx-auto w-full max-w-[680px] text-center">
-        <SectionHandHeading
+        <SectionHeading
           kicker="05 / Keybinding Cheatsheet · Super + /"
           lines={["Every shortcut,", "one press away."]}
         />

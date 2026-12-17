@@ -1,5 +1,5 @@
-// Bloom's desktop at 1470 × 956, live: the windows spring between Hyprland's
-// tiled layout and float-all's places, under the live Island and dock. The
+// The windows spring between Hyprland's tiled and floating layouts under
+// the live Island and dock. The preview uses a widescreen desktop frame. The
 // window contents are cut from the two full-desktop renders; everything Bloom
 // draws on top of them is the live component.
 import { useState, type ReactNode } from "react";
@@ -7,7 +7,8 @@ import { motion } from "framer-motion";
 import { LiveDock } from "./Dock";
 import { LiveIsland, type IslandView } from "./Island";
 
-const SCREEN = { width: 1470, height: 956 };
+const CAPTURE = { width: 1470, height: 956 };
+const SCREEN = { width: 1600, height: 880 };
 const RENDER = {
   tiled: "/ui/03-windows--desktop-tiled.webp",
   floating: "/ui/03-windows--desktop-floating.webp",
@@ -27,8 +28,21 @@ const WINDOWS: { id: string; tiled: Rect; floating: Rect; z: number }[] = [
   { id: "kitty", tiled: [739, 48, 724, 845], floating: [380, 400, 720, 440], z: 3 },
 ];
 
+function onScreen(rect: Rect): Rect {
+  const [x, y, width, height] = rect;
+  return [
+    x * SCREEN.width / CAPTURE.width,
+    y * SCREEN.height / CAPTURE.height,
+    width * SCREEN.width / CAPTURE.width,
+    height * SCREEN.height / CAPTURE.height,
+  ];
+}
+
 function Cut({ src, rect, size, shown }: { src: string; rect: Rect; size: Rect; shown: boolean }) {
   const [x, y, w, h] = rect;
+  // Fill the window without distorting the UI in the capture. The window clips
+  // the excess, keeping the title bar and top-left content visible.
+  const scale = Math.max(size[2] / w, size[3] / h);
   return (
     <motion.div
       aria-hidden="true"
@@ -39,17 +53,17 @@ function Cut({ src, rect, size, shown }: { src: string; rect: Rect; size: Rect; 
         originX: 0,
         originY: 0,
         backgroundImage: `url(${src})`,
-        backgroundSize: `${SCREEN.width}px ${SCREEN.height}px`,
+        backgroundSize: `${CAPTURE.width}px ${CAPTURE.height}px`,
         backgroundPosition: `${-x}px ${-y}px`,
       }}
       initial={false}
-      animate={{ scaleX: size[2] / w, scaleY: size[3] / h, opacity: shown ? 1 : 0 }}
+      animate={{ scale, opacity: shown ? 1 : 0 }}
       transition={{ ...MOVE, opacity: { duration: 0.25 } }}
     />
   );
 }
 
-/** The 1470 × 956 screen, at its real size: Fit scales it to the section. */
+/** Fit scales the widescreen desktop to the space available in the section. */
 function Screen({ children, label }: { children: ReactNode; label: string }) {
   return (
     <div
@@ -68,7 +82,7 @@ export function LiveDesktop({ floating, overlay }: { floating: boolean; overlay?
   return (
     <Screen label={floating ? "Bloom desktop with every window floating" : "Bloom desktop with tiled windows"}>
       {WINDOWS.map((win) => {
-        const at = floating ? win.floating : win.tiled;
+        const at = onScreen(floating ? win.floating : win.tiled);
         return (
           <motion.div
             key={win.id}

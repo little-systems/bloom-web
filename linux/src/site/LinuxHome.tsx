@@ -3,7 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Check, Copy, Terminal } from "lucide-reac
 import release from "../data/release.json";
 import { HeroLogoLoop } from "./HeroLogoLoop";
 import { HeroTitleCard } from "./HeroTitleCard";
-import { SectionHandHeading } from "./SectionHandHeading";
+import { SectionHeading } from "./SectionHeading";
 import { TideStage, type TideScene } from "./TideStage";
 import {
   StandaloneCheatsheetModel,
@@ -82,10 +82,10 @@ export function LinuxHome() {
         bg: "#05070d",
         foamColor: "#05070d",
         content: (
-          <div className="mx-auto flex min-h-[100svh] w-full max-w-[1280px] flex-col justify-center px-6 py-16 text-[#f4f8ff] sm:px-10 sm:py-20">
-            {/* Balanced 7 / 5 Hero Split: Hand-Written Title Card Left + 2D Hand-Drawn Living Bloom Pet Right */}
-            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-7">
+          <div className="bl-hero-intro mx-auto flex min-h-[100svh] w-full max-w-[1280px] flex-col justify-center px-6 py-16 text-[#f4f8ff] sm:px-10 sm:py-20">
+            {/* Keep the title and mascot side by side when the hero pins. */}
+            <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-6 lg:gap-10">
+              <div className="md:col-span-7">
                 <HeroTitleCard />
 
                 <p className="bl-cinema-copy mt-8 max-w-[430px] text-[16px] leading-[1.65] text-[#e6effb]/66">
@@ -117,7 +117,7 @@ export function LinuxHome() {
               </div>
 
               {/* Right Column: Continuously Looping Animated Bloom Logo */}
-              <div className="flex items-center justify-center lg:col-span-5">
+              <div className="flex items-center justify-center md:col-span-5">
                 <HeroLogoLoop />
               </div>
             </div>
@@ -176,7 +176,7 @@ export function LinuxHome() {
 
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
               <div className="lg:col-span-5">
-                <SectionHandHeading
+                <SectionHeading
                   kicker="WS 05 / Install on Arch Linux"
                   lines={["One command", "on Arch."]}
                   align="left"
@@ -321,7 +321,7 @@ export function LinuxHome() {
 
   return (
     <div className="bl-shell">
-      {/* Shared organic dry-brush & chalk SVG texture filters (zero gradients) */}
+      {/* Chalk texture for the hero underline */}
       <svg
         width="0"
         height="0"
@@ -329,22 +329,6 @@ export function LinuxHome() {
         style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}
       >
         <defs>
-          <filter id="bl-marker-texture" x="-4%" y="-8%" width="108%" height="116%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.035 0.14"
-              numOctaves="3"
-              seed="7"
-              result="noise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="noise"
-              scale="2.1"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
           <filter
             id="bl-chalk-stroke"
             filterUnits="userSpaceOnUse"

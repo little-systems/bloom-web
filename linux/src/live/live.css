@@ -54,3 +54,32 @@
   .showcase-section .showcase-intro { margin-top: 8px; }
 }
 .showcase-plate-hug { flex: none; }
+
+/* Give the full desktop preview more of the pinned viewport. */
+.showcase-windows-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 20px;
+}
+
+@media (min-width: 768px) and (min-height: 640px) {
+  .showcase-windows {
+    padding-block: clamp(16px, 3vh, 28px);
+  }
+  .showcase-windows .bl-section-title {
+    font-size: clamp(26px, 3.65vw, 48px);
+  }
+  .showcase-windows .bl-section-title > span {
+    display: inline;
+  }
+  .showcase-windows .showcase-intro { margin-top: 8px; }
+  .showcase-windows .fit-fill {
+    max-height: min(594px, calc((100vw - 80px) * 0.55));
+  }
+  .showcase-windows .showcase-stage {
+    margin-top: 14px;
+    gap: 12px;
+  }
+}
