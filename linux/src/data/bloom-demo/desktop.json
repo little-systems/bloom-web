@@ -1,0 +1,18 @@
+{
+  "volume": 0.72,
+  "brightnessctl": "intel_backlight,backlight,6696,72%,9300",
+  "dockPins": ["kitty", "firefox", "org.kde.dolphin", "io.missioncenter.MissionCenter"],
+  "workspaces": [1, 2],
+  "user": "bloom",
+  "host": "arch",
+  "launcherApps": [
+    { "id": "org.kde.dolphin", "name": "Dolphin", "icon": "assets/app-icons/org.kde.dolphin.svg" },
+    { "id": "firefox", "name": "Firefox", "icon": "assets/app-icons/firefox.svg" },
+    { "id": "org.gnome.Loupe", "name": "Image Viewer", "icon": "assets/app-icons/org.gnome.Loupe.svg" },
+    { "id": "kitty", "name": "kitty", "icon": "assets/app-icons/kitty.svg" },
+    { "id": "io.missioncenter.MissionCenter", "name": "Mission Center", "icon": "assets/app-icons/io.missioncenter.MissionCenter.svg" },
+    { "id": "mpv", "name": "mpv Media Player", "icon": "assets/app-icons/mpv.svg" },
+    { "id": "bloom-settings", "name": "Settings", "icon": "assets/app-icons/bloom-settings.png" },
+    { "id": "org.gnome.TextEditor", "name": "Text Editor", "icon": "assets/app-icons/org.gnome.TextEditor.svg" }
+  ]
+}

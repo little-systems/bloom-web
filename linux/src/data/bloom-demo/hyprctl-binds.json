@@ -1,0 +1,554 @@
+[
+ {
+  "modmask": 64,
+  "key": "Space",
+  "description": "Bloom: Launcher (or tap Super)",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "SUPER_L",
+  "description": "Bloom: Launcher (or tap Super)",
+  "locked": false,
+  "mouse": false,
+  "release": true
+ },
+ {
+  "modmask": 64,
+  "key": "Slash",
+  "description": "Bloom: Cheatsheet",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "Tab",
+  "description": "Bloom: Overview",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "N",
+  "description": "Bloom: Command Center",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "M",
+  "description": "Bloom: Music",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "V",
+  "description": "Bloom: Clipboard history",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "Period",
+  "description": "Bloom: Emoji",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "W",
+  "description": "Bloom: Wallpaper picker",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "I",
+  "description": "Bloom: Settings",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "K",
+  "description": "Bloom: On-screen keyboard",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "G",
+  "description": "Bloom: Widget overlay",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "L",
+  "description": "Bloom: Lock",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 12,
+  "key": "Delete",
+  "description": "Bloom: Session menu",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 5,
+  "key": "Escape",
+  "description": "Bloom: Task manager",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "Return",
+  "description": "Apps: Terminal",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "T",
+  "description": "Apps: Terminal",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "E",
+  "description": "Apps: Files",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "B",
+  "description": "Apps: Browser",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 0,
+  "key": "Print",
+  "description": "Screen: Screenshot a region",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "S",
+  "description": "Screen: Screenshot a region",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "A",
+  "description": "Screen: Screenshot and annotate",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "T",
+  "description": "Screen: Copy text from the screen",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "R",
+  "description": "Screen: Record a region",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "Q",
+  "description": "Windows: Close",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "F",
+  "description": "Windows: Fullscreen",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 72,
+  "key": "Space",
+  "description": "Windows: Float or tile all",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 8,
+  "key": "Tab",
+  "description": "Windows: Switch",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 9,
+  "key": "Tab",
+  "description": "Windows: Switch back",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "left",
+  "description": "Windows: Focus (arrow keys)",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "left",
+  "description": "Windows: Move (arrow keys)",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "right",
+  "description": "Windows: Focus (arrow keys)",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "right",
+  "description": "Windows: Move (arrow keys)",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "up",
+  "description": "Windows: Focus (arrow keys)",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "up",
+  "description": "Windows: Move (arrow keys)",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "down",
+  "description": "Windows: Focus (arrow keys)",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "down",
+  "description": "Windows: Move (arrow keys)",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "mouse:272",
+  "description": "Windows: Drag to move",
+  "locked": false,
+  "mouse": true,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "mouse:273",
+  "description": "Windows: Drag to resize",
+  "locked": false,
+  "mouse": true,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "1",
+  "description": "Workspaces: Go to workspace 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "1",
+  "description": "Workspaces: Send window to 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 72,
+  "key": "1",
+  "description": "Dock: Open dock app 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "2",
+  "description": "Workspaces: Go to workspace 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "2",
+  "description": "Workspaces: Send window to 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 72,
+  "key": "2",
+  "description": "Dock: Open dock app 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "3",
+  "description": "Workspaces: Go to workspace 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "3",
+  "description": "Workspaces: Send window to 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 72,
+  "key": "3",
+  "description": "Dock: Open dock app 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "4",
+  "description": "Workspaces: Go to workspace 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "4",
+  "description": "Workspaces: Send window to 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 72,
+  "key": "4",
+  "description": "Dock: Open dock app 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "5",
+  "description": "Workspaces: Go to workspace 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "5",
+  "description": "Workspaces: Send window to 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 72,
+  "key": "5",
+  "description": "Dock: Open dock app 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "6",
+  "description": "Workspaces: Go to workspace 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "6",
+  "description": "Workspaces: Send window to 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 72,
+  "key": "6",
+  "description": "Dock: Open dock app 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "7",
+  "description": "Workspaces: Go to workspace 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "7",
+  "description": "Workspaces: Send window to 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 72,
+  "key": "7",
+  "description": "Dock: Open dock app 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "8",
+  "description": "Workspaces: Go to workspace 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "8",
+  "description": "Workspaces: Send window to 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 72,
+  "key": "8",
+  "description": "Dock: Open dock app 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "9",
+  "description": "Workspaces: Go to workspace 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 65,
+  "key": "9",
+  "description": "Workspaces: Send window to 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 72,
+  "key": "9",
+  "description": "Dock: Open dock app 1\u20139",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "mouse_down",
+  "description": "Workspaces: Next",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "mouse_up",
+  "description": "Workspaces: Previous",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ },
+ {
+  "modmask": 64,
+  "key": "S",
+  "description": "Workspaces: Scratch",
+  "locked": false,
+  "mouse": false,
+  "release": false
+ }
+]

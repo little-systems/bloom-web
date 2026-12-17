@@ -12,6 +12,7 @@ import {
   StandaloneLauncherModel,
   StandaloneWindowsModel,
 } from "./UiModelsShowcase";
+import { LiveTerminal } from "../live/Terminal";
 
 type InstallMode = "existing" | "chroot" | "cli";
 
@@ -206,9 +207,16 @@ export function LinuxHome() {
                 </div>
               </div>
 
-              {/* Clean Switchable Bloom Kitty Terminal */}
+              {/* Bloom's real kitty, then the commands to copy */}
               <div className="lg:col-span-7">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div
+                  className="flex items-center justify-center overflow-hidden rounded-[24px] bg-[#05070d] bg-cover bg-center p-4 shadow-[0_24px_64px_-16px_rgba(12,23,41,0.28)] sm:p-6"
+                  style={{ backgroundImage: "url(/wallpapers/wallpaper-dark.jpg)" }}
+                >
+                  <LiveTerminal command={currentInstall.code} />
+                </div>
+
+                <div className="mt-5 mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {(["existing", "chroot", "cli"] as const).map((id) => {
                       const active = installMode === id;
@@ -247,18 +255,7 @@ export function LinuxHome() {
                   </button>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-white/[0.12] bg-[#111216] text-[#e6e7eb] shadow-[0_24px_64px_-16px_rgba(12,23,41,0.28)]">
-                  <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3 font-mono-tech text-[11px] text-[#8e8e93]">
-                    <span>bloom@arch ~ · {currentInstall.label}</span>
-                    <span>v{release.version}</span>
-                  </div>
-                  <pre className="overflow-x-auto p-4 font-mono-tech text-[11.5px] leading-[1.85] text-[#5fd38d] sm:p-6 sm:text-[13px]">
-                    <code className="whitespace-pre">{currentInstall.code}</code>
-                  </pre>
-                  <div className="border-t border-white/[0.08] px-5 py-3 text-[12.5px] text-[#8e8e93] sm:px-6">
-                    {currentInstall.caption}
-                  </div>
-                </div>
+                <p className="mt-1 text-[12.5px] text-[var(--muted)]">{currentInstall.caption}</p>
               </div>
             </div>
 

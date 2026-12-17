@@ -1,0 +1,783 @@
+{
+  "source": "bloom-dots da5e16a",
+  "modules": [
+    {
+      "module": "common/edge.js",
+      "exports": [
+        "contour",
+        "rimColors"
+      ]
+    },
+    {
+      "module": "common/i18n/catalogs.js",
+      "exports": [
+        "catalogs"
+      ]
+    },
+    {
+      "module": "common/i18n/i18n.js",
+      "exports": [
+        "LOCALES",
+        "matchLocale",
+        "resolveLanguage",
+        "pluralCategory",
+        "placeholders",
+        "entry",
+        "lookup",
+        "format",
+        "pluralMessage",
+        "translate"
+      ]
+    },
+    {
+      "module": "common/icons.js",
+      "exports": [
+        "svg"
+      ]
+    },
+    {
+      "module": "common/motion.js",
+      "exports": [
+        "reloadNeeded"
+      ]
+    },
+    {
+      "module": "common/paths.js",
+      "exports": [
+        "settingsFile",
+        "stateFile",
+        "stateDir"
+      ]
+    },
+    {
+      "module": "common/screens.js",
+      "exports": [
+        "isTarget"
+      ]
+    },
+    {
+      "module": "common/spring.js",
+      "exports": [
+        "springStep",
+        "isGranular",
+        "restThresholds",
+        "springFromDuration"
+      ]
+    },
+    {
+      "module": "common/tokens.js",
+      "exports": [
+        "springs",
+        "sizes",
+        "edge",
+        "type",
+        "status",
+        "easing",
+        "notch",
+        "statusStrip",
+        "music",
+        "pulse",
+        "updates",
+        "dock",
+        "launcher",
+        "session",
+        "picker",
+        "settings",
+        "osk",
+        "overlay",
+        "screenCorners",
+        "scroll",
+        "morph",
+        "lowPower",
+        "cheatsheet",
+        "overview",
+        "switcher",
+        "grab",
+        "lock",
+        "polkit",
+        "panel",
+        "qp",
+        "bh",
+        "cc",
+        "calendar",
+        "timer",
+        "shelf",
+        "panelArrow",
+        "alert",
+        "clock",
+        "osd",
+        "onboarding",
+        "typingGuard"
+      ]
+    },
+    {
+      "module": "modules/cheatsheet/cheatsheet.js",
+      "exports": [
+        "MODIFIERS",
+        "NAMES",
+        "keyName",
+        "keys",
+        "parse",
+        "columns"
+      ]
+    },
+    {
+      "module": "modules/dock/dock.js",
+      "exports": [
+        "dividerKey",
+        "ICON",
+        "GAP",
+        "DIVIDER_SPAN",
+        "identity",
+        "groupWindows",
+        "nextOrder",
+        "buildItems",
+        "backgroundClick",
+        "workspacesKey",
+        "trayToggleKey",
+        "keepsBackground",
+        "slots",
+        "hiddenTrayIcons",
+        "trayPopupLayout",
+        "reconcile",
+        "layout",
+        "clickAction",
+        "activeAddress",
+        "pinsOf",
+        "orderOf",
+        "dotCount",
+        "isHidden",
+        "geometry",
+        "adaptiveWidth",
+        "dockRect",
+        "overlaps",
+        "maximized",
+        "focusedWindow",
+        "focusArg",
+        "fillEnglish",
+        "menuFor",
+        "menuPosition",
+        "reorderIndex",
+        "moveKey",
+        "addAppSections",
+        "workspaceState",
+        "workspaceCells",
+        "segmentWidth",
+        "iconsOf",
+        "ICON_TYPES",
+        "iconFile",
+        "ownsIconPath",
+        "pickerScript"
+      ]
+    },
+    {
+      "module": "modules/dock/extras.js",
+      "exports": [
+        "FOLDERS",
+        "jsonArray",
+        "parseDrives",
+        "driveAction",
+        "folderEntries",
+        "trashCount",
+        "isDirectoryInfo"
+      ]
+    },
+    {
+      "module": "modules/dock/previews.js",
+      "exports": [
+        "normalizeAddress",
+        "candidates",
+        "previewVisible",
+        "previewPlacement",
+        "liveCards"
+      ]
+    },
+    {
+      "module": "modules/dock/tray.js",
+      "exports": [
+        "normalizedId",
+        "passive",
+        "identity",
+        "ownerOf",
+        "windowApp",
+        "programApp",
+        "appFor",
+        "GENERIC_FOLDER",
+        "selectTray"
+      ]
+    },
+    {
+      "module": "modules/grab/grab.js",
+      "exports": [
+        "target",
+        "zone",
+        "moved",
+        "dispatch"
+      ]
+    },
+    {
+      "module": "modules/launcher/chat-format.js",
+      "exports": [
+        "SUPER",
+        "SUB",
+        "script",
+        "math",
+        "markdown",
+        "safeLink"
+      ]
+    },
+    {
+      "module": "modules/launcher/emoji-data.js",
+      "exports": [
+        "EMOJI"
+      ]
+    },
+    {
+      "module": "modules/launcher/launcher.js",
+      "exports": [
+        "PREFIXES",
+        "parse",
+        "rank",
+        "webUrl",
+        "clipEntries",
+        "filterClips",
+        "emoji",
+        "text",
+        "commandRow",
+        "webRow",
+        "calcRow",
+        "FILE_ICONS",
+        "classifyClip",
+        "fileIcon",
+        "clipRow",
+        "imageIds",
+        "parseThumbs",
+        "SETTINGS_PAGES",
+        "fileRow",
+        "spotlight"
+      ]
+    },
+    {
+      "module": "modules/lock/lock.js",
+      "exports": [
+        "failureText",
+        "keyboard",
+        "wallpaperFrom",
+        "wallpaperZoomFrom",
+        "hands",
+        "cookie",
+        "EMPTY_FROM",
+        "saveWorkspaces",
+        "leaveScript",
+        "returnScript",
+        "parseMarker"
+      ]
+    },
+    {
+      "module": "modules/notch/calendar.js",
+      "exports": [
+        "offset",
+        "monthGrid",
+        "monthRows",
+        "shiftMonth",
+        "MAX_TIMER_SECONDS",
+        "timerDigits",
+        "formatDigits",
+        "secondsToDigits",
+        "clockText",
+        "clockDigits",
+        "status",
+        "primaryLabel",
+        "remaining",
+        "restored"
+      ]
+    },
+    {
+      "module": "modules/notch/device-art.js",
+      "exports": [
+        "artFor",
+        "artForKind",
+        "DEVICE_LOOKS",
+        "WIRED_DEVICE_LOOKS"
+      ]
+    },
+    {
+      "module": "modules/notch/music.js",
+      "exports": [
+        "collapsedMode",
+        "musicOnStatusHover",
+        "contentWidth",
+        "contentHeight",
+        "shouldPeek",
+        "marqueeDuration",
+        "barScale"
+      ]
+    },
+    {
+      "module": "modules/notch/notch.js",
+      "exports": [
+        "statusWidth",
+        "fitWidth",
+        "geometry",
+        "isHidden",
+        "focusedWindow",
+        "workspaceOverlaps",
+        "fullscreenOn",
+        "notchRect",
+        "overlaps",
+        "clockText"
+      ]
+    },
+    {
+      "module": "modules/notch/panels.js",
+      "exports": [
+        "ORDER",
+        "available",
+        "opening",
+        "cycle",
+        "size",
+        "inset",
+        "wantsKeyboard"
+      ]
+    },
+    {
+      "module": "modules/notch/pulses.js",
+      "exports": [
+        "powerPulse",
+        "lowBatteryStep",
+        "activePulse",
+        "viewKey",
+        "batteryLabel",
+        "peekUntil"
+      ]
+    },
+    {
+      "module": "modules/notch/shelf.js",
+      "exports": [
+        "filePath",
+        "fileUrl",
+        "MAX_ITEMS",
+        "clean",
+        "addFiles",
+        "addText",
+        "typeIcon",
+        "tileName",
+        "TEXT_PREVIEW_CHARS",
+        "isImage",
+        "isText",
+        "textPreview",
+        "thumbnailCandidates"
+      ]
+    },
+    {
+      "module": "modules/notifications/notifications.js",
+      "exports": [
+        "text",
+        "urgency",
+        "safeIcon",
+        "normalize",
+        "ingest",
+        "timeout",
+        "unread",
+        "close",
+        "groups",
+        "cardViewport",
+        "restore",
+        "action",
+        "actionForKey",
+        "safeImage"
+      ]
+    },
+    {
+      "module": "modules/onboarding/layout.js",
+      "exports": [
+        "CARD_WIDTH",
+        "CARD_HEIGHT",
+        "NOTIFICATION_COLUMN",
+        "place",
+        "arrow",
+        "region"
+      ]
+    },
+    {
+      "module": "modules/onboarding/onboarding.js",
+      "exports": [
+        "pending",
+        "serialize"
+      ]
+    },
+    {
+      "module": "modules/onboarding/pages.js",
+      "exports": [
+        "PAGES",
+        "reveal"
+      ]
+    },
+    {
+      "module": "modules/osd/osd.js",
+      "exports": [
+        "protectVolume",
+        "volumeObservation",
+        "brightnessPercent",
+        "parseBrightness",
+        "edgePill",
+        "mixerRows"
+      ]
+    },
+    {
+      "module": "modules/osk/osk.js",
+      "exports": [
+        "ROWS",
+        "SHIFTED",
+        "rows",
+        "command"
+      ]
+    },
+    {
+      "module": "modules/overview/overview.js",
+      "exports": [
+        "COLUMNS",
+        "ROWS",
+        "PAGE",
+        "page",
+        "windowRect",
+        "byWorkspace",
+        "matches",
+        "step",
+        "moveArg"
+      ]
+    },
+    {
+      "module": "modules/session/session.js",
+      "exports": [
+        "ACTIONS",
+        "command",
+        "warning",
+        "parseBusy"
+      ]
+    },
+    {
+      "module": "modules/switcher/switcher.js",
+      "exports": [
+        "restartAfterMs",
+        "parse",
+        "clamp",
+        "columns",
+        "fresh"
+      ]
+    },
+    {
+      "module": "modules/wallpaper/wallpaper.js",
+      "exports": [
+        "PICTURES",
+        "VIDEOS",
+        "isVideo",
+        "parseList",
+        "defaultFor",
+        "accentFrom",
+        "move",
+        "pickOther",
+        "localPath",
+        "fileUrl",
+        "search",
+        "pickerScript",
+        "parentFolder"
+      ]
+    },
+    {
+      "module": "services/agents.js",
+      "exports": [
+        "AGENTS",
+        "KINDS",
+        "ACTIVITIES",
+        "FIELDS",
+        "MAX_PAYLOAD",
+        "NAMES",
+        "EMPTY",
+        "parse",
+        "plainPath",
+        "ordered",
+        "sameSession",
+        "fresh",
+        "priority",
+        "sessions",
+        "unread",
+        "holdSoleAttention",
+        "bound",
+        "withActive",
+        "reduce",
+        "holdMs",
+        "canPresent",
+        "track",
+        "follow",
+        "QUIET_MS",
+        "quiet",
+        "INTERRUPTED",
+        "userText",
+        "turnEnded",
+        "splitTails",
+        "aliveFromStat",
+        "takeEnded",
+        "pids",
+        "verify",
+        "formatElapsed",
+        "MAX_ACTIVITY_WIDTH",
+        "activityWidth",
+        "SESSIONS_MIN_WIDTH",
+        "SESSION_ROW_HEIGHT",
+        "SESSIONS_MAX_ROWS",
+        "SESSIONS_CHROME",
+        "sessionsHeight",
+        "pillSize",
+        "kindColor",
+        "shimmer"
+      ]
+    },
+    {
+      "module": "services/assistant.js",
+      "exports": [
+        "ERRORS",
+        "errorText",
+        "HISTORY_BYTES",
+        "contents",
+        "parseLine",
+        "checkText",
+        "withDelta",
+        "retryTurn"
+      ]
+    },
+    {
+      "module": "services/battery.js",
+      "exports": [
+        "formatDuration",
+        "tooltip",
+        "fillKind"
+      ]
+    },
+    {
+      "module": "services/bluetooth.js",
+      "exports": [
+        "property",
+        "batteryLabel",
+        "bluetoothKind",
+        "managed",
+        "paired",
+        "nearby",
+        "agentEvent",
+        "pairError",
+        "ERROR_TEXT",
+        "errorText",
+        "failure"
+      ]
+    },
+    {
+      "module": "services/capability.js",
+      "exports": [
+        "STATES",
+        "backoffMs",
+        "entry",
+        "worst"
+      ]
+    },
+    {
+      "module": "services/devices.js",
+      "exports": [
+        "audioDevices",
+        "privacy",
+        "headphonePorts",
+        "jackChange",
+        "GROUPS",
+        "urgentLevel",
+        "groupDevices",
+        "pcStatus",
+        "bluetoothKind",
+        "wiredSub",
+        "parseLooks",
+        "entries",
+        "PLUGGED_ART",
+        "alertStatus",
+        "alertMs",
+        "bluetoothAlert",
+        "wiredAlert",
+        "connectionChanges",
+        "queueAlert",
+        "parseUsb",
+        "usbArtFor",
+        "usbDisplayName",
+        "usbChanges",
+        "usbAlert",
+        "wiredDevices"
+      ]
+    },
+    {
+      "module": "services/launch.js",
+      "exports": [
+        "SCOPE_SCRIPT",
+        "unitName",
+        "TERMINAL_SCRIPT",
+        "argv"
+      ]
+    },
+    {
+      "module": "services/media.js",
+      "exports": [
+        "pickPlayer",
+        "parseCava",
+        "formatTime",
+        "formatRemaining"
+      ]
+    },
+    {
+      "module": "services/network.js",
+      "exports": [
+        "fields",
+        "status",
+        "security",
+        "savedNames",
+        "wifiList",
+        "connectError",
+        "connectCommand",
+        "unmanaged",
+        "failure"
+      ]
+    },
+    {
+      "module": "services/performance.js",
+      "exports": [
+        "isLow"
+      ]
+    },
+    {
+      "module": "services/settings.js",
+      "exports": [
+        "MODULES",
+        "WIDGETS",
+        "SCHEMA",
+        "keys",
+        "defaults",
+        "validateValue",
+        "validateOne",
+        "validate",
+        "parse",
+        "serialize",
+        "nonDefaults",
+        "changedKeys"
+      ]
+    },
+    {
+      "module": "services/state.js",
+      "exports": [
+        "parse",
+        "serialize",
+        "utf8Bytes",
+        "check",
+        "accept"
+      ]
+    },
+    {
+      "module": "services/stats.js",
+      "exports": [
+        "parse",
+        "cpuPercent",
+        "ramPercent",
+        "netSpeed",
+        "diskGB",
+        "formatBytes",
+        "panelBytes"
+      ]
+    },
+    {
+      "module": "services/taskmanager.js",
+      "exports": [
+        "choose",
+        "choices"
+      ]
+    },
+    {
+      "module": "services/theme.js",
+      "exports": [
+        "hexToHsl",
+        "hslToHex",
+        "compute"
+      ]
+    },
+    {
+      "module": "services/updates.js",
+      "exports": [
+        "parse",
+        "rose"
+      ]
+    },
+    {
+      "module": "services/weather.js",
+      "exports": [
+        "WMO",
+        "forecastUrl",
+        "parseForecast",
+        "parseIpapi",
+        "icon",
+        "label",
+        "tooltip",
+        "afterFetch"
+      ]
+    },
+    {
+      "module": "settings/logic.js",
+      "exports": [
+        "WIDGETS",
+        "widget",
+        "pool",
+        "remove",
+        "swapSide",
+        "moveInSide",
+        "place",
+        "parseList",
+        "toggled",
+        "folderList",
+        "enabledPanels"
+      ]
+    },
+    {
+      "module": "settings/search-index.js",
+      "exports": [
+        "ROWS"
+      ]
+    },
+    {
+      "module": "settings/search.js",
+      "exports": [
+        "find"
+      ]
+    },
+    {
+      "module": "settings/system.js",
+      "exports": [
+        "modes",
+        "currentMode",
+        "monitorLine",
+        "parseDisks",
+        "gigabytes",
+        "hyprConfig",
+        "hyprFile",
+        "withOption",
+        "withoutOption",
+        "option",
+        "DEFAULTS",
+        "appName",
+        "OPTIONS",
+        "optionName",
+        "parseOptions",
+        "withValues",
+        "parseInfo",
+        "sameValue",
+        "parseUpdates",
+        "updatesLabel",
+        "records",
+        "matches",
+        "badLayouts",
+        "layerRules",
+        "parseOsRelease"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+*:Little Systems:92:WPA2
+:Studio 5G:78:WPA2 WPA3
+:Library Guest:54:
+:Workshop:41:WPA2
+:Corner Café:27:WPA2
