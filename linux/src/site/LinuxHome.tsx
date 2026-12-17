@@ -4,7 +4,7 @@ import release from "../data/release.json";
 import { HeroLogoLoop } from "./HeroLogoLoop";
 import { HeroTitleCard } from "./HeroTitleCard";
 import { SectionHeading } from "./SectionHeading";
-import { TideStage, type TideScene } from "./TideStage";
+import { TideStage, type JumpToScene, type TideScene } from "./TideStage";
 import {
   StandaloneCheatsheetModel,
   StandaloneDockModel,
@@ -55,12 +55,12 @@ const QUICK_SPECS = [
 ];
 
 export function LinuxHome() {
-  const jumpRef = useRef<((id: string) => void) | null>(null);
+  const jumpRef = useRef<JumpToScene | null>(null);
   const [installMode, setInstallMode] = useState<InstallMode>("existing");
   const [copiedInstall, setCopiedInstall] = useState(false);
 
-  const jumpWorkspace = useCallback((id: string) => {
-    jumpRef.current?.(id);
+  const jumpWorkspace = useCallback<JumpToScene>((id, behavior) => {
+    jumpRef.current?.(id, behavior);
   }, []);
 
   const currentInstall = INSTALL_COMMANDS[installMode];
@@ -95,7 +95,7 @@ export function LinuxHome() {
                 <div className="bl-cinema-copy mt-9 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => jumpWorkspace("ws-5")}
+                    onClick={() => jumpWorkspace("ws-5", "direct")}
                     className="bl-btn-primary"
                   >
                     <Terminal className="h-4 w-4" />

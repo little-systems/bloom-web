@@ -1,3 +1,13 @@
+/* Keep the layout width when a classic scrollbar is hidden during the wave. */
+html[data-tide-jump] {
+  scrollbar-width: none;
+  padding-inline-end: var(--tide-scrollbar-width, 0px);
+}
+
+html[data-tide-jump]::-webkit-scrollbar {
+  display: none;
+}
+
 /* ==========================================================================
    Bloom for Linux — Authentic Bloom Theme System
    Derived directly from bloom-dots/shell/services/theme.js,
