@@ -872,7 +872,7 @@ export function KeynoteCinema() {
                   Windows
                 </a>
                 <a
-                  href="https://github.com/little-systems/bloom-dots"
+                  href="https://bloom-for-linux.vercel.app"
                   target="_blank"
                   rel="noreferrer"
                   className="text-[#6e6e73] no-underline hover:text-[#f5f5f7]"
