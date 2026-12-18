@@ -143,7 +143,7 @@ const releasePayload = {
   minimumHyprland: "0.56+",
   minimumQuickshell: "0.3+",
   architectures: ["x86_64", "aarch64 (Arch Linux ARM)"],
-  locales: ["en", "es", "fr", "pt-BR", "pt-PT", "ru"],
+  locales: ["en", "es", "fr", "it", "pt-BR", "pt-PT", "ru"],
   releases,
 };
 
