@@ -1,3 +1,7 @@
+import release from "../data/release.json";
+
+const minorVersion = release.version.split(".").slice(0, 2).join(".");
+
 export type KeynoteActId =
   | "intro"
   | "notch"
@@ -35,7 +39,7 @@ export const KEYNOTE_ACTS: KeynoteAct[] = [
     id: "intro",
     shortLabel: "Intro",
     headline: "Bloom",
-    caption: "for Mac. Version 1.2.",
+    caption: `for Mac. Version ${minorVersion}.`,
     start: 0.0,
     end: 0.1,
     camera: { scale: 0.94, yPercent: 14 },
@@ -115,7 +119,7 @@ export const KEYNOTE_ACTS: KeynoteAct[] = [
     id: "finale",
     shortLabel: "Lock Screen & Get Bloom",
     headline: "One more thing.",
-    caption: "Lock Screen Music on macOS 27—and Bloom for Mac v1.2.0, free to download.",
+    caption: `Lock Screen Music on macOS 27—and Bloom for Mac v${release.version}, free to download.`,
     start: 0.91,
     end: 1.0,
     camera: { scale: 0.96, yPercent: -5 },
