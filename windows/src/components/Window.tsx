@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { motion, AnimatePresence, useDragControls, useMotionValue, useReducedMotion } from "framer-motion";
 
 import { windowGeometry } from "../lib/workspace";
@@ -38,8 +38,8 @@ export default function Window({
 	const dragControls = useDragControls();
 
 	const reducedMotion = useReducedMotion();
-	const normalPosition = useRef(defaultPosition);
-	const geometry = windowGeometry(viewport, { w: width, h: height }, normalPosition.current, isMaximized);
+	const [normalPosition, setNormalPosition] = useState(defaultPosition);
+	const geometry = windowGeometry(viewport, { w: width, h: height }, normalPosition, isMaximized);
 	const x = useMotionValue(geometry.x);
 	const y = useMotionValue(geometry.y);
 	useEffect(() => {
@@ -61,8 +61,9 @@ export default function Window({
 					onPointerDown={onFocus}
 					drag={!isMaximized && !geometry.compact}
 					onDragEnd={() => {
-						normalPosition.current = { x: Math.max(0, Math.min(x.get(), geometry.maxX)), y: Math.max(0, Math.min(y.get(), geometry.maxY)) };
-						x.set(normalPosition.current.x); y.set(normalPosition.current.y);
+						const position = { x: Math.max(0, Math.min(x.get(), geometry.maxX)), y: Math.max(0, Math.min(y.get(), geometry.maxY)) };
+						setNormalPosition(position);
+						x.set(position.x); y.set(position.y);
 					}}
 					dragControls={dragControls}
 					dragListener={false}

@@ -1,13 +1,8 @@
 import { FileText, Plus, StickyNote, X } from "lucide-react";
-import wallpaper from "../assets/wallpaper-3.jpg";
+import type { ShelfItem } from "./shelfItems";
 import "./ShelfSurface.css";
 
-export interface ShelfItem { id: string; name: string; text?: string; image?: string }
-export const sampleShelfItems: ShelfItem[] = [
-	{ id: "note", name: "A thought for later", text: "Less switching. More doing.\nKeep the little things close." },
-	{ id: "wallpaper", name: "bloom-wallpaper.jpg", image: wallpaper },
-	{ id: "readme", name: "weekend-plans.md", text: "A few good ideas.\nSome room to think." }
-];
+export type { ShelfItem };
 
 export default function ShelfSurface({ items, onChange }: { items: ShelfItem[]; onChange: (items: ShelfItem[]) => void }) {
 	const addNote = () => onChange([...items, { id: crypto.randomUUID(), name: "Quick note", text: "Something worth keeping." }].slice(-12));

@@ -3,7 +3,7 @@ import { MotionConfig } from "framer-motion";
 import { SINGLE_WINDOW_WIDTH } from "./lib/workspace";
 import EdgeOverlays from "./components/EdgeOverlays";
 import FamilyNotice from "./components/FamilyNotice";
-import { sampleShelfItems, type ShelfItem } from "./components/ShelfSurface";
+import { sampleShelfItems, type ShelfItem } from "./components/shelfItems";
 import type { DemoRequest, DemoTarget } from "./lib/demo";
 
 import Notch from "./components/Notch";
@@ -99,7 +99,7 @@ export default function App() {
 
 	const [visualizerData, setVisualizerData] = useState<number[]>([0.15, 0.15, 0.15, 0.15, 0.15]);
 
-	const updateSetting = useCallback((key: string, value: any) => {
+	const updateSetting = useCallback((key: string, value: string | number | boolean) => {
 		setSettings((prev) => ({ ...prev, [key]: value }));
 	}, []);
 
