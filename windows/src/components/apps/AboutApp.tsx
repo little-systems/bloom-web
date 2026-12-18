@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Coffee, Download, ArrowUpRight } from "lucide-react";
 import { bundledReleases } from "../../data/releases";
+import { ARCH_LABEL, detectPlatform, pickInstaller, type Platform, type ReleaseAsset, type WindowsArch } from "../../lib/download";
 import BloomFamily from "../BloomFamily";
 import TextPressure from "../TextPressure";
 
@@ -11,22 +12,30 @@ interface AboutAppProps {
 	onOpenApp: (appId: string) => void;
 }
 
-type ReleaseAsset = { name: string; browser_download_url: string };
-type LatestRelease = { tag_name: string; assets: ReleaseAsset[] };
-type ArchitectureHints = {
-	getHighEntropyValues?: (hints: string[]) => Promise<{ architecture?: string }>;
+type LatestRelease = { tag_name: string; html_url?: string; assets?: ReleaseAsset[] };
+
+type ReleaseInfo = {
+	version: string;
+	/** Where the download button goes: the installer for this PC, or the release page. */
+	downloadUrl: string;
+	/** The release page, listing every installer. */
+	releaseUrl: string;
+	/** The installer's architecture, once one is picked for a Windows visitor. */
+	arch: WindowsArch | null;
+	os: Platform["os"] | null;
 };
 
 export default function AboutApp({ githubUrl, downloadUrl, accentColor, onOpenApp }: AboutAppProps) {
-	const [releaseInfo, setReleaseInfo] = useState({
+	const [releaseInfo, setReleaseInfo] = useState<ReleaseInfo>({
 		version: bundledReleases[0].tag_name,
-		downloadUrl: downloadUrl
+		downloadUrl,
+		releaseUrl: downloadUrl,
+		arch: null,
+		os: null
 	});
 
 	useEffect(() => {
 		const controller = new AbortController();
-		const uaData = (navigator as Navigator & { userAgentData?: ArchitectureHints }).userAgentData;
-		const architecture = uaData?.getHighEntropyValues?.(["architecture"]).catch(() => undefined);
 
 		Promise.all([
 			fetch("https://api.github.com/repos/little-systems/bloom/releases/latest", {
@@ -35,18 +44,19 @@ export default function AboutApp({ githubUrl, downloadUrl, accentColor, onOpenAp
 				if (!response.ok) throw new Error("Could not load the latest Bloom release");
 				return response.json();
 			}),
-			architecture
+			detectPlatform(navigator)
 		])
-			.then(([release, hints]) => {
+			.then(([release, platform]) => {
 				if (controller.signal.aborted || !release.tag_name) return;
-				const assets = release.assets ?? [];
-				const preferred = hints?.architecture === "arm" ? "_arm64-setup.exe" : "_x64-setup.exe";
-				const asset =
-					assets.find(({ name }) => name.endsWith(preferred)) ??
-					assets.find(({ name }) => name.endsWith("_x64-setup.exe"));
+				const releaseUrl = release.html_url ?? downloadUrl;
+				// Off Windows, the release page lists both installers; on Windows, the one for this PC.
+				const picked = platform.arch ? pickInstaller(release.assets ?? [], platform.arch) : null;
 				setReleaseInfo({
 					version: release.tag_name,
-					downloadUrl: asset?.browser_download_url ?? downloadUrl
+					downloadUrl: picked?.asset.browser_download_url ?? releaseUrl,
+					releaseUrl,
+					arch: picked?.arch ?? null,
+					os: platform.os
 				});
 			})
 			.catch(() => {
@@ -55,6 +65,13 @@ export default function AboutApp({ githubUrl, downloadUrl, accentColor, onOpenAp
 
 		return () => controller.abort();
 	}, [downloadUrl]);
+
+	const downloadNote =
+		releaseInfo.arch !== null
+			? `${ARCH_LABEL[releaseInfo.arch]} installer for this PC`
+			: releaseInfo.os === "other"
+				? "For Windows 10 and 11 PCs, x64 and Arm64"
+				: null;
 
 	return (
 		<div className="relative h-full w-full bg-transparent text-white flex flex-col select-none font-sans">
@@ -165,6 +182,14 @@ export default function AboutApp({ githubUrl, downloadUrl, accentColor, onOpenAp
 						<ArrowUpRight size={10} />
 					</a>
 				</div>
+				{downloadNote && (
+					<p className="download-note" aria-live="polite">
+						{downloadNote} ·{" "}
+						<a href={releaseInfo.releaseUrl} target="_blank" rel="noopener noreferrer">
+							All downloads
+						</a>
+					</p>
+				)}
 				<BloomFamily accentColor={accentColor} />
 				<a className="support-link" href="https://buymeacoffee.com/sehaz" target="_blank" rel="noopener noreferrer"><Coffee size={13} /> Help Bloom get signed · Buy me a coffee <ArrowUpRight size={12} /></a>
 			</div>
