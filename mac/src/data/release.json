@@ -1,28 +1,38 @@
 {
-  "version": "1.2.1",
-  "buildNumber": 190,
+  "version": "1.3.0",
+  "buildNumber": 219,
   "minimumSystemVersion": "27.0",
   "distributionRepo": "little-systems/bloom-mac-releases",
-  "releasePageUrl": "https://github.com/little-systems/bloom-mac-releases/releases/tag/v1.2.1",
+  "releasePageUrl": "https://github.com/little-systems/bloom-mac-releases/releases/tag/v1.3.0",
   "appcastUrl": "https://github.com/little-systems/bloom-mac-releases/releases/latest/download/appcast.xml",
   "sparklePublicKey": "MIXGh++K8Plo9Z/vHp3zYL/qCifMMSWfSUICsf7vmIo=",
   "hasLiveCaptures": false,
   "dmg": {
-    "filename": "Bloom-1.2.1.dmg",
-    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.2.1/Bloom-1.2.1.dmg",
-    "bytes": 13749256,
-    "sha256": "82b6bdc4af4a060cb24a77d61c7713ce6438394cee7e13cff76de1347b96ff8a"
+    "filename": "Bloom-1.3.0.dmg",
+    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.3.0/Bloom-1.3.0.dmg",
+    "bytes": 14229809,
+    "sha256": "3b61318a78a3d312a142e2b0b1cd43012992bfd4f0a8de3de1fb4a15363dcb85"
   },
   "zip": {
-    "filename": "Bloom-1.2.1.zip",
-    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.2.1/Bloom-1.2.1.zip",
-    "bytes": 11415028,
-    "sha256": "a6e1a1fbaa80144a52d572958299dde196d4da86a8ff2b83a8dfc2eeb439da0f"
+    "filename": "Bloom-1.3.0.zip",
+    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.3.0/Bloom-1.3.0.zip",
+    "bytes": 11824174,
+    "sha256": "50e34e0e4ba30d728c6d7ed3ecdd86bbf5de715c31f444a9113bdd6aee5d0819"
   },
-  "appcastSha256": "2f20a3cd8b1970886b9d0ed950711a2c8b67036ff5f1cf2c8cdcafddefb9a199",
+  "appcastSha256": "113170a3a4f3d36dd7b0106bf0fff0919ce2b9808cfb2e2c2c06e8b1ec0fce94",
   "changes": [
-    "Bloom now costs almost nothing to leave running: about 0 % CPU while idle (was 13.8 %), under 2 % while music plays (was 11.9 %), and memory stays around 32 MB instead of growing over long sessions (#66)",
-    "The volume slider drags smoothly, the scrolling song title no longer works the CPU, and Settings frees its memory when you close it (#66)",
-    "Bloom for Mac is now distributed under the Bloom for Mac freeware licence (#65)"
+    "New Quick Controls panel: brightness, keyboard backlight and volume sliders, the sound output picker, and shortcuts to Focus, Battery and Displays settings (#71)",
+    "System Stats is laid out like Bloom for Windows and now shows your Mac's core count and graphics load (#71)",
+    "Panels stay open until you click outside the Island; turn this off in Settings → Island to close them when the pointer leaves instead (#71)",
+    "The Lock Screen player is redesigned to match the Island's Compact and Classic players; tap the artwork to switch between them (#71)",
+    "Music controls respond faster, and play/pause animates more quickly (#71)",
+    "Bloom is now available in French, Spanish, Italian and Portuguese, and the Russian translation is complete (#71)",
+    "Volume, brightness, charging, calendar and device popups now follow one rule: one at a time, and the panel you had open comes back afterwards (#69, #71)",
+    "Choose which panels appear when you swipe through the Island, pick a default panel, and Bloom remembers your last panel across restarts (#70)",
+    "More than one coding agent running? Tap \"+N\" in the Island to see every session and jump to one (#70)",
+    "Optional Ambient Glow behind the Music panel and Compact Glow around the artwork (#70)",
+    "Settings shows live previews of Music, charging, agent activity and system indicators (#70)",
+    "Switching panels no longer shows two panels at once (#69)",
+    "Codex no longer shows as working after you interrupt a turn while one of its subagents is still running (#67)"
   ]
 }
