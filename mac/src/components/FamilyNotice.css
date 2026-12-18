@@ -1,0 +1,293 @@
+/* macOS notification banner: glass, 22 pt corners, swipe right to dismiss. */
+.fn {
+  position: fixed;
+  z-index: 45;
+  top: 64px;
+  right: 16px;
+  width: 356px;
+  max-width: calc(100vw - 24px);
+  padding: 12px 14px 14px;
+  border-radius: 22px;
+  background: rgba(30, 30, 32, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 50px rgba(0, 0, 0, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.fn:active {
+  cursor: grabbing;
+}
+
+/* The close button sits on the top-left corner and shows on hover, as on macOS. */
+.fn-close {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(58, 58, 60, 0.92);
+  color: rgba(245, 245, 247, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.fn:hover .fn-close,
+.fn:focus-within .fn-close {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: none) {
+  .fn-close {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fn-close:hover {
+  background: rgba(72, 72, 74, 0.96);
+}
+
+.fn-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.fn-app-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  object-fit: contain;
+}
+
+.fn-app {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(245, 245, 247, 0.62);
+}
+
+.fn-time {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: rgba(245, 245, 247, 0.42);
+}
+
+.fn-title {
+  margin: 9px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.fn-body {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+  color: rgba(245, 245, 247, 0.68);
+}
+
+.fn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fn-tile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 8px 9px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+a.fn-tile-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+a.fn-tile-card:active {
+  transform: scale(0.97);
+}
+
+a.fn-tile-card:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.fn-tile-card.is-current {
+  background: rgba(41, 151, 255, 0.12);
+  border-color: rgba(41, 151, 255, 0.4);
+}
+
+.fn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.fn-label svg {
+  color: rgba(245, 245, 247, 0.45);
+}
+
+.fn-note {
+  font-size: 11px;
+  color: rgba(245, 245, 247, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.is-current .fn-note {
+  color: var(--accent-blue);
+}
+
+/* Miniature desktops */
+.fn-screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fn-screen i {
+  position: absolute;
+  display: block;
+}
+
+.fn-screen-windows {
+  background: radial-gradient(90% 90% at 30% 20%, #3a3350, #15121d);
+}
+
+.fn-screen-windows .fn-pill {
+  top: 4px;
+  left: 50%;
+  width: 34%;
+  height: 7px;
+  border-radius: 0 0 6px 6px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.fn-screen-windows .fn-dock {
+  bottom: 4px;
+  left: 50%;
+  width: 52%;
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateX(-50%);
+}
+
+.fn-screen-macos {
+  background: radial-gradient(100% 90% at 50% 0%, #2a3c5c, #0c0f16);
+}
+
+.fn-screen-macos .fn-menubar {
+  inset: 0 0 auto;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.fn-screen-macos .fn-island {
+  top: 0;
+  left: 50%;
+  width: 30%;
+  height: 8px;
+  border-radius: 0 0 5px 5px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.fn-screen-macos .fn-window {
+  left: 18%;
+  right: 18%;
+  top: 38%;
+  bottom: 12%;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.fn-screen-linux {
+  background: #0d1424;
+}
+
+.fn-screen-linux .fn-tile {
+  border-radius: 3px;
+  border: 1px solid rgba(64, 140, 255, 0.85);
+  background: rgba(64, 140, 255, 0.12);
+}
+
+.fn-screen-linux .a {
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(55% - 6px);
+}
+
+.fn-screen-linux .b {
+  top: 4px;
+  right: 4px;
+  width: calc(45% - 4px);
+  height: calc(50% - 6px);
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.fn-screen-linux .c {
+  bottom: 4px;
+  right: 4px;
+  width: calc(45% - 4px);
+  height: calc(50% - 6px);
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 480px) {
+  .fn {
+    top: 60px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+
+  .fn-note {
+    white-space: normal;
+    line-height: 1.25;
+  }
+}

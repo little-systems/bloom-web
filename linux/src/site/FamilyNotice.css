@@ -1,0 +1,129 @@
+/* Bloom's mascot peeking up from the bottom-right corner, with a speech bubble. */
+.lfn {
+  position: fixed;
+  z-index: 80;
+  right: 20px;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.lfn-mascot {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin-bottom: -26px;
+  /* The hero mascot's offset blue shadow */
+  filter: drop-shadow(4px 3px 0 #2f6bff) drop-shadow(0 8px 18px rgba(2, 8, 23, 0.35));
+  user-select: none;
+}
+
+.lfn-bubble {
+  position: relative;
+  margin-bottom: 64px;
+  padding: 12px 34px 12px 14px;
+  border-radius: 16px 16px 4px 16px;
+  background: #f4f8ff;
+  border: 1px solid rgba(12, 23, 41, 0.12);
+  box-shadow: 0 12px 30px rgba(2, 8, 23, 0.3);
+  color: #0c1729;
+  pointer-events: auto;
+  transform-origin: 100% 100%;
+}
+
+/* The bubble's tail, pointing at the mascot */
+.lfn-bubble::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  bottom: 8px;
+  width: 12px;
+  height: 12px;
+  background: #f4f8ff;
+  border-right: 1px solid rgba(12, 23, 41, 0.12);
+  border-bottom: 1px solid rgba(12, 23, 41, 0.12);
+  transform: rotate(-45deg);
+}
+
+.lfn-text {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.lfn-links {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.lfn-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 600;
+  color: #2f6bff;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.lfn-links a:hover {
+  color: #1d4fd8;
+}
+
+.lfn-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(12, 23, 41, 0.5);
+  cursor: pointer;
+}
+
+.lfn-close:hover {
+  background: rgba(12, 23, 41, 0.08);
+  color: #0c1729;
+}
+
+.lfn-close:focus-visible,
+.lfn-links a:focus-visible {
+  outline: 2px solid #2f6bff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .lfn {
+    right: 12px;
+    left: 12px;
+    justify-content: flex-end;
+  }
+
+  .lfn-text {
+    white-space: normal;
+  }
+
+  .lfn-mascot {
+    width: 88px;
+    height: 88px;
+    margin-bottom: -20px;
+  }
+
+  .lfn-bubble {
+    margin-bottom: 50px;
+  }
+}

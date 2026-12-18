@@ -13,6 +13,7 @@ import { BLOOM_EASE, prefersReducedMotion } from "../../lib/motion";
 import type { GlassPresetMode } from "../island/BloomIsland1to1";
 import { PixarBloomLogo } from "./PixarBloomLogo";
 import { TimelineScrubber } from "./TimelineScrubber";
+import { FamilyNotice } from "../FamilyNotice";
 import release from "../../data/release.json";
 
 // The MacBook stage and the Specs drawer load in their own chunks, so the hero paints first.
@@ -392,6 +393,9 @@ export function KeynoteCinema() {
           </a>
         </nav>
       </header>
+
+      {/* Announces Bloom's Windows and Linux desktops once the intro settles; hidden during the film and Specs. */}
+      <FamilyNotice paused={!forceIntroSettled || isPlayingFilm || specsOpen} />
 
       {/* Pinned 100vh Continuous Cinema Viewport */}
       <main
