@@ -23,14 +23,16 @@ export default function EdgeOverlays({ request, volume, brightness, onVolumeChan
 	request: DemoRequest | null; volume: number; brightness: number;
 	onVolumeChange: (value: number) => void; onBrightnessChange: (value: number) => void;
 }) {
-	const [visible, setVisible] = useState(false);
+	// The overlays show for an "overlays" request until it is dismissed, 6 s after the last touch.
+	const [dismissed, setDismissed] = useState<DemoRequest | null>(null);
+	const visible = request?.target === "overlays" && dismissed !== request;
 	const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const clear = () => { if (timeout.current) clearTimeout(timeout.current); };
-	const dismissLater = () => { clear(); timeout.current = setTimeout(() => setVisible(false), 6000); };
+	const dismissLater = () => { clear(); timeout.current = setTimeout(() => setDismissed(request), 6000); };
 	useEffect(() => {
-		if (request?.target !== "overlays") { setVisible(false); return; }
-		setVisible(true); dismissLater();
-		return clear;
+		if (request?.target !== "overlays") return;
+		timeout.current = setTimeout(() => setDismissed(request), 6000);
+		return () => { if (timeout.current) clearTimeout(timeout.current); };
 	}, [request]);
 	return <AnimatePresence>{visible && <>
 		<motion.div className="demo-edge-overlay left" initial={{ x: -52 }} animate={{ x: 0 }} exit={{ x: -52 }} transition={{ type: "spring", stiffness: 400, damping: 35 }} onPointerEnter={clear} onPointerLeave={dismissLater}>

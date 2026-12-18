@@ -7,7 +7,7 @@ interface SettingsAppProps {
     accentColor: string;
     isDockEnabled: boolean;
   };
-  updateSetting: (key: string, value: any) => void;
+  updateSetting: (key: string, value: string | number | boolean) => void;
   wallpapersList: string[];
 }
 

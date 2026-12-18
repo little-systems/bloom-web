@@ -71,11 +71,11 @@ const Dock = memo(function Dock({
 	useEffect(() => {
 		if (isAnyInteraction) {
 			setInteractionState("active");
-		} else if (interactionState !== "none") {
-			setInteractionState("grace");
-			const timer = setTimeout(() => setInteractionState("none"), 800);
-			return () => clearTimeout(timer);
+			return;
 		}
+		setInteractionState((state) => (state === "none" ? "none" : "grace"));
+		const timer = setTimeout(() => setInteractionState("none"), 800);
+		return () => clearTimeout(timer);
 	}, [isAnyInteraction]);
 
 	const isHidden = settings.dockMode === "auto-hide" && interactionState === "none" && !window.matchMedia("(pointer: coarse)").matches;

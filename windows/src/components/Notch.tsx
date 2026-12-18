@@ -394,12 +394,18 @@ export default function Notch({
 	const [touchOpen, setTouchOpen] = useState(false);
 	const [isOpen, setIsOpen] = useState(false);
 	const lastPanel = useRef<"command-center" | "calendar">("command-center");
-	useEffect(() => {
-		if (!request || request.target === "overlays") return;
-		setIsOpen(request.target !== "status");
-		setTouchOpen(true);
-		setBloomMode(request.target);
-	}, [request]);
+	// A demo request opens the notch on its panel (React's "adjust state when a prop changes").
+	const [appliedRequest, setAppliedRequest] = useState<typeof request>(null);
+	if (request !== appliedRequest) {
+		setAppliedRequest(request);
+		if (request && request.target !== "overlays") {
+			setIsOpen(request.target !== "status");
+			setTouchOpen(true);
+			setBloomMode(request.target);
+		}
+	}
+	const [isNotchHovered, setIsNotchHovered] = useState(false);
+	const [isEdgeHovered, setIsEdgeHovered] = useState(false);
 	const isHovered = pointerHovered || touchOpen || isOpen;
 	const notchRoot = useRef<HTMLDivElement>(null);
 	const closeNotch = useCallback(() => {
@@ -428,8 +434,6 @@ export default function Notch({
 		window.addEventListener("resize", resize);
 		return () => window.removeEventListener("resize", resize);
 	}, []);
-	const [isNotchHovered, setIsNotchHovered] = useState(false);
-	const [isEdgeHovered, setIsEdgeHovered] = useState(false);
 	const [isReady, setIsReady] = useState(false);
 	const [isImpacted, setIsImpacted] = useState(false);
 	const [isExpanded, setIsExpanded] = useState(false);
