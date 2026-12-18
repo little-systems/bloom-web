@@ -445,16 +445,18 @@ export function KeynoteCinema() {
             pointerEvents: "none",
           }}
         >
-          <div className="relative flex min-h-[108px] w-full max-w-[600px] flex-col items-center justify-end [@media(max-height:560px)]:min-h-0">
-            <AnimatePresence mode="popLayout" initial={false}>
+          {/* Entering and exiting captions share one grid cell, pinned to the bottom, so a jump across
+              several acts crossfades in place instead of popping layers out and re-measuring them. */}
+          <div className="relative grid min-h-[108px] w-full max-w-[600px] items-end justify-items-center [@media(max-height:560px)]:min-h-0">
+            <AnimatePresence initial={false}>
               {blends.captionOpacity > 0.02 && (
                 <motion.div
                   key={act.id}
                   initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
+                  exit={{ opacity: 0, y: -10, filter: "blur(4px)", pointerEvents: "none", transition: { duration: 0.26, ease: "easeIn" } }}
                   transition={{ duration: 0.52, ease: BLOOM_EASE }}
-                  className="flex w-full flex-col items-center"
+                  className="flex w-full flex-col items-center [grid-area:1/1]"
                 >
                   {act.id === "notch" && (
                     <div className="pointer-events-auto mb-3 flex items-center gap-1 rounded-full border border-white/[0.08] bg-black/65 p-0.5 text-[11.5px] backdrop-blur-xl">
