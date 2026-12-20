@@ -70,7 +70,7 @@ are explicit links to their websites. Icons do not depend on a runtime icon CDN.
 The Settings, Changelog, Performance and Features icons are the native Windows
 Settings, Notepad, Task Manager and File Explorer icons, bundled as PNG files.
 These are static web assets: no app-repository or Windows paths are used at runtime.
-Microsoft owns the Windows app icons. There are no Papirus icons in the website.
+Microsoft owns the Windows app icons. 
 
 Favicons are self-contained in `public/favicon.svg` and `public/favicon.ico`.
 The SVG has an explicit XML namespace and a dark backing so the white Bloom
