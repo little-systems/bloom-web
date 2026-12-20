@@ -6,8 +6,8 @@ Never share code or dependencies between sites through the repository root.
 
 ## Sites
 
-- **`windows/`** is published at https://bloom.sehaz.space by the `bloom-web` Vercel project. That project belongs
-  to the Windows maintainer. The Windows app fetches `https://bloom.sehaz.space/announcements.json`, served from
+- **`windows/`** is published at https://bloom.sehaz.space and https://bloom-for-windows.vercel.app by the
+  `bloom-windows` Vercel project (Little Systems account). The Windows app fetches `https://bloom.sehaz.space/announcements.json`, served from
   `windows/public/announcements.json`, so keep that file's path and format. It is the only copy of the Windows
   site. The old copies (`bloom/website/`, `bloom-mac-releases/site/` and the local `bloom-dots-site` repo) are retired: this repository is the only source for the Bloom websites.
 - **`linux/`** is published at https://bloom-for-linux.vercel.app by the `bloom-for-linux` Vercel project (Little Systems account). `DESIGN.md` records its design. `npm run sync:assets` copies brand,
@@ -23,11 +23,15 @@ Never share code or dependencies between sites through the repository root.
 ## CI and deployment
 
 - `windows.yml`, `linux.yml` and `mac.yml` run only when their folder changes.
-- The Windows site deploys through Vercel's Git integration on its maintainer's account.
+- The Windows site deploys through Vercel's Git integration: `bloom-windows` is the only project linked to this repository.
 - The Linux and Mac sites deploy from GitHub Actions through `vercel-deploy.yml`, into the Little Systems Vercel account:
   - production when the folder changes on `main`;
   - previews on pull requests from branches in this repository.
-- That account has no Git integration. Don't reconnect one, or every change would deploy twice.
+- Don't link `bloom-mac` or `bloom-for-linux` to Git, or every change would deploy twice.
+- All three projects live in the shared Little Systems Vercel account. Each site's vercel.app address is
+  `bloom-for-<platform>.vercel.app`.
+- Keep `SITE_URL` a normal (non-sensitive) variable. `vercel pull` in the Actions deploy can't read sensitive
+  variables and builds with the literal text `[SENSITIVE]` instead.
 - `mac-release-data.yml` checks the latest Bloom for Mac release every hour, commits `release.json` and deploys the Mac site.
 
 ## Rules
@@ -37,3 +41,17 @@ Never share code or dependencies between sites through the repository root.
 - Bloom for Mac is free but not open source. Never describe it as open source or GPL.
 - Never commit secrets, `.env*` files or `.vercel/`.
 - Merging to `main` deploys production. Leave production deploys to the owners.
+
+## Git identity
+
+Bloom has two maintainers, and each commits as themselves:
+
+| Maintainer | Commit identity |
+| --- | --- |
+| Sehaz | `SehajveerSingh2005 <sehajveersingh2005@gmail.com>` |
+| Dhanush | `DhanushSantosh <dhanushsantoshs05@gmail.com>` |
+
+- Use the identity configured in the checkout you are working in (`git config user.name` and `git config user.email`). It belongs to whichever maintainer you are working for. Never commit as the other maintainer.
+- Never override the configured identity: do not pass `-c user.name` or `-c user.email`, do not use a placeholder, and do not use a GitHub noreply address.
+- GitHub display names ("sehaz", "Dhanush Santosh") are not commit identities. Use the usernames and emails above.
+- If the configured identity is missing or isn't one of the two above, stop and ask before committing.
