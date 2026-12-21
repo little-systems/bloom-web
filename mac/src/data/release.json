@@ -1,38 +1,33 @@
 {
-  "version": "1.3.0",
-  "buildNumber": 219,
+  "version": "1.3.1",
+  "buildNumber": 230,
   "minimumSystemVersion": "27.0",
   "distributionRepo": "little-systems/bloom-mac-releases",
-  "releasePageUrl": "https://github.com/little-systems/bloom-mac-releases/releases/tag/v1.3.0",
+  "releasePageUrl": "https://github.com/little-systems/bloom-mac-releases/releases/tag/v1.3.1",
   "appcastUrl": "https://github.com/little-systems/bloom-mac-releases/releases/latest/download/appcast.xml",
   "sparklePublicKey": "MIXGh++K8Plo9Z/vHp3zYL/qCifMMSWfSUICsf7vmIo=",
   "hasLiveCaptures": false,
   "dmg": {
-    "filename": "Bloom-1.3.0.dmg",
-    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.3.0/Bloom-1.3.0.dmg",
-    "bytes": 14229809,
-    "sha256": "3b61318a78a3d312a142e2b0b1cd43012992bfd4f0a8de3de1fb4a15363dcb85"
+    "filename": "Bloom-1.3.1.dmg",
+    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.3.1/Bloom-1.3.1.dmg",
+    "bytes": 14257334,
+    "sha256": "c9eb6e5a4f749bdd13b514a01a07f0843ae418ed9d344965d1ad27ad5c10a246"
   },
   "zip": {
-    "filename": "Bloom-1.3.0.zip",
-    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.3.0/Bloom-1.3.0.zip",
-    "bytes": 11824174,
-    "sha256": "50e34e0e4ba30d728c6d7ed3ecdd86bbf5de715c31f444a9113bdd6aee5d0819"
+    "filename": "Bloom-1.3.1.zip",
+    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.3.1/Bloom-1.3.1.zip",
+    "bytes": 11856963,
+    "sha256": "c5022e074e8094647cfd8918bfb62b5d897d00b6cf9a02ce5cc345b0c0e39412"
   },
-  "appcastSha256": "113170a3a4f3d36dd7b0106bf0fff0919ce2b9808cfb2e2c2c06e8b1ec0fce94",
+  "appcastSha256": "49da5d3c429c72fc16b529ba4389b5c1ac6cc3039ba750deee9d886e7cf9838a",
   "changes": [
-    "New Quick Controls panel: brightness, keyboard backlight and volume sliders, the sound output picker, and shortcuts to Focus, Battery and Displays settings (#71)",
-    "System Stats is laid out like Bloom for Windows and now shows your Mac's core count and graphics load (#71)",
-    "Panels stay open until you click outside the Island; turn this off in Settings → Island to close them when the pointer leaves instead (#71)",
-    "The Lock Screen player is redesigned to match the Island's Compact and Classic players; tap the artwork to switch between them (#71)",
-    "Music controls respond faster, and play/pause animates more quickly (#71)",
-    "Bloom is now available in French, Spanish, Italian and Portuguese, and the Russian translation is complete (#71)",
-    "Volume, brightness, charging, calendar and device popups now follow one rule: one at a time, and the panel you had open comes back afterwards (#69, #71)",
-    "Choose which panels appear when you swipe through the Island, pick a default panel, and Bloom remembers your last panel across restarts (#70)",
-    "More than one coding agent running? Tap \"+N\" in the Island to see every session and jump to one (#70)",
-    "Optional Ambient Glow behind the Music panel and Compact Glow around the artwork (#70)",
-    "Settings shows live previews of Music, charging, agent activity and system indicators (#70)",
-    "Switching panels no longer shows two panels at once (#69)",
-    "Codex no longer shows as working after you interrupt a turn while one of its subagents is still running (#67)"
+    "The music visualizer now follows the actual sound your Mac plays. It needs System Audio Recording permission, and macOS shows its recording indicator while the bars are on screen; Bloom never saves any audio (#75)",
+    "Music controls give a springy bounce when you click them (#75)",
+    "When an agent is waiting for you, an open panel stays visible instead of being hidden (#74)",
+    "Muting from Quick Controls no longer pops up the volume indicator (#74)",
+    "The charging indicator now waits until another popup finishes, so you always see it (#75)",
+    "Claude Code, Codex and OpenCode stay connected after Bloom updates, and an older OpenCode connection can be updated in place (#73)",
+    "Bloom spots agent hooks that were changed or duplicated and offers to repair them (#75)",
+    "A damaged or oversized settings file no longer stops Bloom from loading your settings (#75)"
   ]
 }
