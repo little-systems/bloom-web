@@ -1,33 +1,26 @@
 {
-  "version": "1.3.1",
-  "buildNumber": 230,
+  "version": "1.3.2",
+  "buildNumber": 234,
   "minimumSystemVersion": "27.0",
   "distributionRepo": "little-systems/bloom-mac-releases",
-  "releasePageUrl": "https://github.com/little-systems/bloom-mac-releases/releases/tag/v1.3.1",
+  "releasePageUrl": "https://github.com/little-systems/bloom-mac-releases/releases/tag/v1.3.2",
   "appcastUrl": "https://github.com/little-systems/bloom-mac-releases/releases/latest/download/appcast.xml",
   "sparklePublicKey": "MIXGh++K8Plo9Z/vHp3zYL/qCifMMSWfSUICsf7vmIo=",
   "hasLiveCaptures": false,
   "dmg": {
-    "filename": "Bloom-1.3.1.dmg",
-    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.3.1/Bloom-1.3.1.dmg",
-    "bytes": 14257334,
-    "sha256": "c9eb6e5a4f749bdd13b514a01a07f0843ae418ed9d344965d1ad27ad5c10a246"
+    "filename": "Bloom-1.3.2.dmg",
+    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.3.2/Bloom-1.3.2.dmg",
+    "bytes": 14256943,
+    "sha256": "ae8aaa72d182de4422a308fcb9f0b4c56424e15b70dc2f933ed6621e89793ecc"
   },
   "zip": {
-    "filename": "Bloom-1.3.1.zip",
-    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.3.1/Bloom-1.3.1.zip",
-    "bytes": 11856963,
-    "sha256": "c5022e074e8094647cfd8918bfb62b5d897d00b6cf9a02ce5cc345b0c0e39412"
+    "filename": "Bloom-1.3.2.zip",
+    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.3.2/Bloom-1.3.2.zip",
+    "bytes": 11856778,
+    "sha256": "b3283447f8e436779e2c6e9259687e4dadaf5f67aaf7f7481baea3a4be9df0c9"
   },
-  "appcastSha256": "49da5d3c429c72fc16b529ba4389b5c1ac6cc3039ba750deee9d886e7cf9838a",
+  "appcastSha256": "b4c3ae8e5b292edf272010af69e63bec0e2ed2d760d824ca4b2d9afffba1eaba",
   "changes": [
-    "The music visualizer now follows the actual sound your Mac plays. It needs System Audio Recording permission, and macOS shows its recording indicator while the bars are on screen; Bloom never saves any audio (#75)",
-    "Music controls give a springy bounce when you click them (#75)",
-    "When an agent is waiting for you, an open panel stays visible instead of being hidden (#74)",
-    "Muting from Quick Controls no longer pops up the volume indicator (#74)",
-    "The charging indicator now waits until another popup finishes, so you always see it (#75)",
-    "Claude Code, Codex and OpenCode stay connected after Bloom updates, and an older OpenCode connection can be updated in place (#73)",
-    "Bloom spots agent hooks that were changed or duplicated and offers to repair them (#75)",
-    "A damaged or oversized settings file no longer stops Bloom from loading your settings (#75)"
+    "Fixed Bloom freezing and ignoring clicks while music played. In 1.3.1, the Island could stop responding when the visualizer bars went out of view (#78)"
   ]
 }
