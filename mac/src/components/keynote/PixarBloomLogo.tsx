@@ -23,6 +23,8 @@ const smoothstep = (t: number) => {
   const c = clamp01(t);
   return c * c * (3 - 2 * c);
 };
+/** Seconds the mascot takes to stretch awake after dozing. */
+const WAKE_DURATION = 1.1;
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - clamp01(t), 3);
 const easeInOutSine = (t: number) => -(Math.cos(Math.PI * clamp01(t)) - 1) / 2;
 
@@ -666,7 +668,7 @@ export function PixarBloomLogo({
     lastMoveAt: performance.now(),
     petEnergy: 0,
     hopStart: -10,
-    wakeHopStart: -10,
+    wakeStart: -10,
     wasDozing: false,
     lastChimeAt: 0,
   });
@@ -809,7 +811,7 @@ export function PixarBloomLogo({
 
       if (p.wasDozing && moveDist > 4) {
         p.wasDozing = false;
-        p.wakeHopStart = now;
+        p.wakeStart = now;
       }
 
       p.active = true;
@@ -965,6 +967,7 @@ export function PixarBloomLogo({
     let curEyeY = 0;
     let curHappy = 0;
     let curDoze = 0;
+    let breathPhase = 0;
 
     let nextBlinkAt = 1.6 + Math.random() * 2.2;
     let blinkStart = -1;
@@ -1053,9 +1056,11 @@ export function PixarBloomLogo({
         }
       }
 
-      const breathRate = lerp(1.75, 1.05, curDoze);
-      const floatY = Math.sin(t * breathRate) * lerp(-3.4, -1.6, curDoze) + curDoze * 4.5;
-      const breath = Math.sin(t * breathRate - 0.45) * lerp(0.018, 0.026, curDoze);
+      // Accumulate the phase: multiplying elapsed time by a changing rate races through
+      // several breaths whenever the mascot dozes off or wakes.
+      breathPhase += dt * lerp(1.75, 1.05, curDoze);
+      const floatY = Math.sin(breathPhase) * lerp(-3.4, -1.6, curDoze) + curDoze * 4.5;
+      const breath = Math.sin(breathPhase - 0.45) * lerp(0.018, 0.026, curDoze);
       const idleYaw = Math.sin(t * 0.92) * lerp(0.09, 0.03, curDoze);
       const idleRoll = Math.sin(t * 1.15) * lerp(0.035, 0.015, curDoze);
 
@@ -1069,7 +1074,9 @@ export function PixarBloomLogo({
       let targetEyeX = habitEyeX;
       let targetEyeY = habitEyeY - curDoze * 0.35;
 
-      if (p.active && containerRef.current && curDoze < 0.5) {
+      if (p.active && containerRef.current) {
+        // Ease attention back to the cursor while waking instead of snapping to it
+        const awake = smoothstep(clamp01(1 - curDoze));
         const rect = containerRef.current.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
@@ -1080,15 +1087,19 @@ export function PixarBloomLogo({
         const ny = clamp(dy / 260, -1, 1);
         const proximity = clamp01(1 - dist / 460);
 
-        targetX = nx * 13 * (0.45 + 0.55 * proximity);
-        targetY = ny * 8.5 * (0.45 + 0.55 * proximity);
-        targetYaw = nx * 0.42 + habitYaw * 0.35;
-        targetPitch = ny * 0.3;
-        targetRoll = -nx * 0.1 + habitRoll * 0.4;
-        targetEyeX = clamp(nx * 0.95 + habitEyeX * 0.3, -1, 1);
-        targetEyeY = clamp(-ny * 0.85 + habitEyeY * 0.3, -1, 1);
-        targetScale = p.hovering ? 1.08 : 1 + 0.025 * proximity;
-        targetGlow = isBeingPetted ? 0.72 : p.hovering ? 0.48 : 0.16 + 0.22 * proximity;
+        targetX = nx * 13 * (0.45 + 0.55 * proximity) * awake;
+        targetY = ny * 8.5 * (0.45 + 0.55 * proximity) * awake;
+        targetYaw = lerp(targetYaw, nx * 0.42 + habitYaw * 0.35, awake);
+        targetPitch = lerp(targetPitch, ny * 0.3, awake);
+        targetRoll = lerp(targetRoll, -nx * 0.1 + habitRoll * 0.4, awake);
+        targetEyeX = lerp(targetEyeX, clamp(nx * 0.95 + habitEyeX * 0.3, -1, 1), awake);
+        targetEyeY = lerp(targetEyeY, clamp(-ny * 0.85 + habitEyeY * 0.3, -1, 1), awake);
+        targetScale = lerp(1, p.hovering ? 1.08 : 1 + 0.025 * proximity, awake);
+        targetGlow = lerp(
+          targetGlow,
+          isBeingPetted ? 0.72 : p.hovering ? 0.48 : 0.16 + 0.22 * proximity,
+          awake,
+        );
       }
 
       const purrWiggle = isBeingPetted ? Math.sin(t * 16) * 0.075 * clamp01(p.petEnergy) : 0;
@@ -1121,13 +1132,13 @@ export function PixarBloomLogo({
         }
       }
 
-      const wakeElapsed = (now - p.wakeHopStart) / 1000;
-      if (wakeElapsed >= 0 && wakeElapsed < 0.42) {
-        const u = wakeElapsed / 0.42;
-        const arc = 4 * u * (1 - u);
-        hopY -= 14 * arc;
-        hopSx *= 1 - 0.06 * arc;
-        hopSy *= 1 + 0.08 * arc;
+      const wakeElapsed = (now - p.wakeStart) / 1000;
+      if (wakeElapsed >= 0 && wakeElapsed < WAKE_DURATION) {
+        // A small, slow stretch that eases in and out, not a hop
+        const rise = Math.sin((wakeElapsed / WAKE_DURATION) * Math.PI) ** 2;
+        hopY -= 3 * rise;
+        hopSx *= 1 - 0.012 * rise;
+        hopSy *= 1 + 0.018 * rise;
       }
 
       const targetHappy = clamp01(
