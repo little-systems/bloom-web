@@ -1,27 +1,34 @@
 {
-  "version": "1.3.3",
-  "buildNumber": 237,
+  "version": "1.4.0",
+  "buildNumber": 245,
   "minimumSystemVersion": "27.0",
   "distributionRepo": "little-systems/bloom-mac-releases",
-  "releasePageUrl": "https://github.com/little-systems/bloom-mac-releases/releases/tag/v1.3.3",
+  "releasePageUrl": "https://github.com/little-systems/bloom-mac-releases/releases/tag/v1.4.0",
   "appcastUrl": "https://github.com/little-systems/bloom-mac-releases/releases/latest/download/appcast.xml",
   "sparklePublicKey": "MIXGh++K8Plo9Z/vHp3zYL/qCifMMSWfSUICsf7vmIo=",
   "hasLiveCaptures": false,
   "dmg": {
-    "filename": "Bloom-1.3.3.dmg",
-    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.3.3/Bloom-1.3.3.dmg",
-    "bytes": 14259871,
-    "sha256": "3dd1add52b650f832ed61ed3f501081ec5a7b9612d5613dbfe64af5251d4ba1a"
+    "filename": "Bloom-1.4.0.dmg",
+    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.4.0/Bloom-1.4.0.dmg",
+    "bytes": 14283025,
+    "sha256": "b3da10d0a6a0e94a89beb345c3a1073411a170145024a5203d0aac877049eddc"
   },
   "zip": {
-    "filename": "Bloom-1.3.3.zip",
-    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.3.3/Bloom-1.3.3.zip",
-    "bytes": 11858728,
-    "sha256": "2ef74057d02c3367f8c235d649977447b3e58cc40064e8e1166e0543f06001a3"
+    "filename": "Bloom-1.4.0.zip",
+    "url": "https://github.com/little-systems/bloom-mac-releases/releases/download/v1.4.0/Bloom-1.4.0.zip",
+    "bytes": 11877842,
+    "sha256": "b7b65c051898906be36304c9a3b82fe238ab4dcdaf6911a29284e8956fe4d1a5"
   },
-  "appcastSha256": "69ea344bc2ded0e1d6e45b5a32af4205b5422ed6e637a1383cec439c0f20af3d",
+  "appcastSha256": "4451e5263f72e087084982cde2365e4fe4160bf37ec32c63b159fc2adec098f7",
   "changes": [
-    "Fixed Codex staying on \"Thinking\" in the Island for hours after its background memory update had finished (#79)",
-    "Codex sessions that go silent for an hour now leave the Island, and return with their next update (#79)"
+    "Opening the notch while music plays no longer stutters: the visualizer now starts in the background. The recording indicator can stay on for up to 5 seconds after the bars disappear (#80)",
+    "The player goes away when music stops, on the Lock Screen and in the notch. Paused songs stay (#81)",
+    "The notch stays visible when a window fills the screen with the Dock hidden (#80)",
+    "Clear All in Clipboard History always clears the list (#80)",
+    "Files copied along with their name are saved as files (#80)",
+    "The calendar moves to the new month by itself (#80)",
+    "Claude no longer stays on \"Thinking\" for up to a day after you interrupt it. With Claude Code 2.1.335 or later, click Update for Claude in Bloom's settings so Bloom notices the interruption right away (#80)",
+    "The volume button no longer looks muted on outputs without a volume control (#80)",
+    "Connecting Claude or Codex keeps a linked settings file linked (#80)"
   ]
 }
